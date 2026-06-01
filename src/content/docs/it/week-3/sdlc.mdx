@@ -1,0 +1,1757 @@
+---
+title: High Level Design (HLD)
+description: HLD Notes
+---
+
+## Introduction to HLD
+
+High Level Design (HLD) focuses on the overall architecture and structure of software systems.
+
+HLD mainly deals with:
+
+- System architecture
+- Scalability
+- Databases
+- APIs
+- Traffic handling
+- Communication between services
+
+HLD does not focus on:
+
+- Low-level coding
+- Internal function logic
+- Small implementation details
+
+Examples of systems requiring HLD:
+
+- YouTube
+- Instagram
+- Netflix
+- WhatsApp
+- Amazon
+
+<img
+  src="https://raw.githubusercontent.com/podummy04/images/main/IT/SDLC/Week3/hld-introduction.png"
+  alt="HLD Introduction"
+  style={{
+    width: "65%",
+    display: "block",
+    margin: "auto"
+  }}
+/>
+
+
+
+## Functional vs Non-Functional Requirements
+
+Requirements are mainly divided into two types.
+
+### A. Functional Requirements
+
+Functional requirements describe:
+
+- What the system should do
+- Features provided by the system
+
+#### 1. Example
+
+For Instagram:
+
+- Upload posts
+- Like posts
+- Follow users
+- Comment on posts
+
+### B. Non-Functional Requirements
+
+Non-functional requirements describe:
+
+- Scalability
+- Reliability
+- Availability
+- Security
+- Performance
+
+#### 1. Example
+
+For Instagram:
+
+- Feed loading should be fast
+- Millions of users should be supported
+- System should remain highly available
+
+
+
+## Scalability
+
+Scalability is the ability of a system to handle increasing traffic efficiently.
+
+A scalable system can continue performing properly even when users and requests increase.
+
+### A. Vertical Scaling
+
+Vertical scaling means increasing server power by upgrading:
+
+- CPU
+- RAM
+- Storage
+
+#### 1. Example
+
+8 GB RAM → 64 GB RAM
+
+#### 2. Advantages
+
+- Simple to implement
+- Easier management
+
+#### 3. Limitations
+
+- Hardware limits exist
+- Expensive
+
+### B. Horizontal Scaling
+
+Horizontal scaling means adding multiple servers.
+
+#### 1. Example
+
+1 server → 10 servers
+
+Horizontal scaling is more commonly used in modern distributed systems.
+
+#### 2. Advantages
+
+- Better scalability
+- Better fault tolerance
+
+#### 3. Limitations
+
+- Complex architecture
+- Requires load balancing
+
+<img
+  src="https://raw.githubusercontent.com/podummy04/images/main/IT/SDLC/Week3/scalability-diagram.png"
+  alt="Scalability Diagram"
+  style={{
+    width: "65%",
+    display: "block",
+    margin: "auto"
+  }}
+/>
+
+
+
+## Load Balancer
+
+A Load Balancer distributes incoming traffic across multiple servers.
+
+### A. Why Load Balancers are Important
+
+Without load balancing:
+
+- One server may crash due to heavy traffic
+
+With load balancing:
+
+- Traffic is distributed evenly
+
+### B. Benefits
+
+- Prevents server overload
+- Improves scalability
+- Improves availability
+- Reduces downtime
+
+### C. Common Algorithms
+
+#### 1. Round Robin
+
+Requests are distributed one after another sequentially.
+
+#### 2. Least Connections
+
+Traffic is sent to the server with the fewest active connections.
+
+#### 3. IP Hashing
+
+Requests are routed based on client IP address.
+
+#### 4. Example
+
+YouTube distributes traffic across multiple servers using load balancers.
+
+<img
+  src="https://raw.githubusercontent.com/podummy04/images/main/IT/SDLC/Week3/load-balancer.png"
+  alt="Load Balancer"
+  style={{
+    width: "65%",
+    display: "block",
+    margin: "auto"
+  }}
+/>
+
+
+
+## Caching
+
+Caching stores frequently accessed data temporarily for faster access.
+
+Cache helps reduce:
+
+- Database load
+- Latency
+- Response time
+
+### A. Examples of Cached Data
+
+- User profiles
+- Trending videos
+- Frequently searched products
+
+### B. Popular Cache Systems
+
+- Redis
+- Memcached
+
+### C. Example
+
+Instead of fetching user data from the database repeatedly:
+
+- Store it temporarily in cache
+
+This improves speed significantly.
+
+### D. Advantages
+
+- Faster responses
+- Reduced server load
+- Improved performance
+
+<img
+  src="https://raw.githubusercontent.com/podummy04/images/main/IT/SDLC/Week3/caching-diagram.png"
+  alt="Caching Diagram"
+  style={{
+    width: "65%",
+    display: "block",
+    margin: "auto"
+  }}
+/>
+
+### E. Redis
+
+Redis (Remote Dictionary Server) is an in-memory data store commonly used for caching.
+
+Unlike traditional databases, Redis stores data in RAM, making data access extremely fast.
+
+### F. Why Redis is Popular
+
+- Very fast read and write operations
+- Reduces database load
+- Supports key-value storage
+- Supports expiration (TTL)
+- Easy to scale
+
+### G. Example of Redis Caching
+
+Suppose a user profile is frequently accessed.
+
+Without Redis:
+
+User → Database → Response
+
+Every request hits the database.
+
+With Redis:
+
+User → Redis Cache → Response
+
+Only if data is not found in Redis:
+
+User → Database → Redis → Response
+
+This significantly reduces database traffic.
+
+### H. Cache Expiration (TTL)
+
+TTL stands for Time To Live.
+
+It specifies how long data should remain in cache.
+
+#### Example
+
+A user's profile can be cached for:
+
+- 10 minutes
+- 30 minutes
+- 1 hour
+
+After TTL expires:
+
+- Data is removed automatically
+- Fresh data is fetched from the database
+
+### I. Redis in Real Applications
+
+Redis is commonly used for:
+
+- User sessions
+- User profiles
+- Trending posts
+- News feeds
+- API response caching
+- Rate limiting
+
+### J. Redis vs Database
+
+| Redis | Database |
+| --- | --- |
+| Stored in RAM | Stored on Disk |
+| Extremely Fast | Comparatively Slower |
+| Temporary Storage | Permanent Storage |
+| Used for Caching | Used for Persistent Data |
+
+
+
+## Database Basics
+
+Databases store and manage application data.
+
+Examples of stored data:
+
+- User accounts
+- Orders
+- Messages
+- Videos
+- Transactions
+
+Databases are extremely important because almost every modern application depends on data storage.
+
+
+
+## SQL vs NoSQL
+
+### A. SQL Databases
+
+SQL databases store structured data in tables.
+
+#### 1. Features
+
+- Fixed schema
+- Strong consistency
+- Relational structure
+
+#### 2. Examples
+
+- MySQL
+- PostgreSQL
+
+#### 3. Best Used For
+
+- Banking systems
+- Financial applications
+
+#### 4. Advantages
+
+- ACID properties
+- Strong consistency
+- Structured relationships
+
+### B. NoSQL Databases
+
+NoSQL databases store unstructured or semi-structured data.
+
+#### 1. Features
+
+- Flexible schema
+- High scalability
+- Faster horizontal scaling
+
+#### 2. Examples
+
+- DynamoDB 
+- MongoDB
+- Cassandra
+
+#### 3. Best Used For
+
+- Social media platforms
+- Real-time applications
+
+#### 4. Advantages
+
+- Flexible data storage
+- Better scalability
+- Faster distributed operations
+
+<img
+  src="https://raw.githubusercontent.com/podummy04/images/main/IT/SDLC/Week3/sql-vs-nosql.png"
+  alt="SQL vs NoSQL"
+  style={{
+    width: "65%",
+    display: "block",
+    margin: "auto"
+  }}
+/>
+
+
+
+## Database Scaling
+
+As traffic and data grow, databases must scale efficiently.
+
+### A. Replication
+
+Replication creates copies of databases.
+
+#### 1. Benefits
+
+- Better availability
+- Better read performance
+- Backup support
+
+#### 2. Example
+
+One primary database and multiple read replicas.
+
+### B. Sharding
+
+Sharding splits data across multiple databases.
+
+#### 1. Example
+
+Users:
+
+- 1–1M → Database 1
+- 1M–2M → Database 2
+
+#### 2. Benefits
+
+- Better scalability
+- Reduced database load
+
+<img
+  src="https://raw.githubusercontent.com/podummy04/images/main/IT/SDLC/Week3/replication-sharding.png"
+  alt="Replication and Sharding"
+  style={{
+    width: "65%",
+    display: "block",
+    margin: "auto"
+  }}
+/>
+
+
+
+## API Gateway
+
+An API Gateway acts as a single entry point for all client requests.
+
+Instead of clients directly communicating with multiple services, all requests first go through the API Gateway.
+
+It handles:
+
+- Authentication
+- Routing
+- Rate Limiting
+- Request Forwarding
+- Request Validation
+
+### A. Benefits
+
+- Better security
+- Centralized request handling
+- Simplified architecture
+- Easier monitoring
+- Better control over APIs
+
+#### 1. Example
+
+Consider an application with multiple services:
+
+- User Service
+- Post Service
+- Payment Service
+- Search Service
+
+Without an API Gateway:
+
+Client → User Service  
+Client → Payment Service  
+Client → Search Service  
+Client → Post Service
+
+The client must know the address of every service.
+
+With an API Gateway:
+
+Client → API Gateway → Appropriate Service
+
+This simplifies communication.
+
+<img
+  src="https://raw.githubusercontent.com/podummy04/images/main/IT/SDLC/Week3/api-gateway.png"
+  alt="API Gateway"
+  style={{
+    width: "65%",
+    display: "block",
+    margin: "auto"
+  }}
+/>
+
+### B. API Gateway vs Load Balancer
+
+API Gateway and Load Balancer are often confused because both sit in front of servers and handle incoming requests.
+
+However, they solve different problems.
+
+| Feature | Load Balancer | API Gateway |
+| --- | --- | --- |
+| Main Purpose | Distribute Traffic | Manage APIs |
+| Works At | Infrastructure Level | Application Level |
+| Authentication | Usually No | Yes |
+| Rate Limiting | Usually No | Yes |
+| API Routing | No | Yes |
+| Request Validation | No | Yes |
+| Traffic Distribution | Yes | Limited |
+| Business Logic Awareness | No | Yes |
+
+### C. Load Balancer
+
+A Load Balancer answers:
+
+**"Which server should handle this request?"**
+
+#### 1. Example
+
+User → Load Balancer → Server 1
+
+User → Load Balancer → Server 2
+
+User → Load Balancer → Server 3
+
+#### 2. Responsibilities
+
+- Distribute traffic
+- Prevent server overload
+- Improve availability
+- Improve scalability
+
+The Load Balancer does not care whether the request is:
+
+- Login
+- Payment
+- Search
+- Upload
+
+It only decides which server should receive the request.
+
+### D. API Gateway
+
+An API Gateway answers:
+
+**"Which service should handle this request?"**
+
+#### 1. Example
+
+- `/login` → User Service
+- `/payment` → Payment Service
+- `/search` → Search Service
+- `/posts` → Post Service
+
+The API Gateway understands the request and routes it to the appropriate service.
+
+#### 2. Additional Responsibilities
+
+- Authenticate users
+- Validate tokens
+- Apply rate limiting
+- Block malicious requests
+
+### E. Using Both Together
+
+In real-world systems both are commonly used together.
+
+#### 1. Flow
+
+User → Load Balancer → API Gateway → Services
+
+#### 2. Example
+
+User->Load Balancer->API Gateway->User Service / Payment Service / Search Service / Post Service
+
+Here:
+
+- Load Balancer distributes traffic
+- API Gateway manages APIs
+- Services execute business logic
+
+### F. Easy Memories
+
+**Load Balancer → "Which Server?"**
+
+**API Gateway → "Which Service?"**
+
+
+## Message Queues
+
+Message Queues help systems communicate asynchronously.
+
+Instead of one service directly waiting for another service to complete its work, messages can be placed in a queue and processed later.
+
+They are useful for:
+
+- Notifications
+- Background jobs
+- Email systems
+- Order processing
+- Payment processing
+- Event-driven systems
+
+<img
+  src="https://raw.githubusercontent.com/podummy04/images/main/IT/SDLC/Week3/message-queue.png"
+  alt="Message Queue"
+  style={{
+    width: "65%",
+    display: "block",
+    margin: "auto"
+  }}
+/>
+
+### A. Popular Queue Systems
+
+- Kafka
+- RabbitMQ
+
+Kafka is one of the most widely used distributed event streaming platforms in modern large-scale systems.
+
+### B. Kafka
+
+Apache Kafka is a distributed message queue and event streaming platform used to handle large volumes of data efficiently.
+
+Kafka allows different services to communicate asynchronously without directly depending on each other.
+
+Instead of one service immediately waiting for another service to complete its task:
+
+- A message is placed into Kafka
+- Kafka stores the message
+- Consumer services process the message later
+
+This improves:
+
+- Scalability
+- Reliability
+- Fault Tolerance
+- System Performance
+
+#### 1. Kafka Components
+
+##### a. Producer
+
+The service that sends messages to Kafka.
+
+Examples:
+
+- Order Service
+- Payment Service
+- User Service
+
+##### b. Topic
+
+A category where messages are stored.
+
+Examples:
+
+- Orders Topic
+- Payments Topic
+- Notifications Topic
+
+##### c. Consumer
+
+The service that reads messages from Kafka.
+
+Examples:
+
+- Email Service
+- Notification Service
+- Analytics Service
+
+### C. Example
+
+Suppose a user places an order on Amazon.
+
+Without Kafka:
+
+Order Service → Email Service
+
+The Order Service must wait for the Email Service to complete.
+
+With Kafka:
+
+Order Service → Kafka → Email Service
+
+The order is completed immediately while the email is processed separately.
+
+This makes the system:
+
+- Faster
+- More scalable
+- More reliable
+
+### D. Why Companies Use Kafka
+
+Kafka is used by companies such as:
+
+- Netflix
+- LinkedIn
+- Uber
+- Amazon
+
+because it can process millions of messages efficiently and reliably.
+
+### E. RabbitMQ
+
+RabbitMQ is another popular message queue system.
+
+It is commonly used when:
+
+- Reliable message delivery is required
+- Work needs to be distributed across multiple workers
+- Applications require traditional queue-based communication
+
+### F. Advantages
+
+- Reduces system load
+- Better scalability
+- Better fault tolerance
+- Supports asynchronous communication
+- Prevents services from becoming tightly coupled
+
+
+
+## Monolithic vs Microservices
+
+Software systems are commonly built using either a Monolithic Architecture or a Microservices Architecture.
+
+The choice depends on:
+
+- Project size
+- Team size
+- Scalability requirements
+- Complexity of the application
+
+### A. Monolithic Architecture
+
+In a Monolithic Architecture, the entire application is built and deployed as a single unit.
+
+All components are part of the same application, including:
+
+- User Management
+- Authentication
+- Payments
+- Products
+- Notifications
+
+Everything runs together.
+
+#### 1. Example
+
+Consider an E-Commerce application.
+
+```text
+User Module
+Product Module
+Payment Module
+Order Module
+Notification Module
+        ↓
+ Single Application
+```
+
+All modules are packaged and deployed together.
+
+#### 2. Advantages
+
+- Easier to develop initially
+- Easier debugging
+- Simpler deployment
+- Suitable for small projects
+
+#### 3. Limitations
+
+- Difficult to scale specific components
+- Large codebase becomes difficult to maintain
+- Small changes require redeploying the entire application
+- Failure in one module may affect the whole application
+
+#### 4. Real-World Example
+
+Many startups begin with a monolithic architecture because:
+
+- Development is faster
+- Infrastructure is simpler
+- Team size is small
+
+### B. Microservices Architecture
+
+In a Microservices Architecture, the application is divided into multiple independent services.
+
+Each service handles a specific business function.
+
+Examples:
+
+- User Service
+- Product Service
+- Payment Service
+- Order Service
+- Notification Service
+
+Each service can be developed, deployed, and scaled independently.
+
+#### 1. Example
+
+E-Commerce Application
+
+```text
+User Service
+       │
+Product Service
+       │
+Payment Service
+       │
+Order Service
+       │
+Notification Service
+```
+
+Each service may have:
+
+- Its own codebase
+- Its own database
+- Its own deployment process
+
+#### 2. Advantages
+
+- Better scalability
+- Independent deployment
+- Easier maintenance
+- Faster development for large teams
+- Failure of one service does not necessarily affect others
+
+#### 3. Limitations
+
+- More complex architecture
+- Network communication overhead
+- More difficult debugging
+- Increased infrastructure cost
+
+#### 4. Real-World Examples
+
+Many large companies use Microservices:
+
+- Netflix
+- Amazon
+- Uber
+- Spotify
+
+Example:
+
+Netflix has separate services for:
+
+- User Accounts
+- Recommendations
+- Billing
+- Streaming
+- Search
+
+Each service can be scaled independently.
+
+### C. Monolithic vs Microservices
+
+| Feature | Monolithic | Microservices |
+| --- | --- | --- |
+| Deployment | Single Application | Multiple Services |
+| Scalability | Entire App | Individual Services |
+| Complexity | Lower | Higher |
+| Maintenance | Difficult for Large Apps | Easier |
+| Development Speed | Faster Initially | Better for Large Teams |
+| Infrastructure Cost | Lower | Higher |
+| Fault Isolation | Poor | Better |
+
+### D. When to Use Monolithic Architecture
+
+Monolithic architecture is suitable when:
+
+- Building a small application
+- Working with a small team
+- Project requirements are simple
+- Rapid development is needed
+
+Examples:
+
+- College Projects
+- Internal Company Tools
+- Small Business Applications
+
+### E. When to Use Microservices Architecture
+
+Microservices architecture is suitable when:
+
+- Application has millions of users
+- Multiple teams work on the project
+- High scalability is required
+- Different modules need independent deployments
+
+Examples:
+
+- Netflix
+- Amazon
+- Instagram
+- Uber
+
+### F. Easy Memories
+
+**Monolithic = Everything Together**
+
+**Microservices = Divide and Manage Independently**
+
+<img
+  src="https://raw.githubusercontent.com/podummy04/images/main/IT/SDLC/Week3/monolith-vs-microservices.png"
+  alt="Monolith vs Microservices"
+  style={{
+    width: "65%",
+    display: "block",
+    margin: "auto"
+  }}
+/>
+
+## CAP Theorem
+
+CAP Theorem states that distributed systems can guarantee only two out of these three properties at the same time:
+
+- Consistency
+- Availability
+- Partition Tolerance
+
+CAP theorem becomes important when network failures happen between servers.
+
+### A. Consistency
+
+Consistency means:
+
+All users see the same latest data.
+
+#### 1. Example
+
+In banking systems:
+
+- All ATMs should show updated balances immediately after transactions.
+
+### B. Availability
+
+Availability means:
+
+The system should always respond to requests.
+
+#### 1. Example
+
+Instagram should still load feeds even during partial server failures.
+
+Some data may not be instantly updated.
+
+### C. Partition Tolerance
+
+Partition Tolerance means:
+
+The system should continue working even if communication between servers fails.
+
+#### 1. Example
+
+If servers in India and the USA lose connection:
+
+- The system should still continue functioning.
+### D. CP Systems
+
+CP systems prioritize:
+
+- Consistency
+- Partition Tolerance
+
+#### 1. Example
+
+Banking Systems
+
+Suppose a user transfers ₹10,000 from one account to another.
+
+The system must ensure:
+
+- Every server shows the same balance
+- No incorrect balances are displayed
+
+If a network partition occurs:
+
+- The system may temporarily reject requests
+- The system prefers correctness over availability
+
+This means users may experience delays, but the data always remains accurate.
+
+#### 2. Why CP Systems Exist
+
+In some applications:
+
+- Incorrect data is unacceptable
+- Data accuracy is more important than availability
+
+Examples:
+
+- Banking Systems
+- Payment Systems
+- Stock Trading Platforms
+
+### E. AP Systems
+
+AP systems prioritize:
+
+- Availability
+- Partition Tolerance
+
+#### 1. Example
+
+Instagram Likes
+
+Suppose a post currently has:
+
+- 100 likes
+
+User A likes the post.
+
+Immediately after the like:
+
+- User A may see 101 likes
+- User B may still see 100 likes
+
+This happens because all servers have not synchronized yet.
+
+The system continues serving requests even though every server may not have the latest data.
+
+#### 2. Eventual Consistency
+
+To maintain Availability and Partition Tolerance, many distributed systems use Eventual Consistency.
+
+Eventual Consistency means:
+
+- Data may not be updated instantly on every server
+- Different users may temporarily see slightly different data
+- After some time, all servers become synchronized
+
+A few seconds later:
+
+- Every user sees 101 likes
+
+This is called Eventual Consistency.
+
+#### 3. Why AP Systems Exist
+
+Applications such as:
+
+- Instagram
+- Facebook
+- YouTube
+- Twitter
+
+prioritize:
+
+- Fast responses
+- High availability
+- Global scalability
+
+A delay of a few seconds in likes, views, or follower counts is acceptable.
+
+Therefore these systems prefer:
+
+Availability + Partition Tolerance
+
+and use Eventual Consistency.
+
+### F. CA Systems
+
+CA systems prioritize:
+
+- Consistency
+- Availability
+
+#### 1. Example
+
+Traditional Single Database Applications
+
+Consider a college management system running on a single database server.
+
+The system provides:
+
+- Correct data
+- Immediate responses
+
+because there is no network partition between multiple servers.
+
+#### 2. Why CA Systems are Rare
+
+In distributed systems, network failures are unavoidable.
+
+When servers are distributed across:
+
+- Different cities
+- Different countries
+- Different data centers
+
+Partition Tolerance becomes mandatory.
+
+Therefore, in real-world distributed systems:
+
+- CP systems are common
+- AP systems are common
+- Pure CA systems are extremely rare
+
+#### 3. Example Applications
+
+- Small Internal Applications
+- Single Server Systems
+- Local Database Applications
+
+### G. Easy Memory Trick
+
+**CP → Correctness First**
+
+Examples:
+
+- Banking
+- Payments
+- Trading Systems
+
+**AP → Always Available**
+
+Examples:
+
+- Instagram
+- Facebook
+- YouTube
+
+**CA → Single-System Consistency**
+
+Examples:
+
+- Local Applications
+- Single Database Systems
+
+<img
+  src="https://raw.githubusercontent.com/podummy04/images/main/IT/SDLC/Week3/cap-theorem.png"
+  alt="CAP Theorem"
+  style={{
+    width: "60%",
+    display: "block",
+    margin: "auto"
+  }}
+/>
+
+
+
+## Rate Limiting
+
+Rate limiting restricts how many requests a user can make within a specific time period.
+
+### A. Why Rate Limiting is Important
+
+- Prevents abuse
+- Prevents spam
+- Prevents server overload
+- Improves security
+
+#### 1. Example
+
+A user may only send:
+
+- 100 requests per minute
+
+
+
+## CDN (Content Delivery Network)
+
+A CDN stores copies of content across multiple geographic servers.
+
+### A. Purpose of CDN
+
+- Faster content delivery
+- Reduced latency
+- Reduced server load
+
+### B. Example
+
+When watching YouTube videos:
+
+- Videos are served from the nearest CDN server.
+
+### C. Benefits
+
+- Faster loading
+- Better scalability
+- Better user experience
+
+<img
+  src="https://raw.githubusercontent.com/podummy04/images/main/IT/SDLC/Week3/cdn-diagram.png"
+  alt="CDN Diagram"
+  style={{
+    width: "65%",
+    display: "block",
+    margin: "auto"
+  }}
+/>
+
+
+
+## System Design Process
+
+A structured process is followed while designing systems.
+
+### A. Understand Requirements
+
+Identify:
+
+- Functional requirements
+- Non-functional requirements
+
+### B. Estimate Scale
+
+Estimate:
+
+- Number of users
+- Traffic
+- Storage requirements
+
+### C. Design Core Components
+
+Identify:
+
+- Database
+- Cache
+- APIs
+- Load balancers
+
+### D. Create Architecture
+
+Design interaction between components.
+
+### E. Identify Bottlenecks
+
+Find possible:
+
+- Performance issues
+- Scalability problems
+- Failure points
+
+
+
+## Solved Example — Design a URL Shortener (Bit.ly)
+
+A URL Shortener converts long URLs into short and manageable links.
+
+### A. Example
+
+Long URL:
+
+https://www.example.com/products/mobile/samsung/offer
+
+Short URL:
+
+bit.ly/abc123
+
+The shortened URL redirects users to the original long URL.
+
+The system should support:
+
+- High traffic
+- Fast redirects
+- Scalability
+- Reliability
+
+
+
+### B. Functional Requirements
+
+The system should:
+
+- Generate short URLs
+- Redirect users
+- Generate unique short links
+- Handle millions of redirects
+- Support high read traffic
+
+
+
+### C. Non-Functional Requirements
+
+The system should provide:
+
+- High availability
+- Low latency
+- Scalability
+- Reliability
+
+#### 1. Why Low Latency is Important
+
+When users click a short URL:
+
+- Redirection should happen instantly
+
+Slow redirects create poor user experience.
+
+
+
+### D. Core Components
+
+Main components include:
+
+- Client
+- Load Balancer
+- API Servers
+- Cache
+- Database
+
+<img
+  src="https://raw.githubusercontent.com/podummy04/images/main/IT/SDLC/Week3/url-shortener-architecture.png"
+  alt="URL Shortener Architecture"
+  style={{
+    width: "75%",
+    display: "block",
+    margin: "auto"
+  }}
+/>
+
+
+
+### E. Client
+
+The client can be:
+
+- Browser
+- Mobile application
+- Web application
+
+The client sends requests to:
+
+- Create short URLs
+- Open short URLs
+
+
+
+### F. Load Balancer
+
+The Load Balancer distributes requests across multiple API servers.
+
+#### 1. Benefits
+
+- Prevents server overload
+- Improves scalability
+- Improves availability
+
+When millions of users click shortened URLs simultaneously:
+
+- Traffic gets distributed evenly across servers.
+
+
+
+### G. API Servers
+
+API servers handle:
+
+- URL creation
+- URL redirection
+
+#### 1. Responsibilities
+
+- Accept long URLs
+- Generate short codes
+- Store mappings
+- Redirect users
+
+API servers also validate:
+
+- Invalid URLs
+- Duplicate requests
+- Malicious links
+
+
+
+### H. Database
+
+The database stores mappings between:
+
+| Short URL | Original URL |
+| --- | --- |
+| abc123 | https://example.com |
+
+The database must support:
+
+- Fast reads
+- Fast writes
+- Scalability
+
+Read traffic is usually much higher than write traffic because:
+
+- Links are clicked more often than created.
+
+
+### I. Cache
+
+Cache stores frequently accessed URLs temporarily.
+
+#### 1. Why Cache is Important
+
+Popular URLs may receive millions of clicks.
+
+Fetching from the database every time:
+
+- Increases latency
+- Increases database load
+
+Using cache:
+
+- Improves speed
+- Reduces database traffic
+
+#### 2. Popular Cache Systems
+
+- Redis
+- Memcached
+
+#### 3. Example
+
+If a viral YouTube link is accessed millions of times:
+
+- Store the mapping in cache for faster redirects.
+
+<img
+  src="https://raw.githubusercontent.com/podummy04/images/main/IT/SDLC/Week3/url-shortener-cache-flow.png"
+  alt="URL Shortener Cache"
+  style={{
+    width: "70%",
+    display: "block",
+    margin: "auto"
+  }}
+/>
+
+
+### J. URL Shortening Flow
+
+#### 1. Step 1
+
+User submits a long URL.
+
+#### 2. Step 2
+
+API server generates a unique short code.
+
+##### Example
+
+https://example.com/article/12345
+
+becomes:
+
+bit.ly/abc123
+
+#### 3. Step 3
+
+The mapping is stored in the database.
+
+#### 4. Step 4
+
+The short URL is returned to the user.
+
+<img
+  src="https://raw.githubusercontent.com/podummy04/images/main/IT/SDLC/Week3/url-shortener-flow.png"
+  alt="URL Shortening Flow"
+  style={{
+    width: "70%",
+    display: "block",
+    margin: "auto"
+  }}
+/>
+
+
+### K. URL Redirect Flow
+
+#### 1. Step 1
+
+User opens the short URL.
+
+#### 2. Step 2
+
+System checks cache first.
+
+##### a. If Present in Cache
+
+- Redirect immediately
+
+##### b. If Not Present
+
+- Fetch from database
+- Store in cache
+- Redirect user
+
+This improves:
+
+- Speed
+- Scalability
+- Performance
+
+
+### L. HTTP Redirects (301 vs 302)
+
+When users open a shortened URL,
+the server redirects them to the original URL using HTTP redirect status codes.
+
+#### 1. 301 Redirect
+
+301 means:
+
+**Permanent Redirect**
+
+The browser understands that:
+
+- The URL has permanently moved.
+
+##### a. Advantages
+
+- Better SEO
+- Browser caching
+- Faster future redirects
+
+##### b. Example
+
+bit.ly/abc123 permanently redirects to the original URL.
+
+#### 2. 302 Redirect
+
+302 means:
+
+**Temporary Redirect**
+
+The browser understands that:
+
+- The redirect is temporary.
+
+##### a. Advantages
+
+- Useful for temporary routing
+- Useful for testing
+
+##### b. Example
+
+Temporary maintenance pages or testing environments.
+
+#### 3. Difference Between 301 and 302
+
+| 301 Redirect | 302 Redirect |
+| --- | --- |
+| Permanent | Temporary |
+| Better SEO | Not ideal for SEO |
+| Browser caches redirect | Usually not cached |
+
+#### 4. Which One is Used in URL Shorteners?
+
+Most URL shorteners use:
+
+- 301 Redirects
+
+because shortened links usually permanently point to the same URL.
+
+
+
+### M. How Short Codes are Generated
+
+The system must generate:
+
+- Unique codes
+- Small URLs
+- Collision-free values
+
+#### 1. Hashing
+
+Generate hash values from URLs.
+
+##### a. Problem
+
+Hash collisions may occur:
+
+- Two URLs may generate similar values.
+
+#### 2. Base62 Encoding
+
+Uses:
+
+- a-z
+- A-Z
+- 0-9
+
+This creates compact and readable URLs.
+
+##### a. Example
+
+125 → cb
+
+#### 3. Why Base62 is Used
+
+Base62 allows:
+
+- Small URLs
+- Large combinations
+- Easy readability
+
+<img
+  src="https://raw.githubusercontent.com/podummy04/images/main/IT/SDLC/Week3/base62-encoding.png"
+  alt="Base62 Encoding"
+  style={{
+    width: "55%",
+    display: "block",
+    margin: "auto"
+  }}
+/>
+
+
+
+### N. Scaling the System
+
+As traffic increases:
+
+- More servers are added
+
+#### 1. Horizontal Scaling
+
+Instead of:
+
+- One powerful server
+
+Use:
+
+- Multiple smaller servers
+
+#### 2. Database Replication
+
+Replication creates multiple database copies.
+
+##### a. Benefits
+
+- Better availability
+- Better read performance
+
+#### 3. Caching Popular URLs
+
+Frequently accessed URLs are stored in cache.
+
+This reduces:
+
+- Database load
+- Latency
+
+
+
+### O. Possible Bottlenecks
+
+Possible bottlenecks include:
+
+- Database overload
+- Traffic spikes
+- Cache failures
+- Hot URLs
+
+#### 1. Hot URL Problem
+
+Some URLs become extremely popular.
+
+##### Example
+
+- Viral YouTube links
+- Celebrity tweets
+- Trending news links
+
+Millions of users may access the same URL simultaneously.
+
+#### 2. Solutions
+
+- Caching
+- CDN
+- Load balancing
+
+
+
+### P. Security Considerations
+
+The system should prevent:
+
+- Malicious URLs
+- Spam links
+- Abuse
+- DDoS attacks
+
+#### 1. Rate Limiting Example
+
+A user may generate only:
+
+- 100 URLs per minute
+
+This prevents:
+
+- Spam
+- Automated abuse
+- Server overload
+
+
+
+### Q. Final Architecture Summary
+
+The final system includes:
+
+- Load Balancer
+- Multiple API Servers
+- Cache Layer
+- Database
+- Replication
+- Rate Limiting
+- CDN
+
+This architecture provides:
+
+- Scalability
+- High availability
+- Fast redirects
+- Better reliability
+
+<img
+  src="https://raw.githubusercontent.com/podummy04/images/main/IT/SDLC/Week3/url-shortener-final-architecture.png"
+  alt="Final URL Shortener Architecture"
+  style={{
+    width: "75%",
+    display: "block",
+    margin: "auto"
+  }}
+/>
+
+
+## Practice Questions
+
+1. Design Instagram  
+2. Design WhatsApp  
+3. Design YouTube  
+4. Design Notification System  
+5. Design Food Delivery System  
+
+For each system:
+
+- Identify functional requirements
+- Identify non-functional requirements
+- Design architecture
+- Choose databases
+- Add scalability improvements
+
+Refer:
+
+- https://www.interviewbit.com/courses/system-design/system-design-concepts/
+- https://www.systemdesignhandbook.com/guides/system-design-interview-questions/
+- https://www.hellointerview.com/learn/system-design/
