@@ -229,6 +229,15 @@ items: [
       //{ label: "Week 1", link: "/ece/week-1/cprogramming" },
     ],
   },
+     {
+    label: "Embedded C",
+    collapsed: true,
+    items: [
+      { label: "Week 3", link: "/eee/week-3/embededc" },
+      //{ label: "Week 1", link: "/ece/week-1/cprogramming" },
+      //{ label: "Week 1", link: "/ece/week-1/cprogramming" },
+    ],
+  },
 
   {
     label: "Digital Electronics",
