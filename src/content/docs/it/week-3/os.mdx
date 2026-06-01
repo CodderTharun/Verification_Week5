@@ -1,13 +1,15 @@
 ---
-title: Memory Management
+title: OS
 ---
+
+## Menmory Management
 
 In a uni-programming system, main memory is divided into two parts: one part for the operating system (resident monitor, kernel) and one part for the user program currently being executed. In a multiprogramming system, the “user” part of memory must be further subdivided to accommodate multiple processes. The task of subdivision is carried out dynamically by the operating system and is known as memory management.
 
 ## Binding of Instructions and Data to Memory
 
 Address binding of instructions and data to memory addresses can happen at three different stages. 
-1. **Compile time:** The compile time is the time taken to compile the program or source code. During compilation, if memory location known a priori, then it generates absolute codes. 
+1. **Compile time:** Compile time is the time during which the source code is translated into machine code by the compiler. If the memory location of variables and instructions is known before execution, the compiler generates absolute code containing fixed memory addresses.
 2. **Load time:** It is the time taken to link all related program file and load into the main memory. It must generate relocatable code if memory location is not known at compile time. 
 3. **Execution time:** It is the time taken to execute the program in main memory by processor. Binding delayed until run time if the process can be moved during its execution from one memory segment to another. Need hardware support for address maps (e.g., base and limit registers). 
 
@@ -261,129 +263,7 @@ When a process tries to access a page in physical memory, the CPU checks the pag
 
 ![Question](https://raw.githubusercontent.com/podummy04/images/main/IT/Os/week3/OSweek3img15.png)
 
-#### 3. Page Replacement Algorithms
-
-If there are no free frames available in physical memory, the OS uses **page replacement algorithms** to decide which page is to be removed from physical memory to free up space for the new page. Some common page replacement algorithms are −
-##### A. Least Recently Used (LRU)
-The LRU algorithm removes the page that has not been used for the longest time. 
-     ##### Steps
-
-1. Start with empty page frames.
-2. For each page reference:
-   - Check whether the page is already present in a frame.
-   - If the page is present:
-     - It is a **page hit**.
-     - Update its recent-use information.
-   - If the page is not present:
-     - It is a **page fault**.
-     - If there is an empty frame, load the page into it.
-     - Otherwise:
-       - Find the page that was used least recently.
-       - Remove that page from memory.
-       - Insert the new page into the freed frame.
-3. Repeat until all page references are processed.
-4. Count the total number of page faults and page hits.
-
-##### Example
-
-Reference String:`7, 0, 1, 2, 0, 3, 0, 4`  
-Number of Frames: `3`
-
-| Page | Frames After Replacement | Result |
-|------|--------------------------|--------|
-| 7 | 7 - - | Fault |
-| 0 | 7 0 - | Fault |
-| 1 | 7 0 1 | Fault |
-| 2 | 2 0 1 | Fault (7 removed) |
-| 0 | 2 0 1 | Hit |
-| 3 | 2 0 3 | Fault (1 removed) |
-| 0 | 2 0 3 | Hit |
-| 4 | 4 0 3 | Fault (2 removed) |
-
-- Total Page Faults: 6
-- Total Page Hits: 2
-
-##### B. First-In-First-Out (FIFO)
-
-The FIFO algorithm removes the page that entered memory first (the oldest page).
-
-##### Steps
-
-1. Start with empty page frames.
-2. For each page reference:
-   - Check whether the page is already present in a frame.
-   - If the page is present:
-     - It is a **page hit**.
-   - If the page is not present:
-     - It is a **page fault**.
-     - If there is an empty frame, load the page into it.
-     - Otherwise:
-       - Remove the page that entered memory first.
-       - Insert the new page into the freed frame.
-3. Repeat until all page references are processed.
-4. Count the total number of page faults and page hits.
-
-##### Example
-
-Reference String: `7, 0, 1, 2, 0, 3, 0, 4`  
-Number of Frames: `3`
-
-| Page | Frames After Replacement | Result |
-|------|--------------------------|--------|
-| 7 | 7 - - | Fault |
-| 0 | 7 0 - | Fault |
-| 1 | 7 0 1 | Fault |
-| 2 | 2 0 1 | Fault (7 removed) |
-| 0 | 2 0 1 | Hit |
-| 3 | 2 3 1 | Fault (0 removed) |
-| 0 | 2 3 0 | Fault (1 removed) |
-| 4 | 4 3 0 | Fault (2 removed) |
-
-- Total Page Faults: 7  
-- Total Page Hits: 1
-
-##### C. Optimal Page Replacement
-
-The Optimal Page Replacement algorithm removes the page that will not be used for the longest period in the future.
-
-##### Steps
-
-1. Start with empty page frames.
-2. For each page reference:
-   - Check whether the page is already present in a frame.
-   - If the page is present:
-     - It is a **page hit**.
-   - If the page is not present:
-     - It is a **page fault**.
-     - If there is an empty frame, load the page into it.
-     - Otherwise:
-       - Look ahead in the reference string.
-       - Find the page whose next use is farthest in the future (or is never used again).
-       - Remove that page from memory.
-       - Insert the new page into the freed frame.
-3. Repeat until all page references are processed.
-4. Count the total number of page faults and page hits.
-
-##### Example
-
-Reference String: `7, 0, 1, 2, 0, 3, 0, 4`  
-Number of Frames: `3`
-
-| Page | Frames After Replacement | Result |
-|------|--------------------------|--------|
-| 7 | 7 - - | Fault |
-| 0 | 7 0 - | Fault |
-| 1 | 7 0 1 | Fault |
-| 2 | 2 0 1 | Fault (7 removed) |
-| 0 | 2 0 1 | Hit |
-| 3 | 3 0 1 | Fault (2 removed) |
-| 0 | 3 0 1 | Hit |
-| 4 | 4 0 1 | Fault (3 removed) |
-
-- Total Page Faults: 6  
-- Total Page Hits: 2
-
-#### 4. Thrashing
+#### 3. Thrashing
 **Thrashing** occurs when a system spends more time handling page faults than executing actual processes. This can happen if the size of process is larger than the available physical memory. Meaning, if the size of your RAM is less, the system may constantly swap pages in and out of memory, which leads to thrashing. To avoid thrashing, the OS will implement strategies such as adjusting the degree of multiprogramming or using working set models.
 
 Consider that, a program is contains four pages: P1, P2, P3, P4. Physical memory has only two available frames: F1, F2. Initially, the page table will look like this −
@@ -432,9 +312,47 @@ The page replacement algorithms decide which memory pages to page out (swap out,
 The different page replacement algorithms are described as follows:
 
 #### 1. First-In-First-Out (FIFO) Algorithm:
-A FIFO replacement algorithm associates with each page the time when that page was brought into memory. When a page must be replaced, the oldest page is chosen to swap out. We can create a FIFO queue to hold all pages in memory. We replace the page at the head of the queue. When a page is brought into memory, we insert it at the tail of the queue. Example:
+A FIFO replacement algorithm associates with each page the time when that page was brought into memory. When a page must be replaced, the oldest page is chosen to swap out. We can create a FIFO queue to hold all pages in memory. We replace the page at the head of the queue. When a page is brought into memory, we insert it at the tail of the queue. 
+
+Example:
 ![Question](https://raw.githubusercontent.com/podummy04/images/main/IT/Os/week3/OSweek3img18.png)
 Note: For some page-replacement algorithms, the page fault rate may increase as the number of allocated frames increases. This most unexpected result is known as Belady's anomaly.
+
+##### Steps
+```Algo
+1. Start with empty page frames.
+2. For each page reference:
+   -> Check whether the page is already present in a frame.
+   -> If the page is present:
+     - It is a page hit.
+   -> If the page is not present:
+     - It is a page fault.
+     - If there is an empty frame, load the page into it.
+     - Otherwise:
+       --> Remove the page that entered memory first (oldest page).
+       --> Insert the new page into the freed frame.
+3. Repeat until all page references are processed.
+4. Count the total number of page faults and page hits.
+```
+
+##### Example
+
+Reference String: `7, 0, 1, 2, 0, 3, 0, 4`  
+Number of Frames: `3`
+
+| Page | Frames After Replacement | Result |
+|------|--------------------------|--------|
+| 7 | 7 - - | Fault |
+| 0 | 7 0 - | Fault |
+| 1 | 7 0 1 | Fault |
+| 2 | 2 0 1 | Fault (7 removed) |
+| 0 | 2 0 1 | Hit |
+| 3 | 2 3 1 | Fault (0 removed) |
+| 0 | 2 3 0 | Fault (1 removed) |
+| 4 | 4 3 0 | Fault (2 removed) |
+
+- Total Page Faults: 7
+- Total Page Hits: 1
 
 ### 2. Optimal Page Replacement algorithm:
 One result of the discovery of Belady's anomaly was the search for an optimal page replacement algorithm. An optimal page-replacement algorithm has the lowest page-fault rate of all algorithms, and will never suffer from Belady's anomaly. Such an algorithm does exist, and has been called OPT or MIN.
@@ -442,6 +360,45 @@ One result of the discovery of Belady's anomaly was the search for an optimal pa
 It is simply “Replace the page that will not be used for the longest period of time”. Use of this page-replacement algorithm guarantees the lowest possible page fault rate for a fixed number of frames.
 
 ![Question](https://raw.githubusercontent.com/podummy04/images/main/IT/Os/week3/OSweek3img19.png)
+
+##### Steps
+
+```algo
+1. Start with empty page frames.
+2. For each page reference:
+   -> Check whether the page is already present in a frame.
+   -> If the page is present:
+     - It is a page hit.
+   -> If the page is not present:
+     - It is a page fault.
+     - If there is an empty frame, load the page into it.
+     - Otherwise:
+       --> Look ahead in the reference string.
+       --> Find the page whose next use is farthest in the future (or is never used again).
+       --> Remove that page from memory.
+       --> Insert the new page into the freed frame.
+3. Repeat until all page references are processed.
+4. Count the total number of page faults and page hits.
+```
+
+##### Example
+
+Reference String: `7, 0, 1, 2, 0, 3, 0, 4`  
+Number of Frames: `3`
+
+| Page | Frames After Replacement | Result |
+|------|--------------------------|--------|
+| 7 | 7 - - | Fault |
+| 0 | 7 0 - | Fault |
+| 1 | 7 0 1 | Fault |
+| 2 | 2 0 1 | Fault (7 removed) |
+| 0 | 2 0 1 | Hit |
+| 3 | 3 0 1 | Fault (2 removed) |
+| 0 | 3 0 1 | Hit |
+| 4 | 4 0 1 | Fault (3 removed) |
+
+- Total Page Faults: 6  
+- Total Page Hits: 2
 
 ### 3. Least Recently Used (LRU) Page Replacement
 The LRU is another popular page replacement algorithm. In this algorithm, the page that has not been used for the longest period of time will be replaced first. Meaning, the page that was least recently used will be removed to make space for the new page. This work like memory cache, where the item that has not been touched for the longest time is removed first.
@@ -451,6 +408,48 @@ This algorithm uses timestamps to keep track of page usage. When a page is acces
 ![Question](https://raw.githubusercontent.com/podummy04/images/main/IT/Os/week3/OSweek3img20.png)
 
 The main drawback of LRU algorithm is that it can be **expensive** and **difficult** to implement. We need to keep track of the order of page usage, which requires data structures like stacks or linked lists. Also, updating the timestamps for each page access can be costly in terms of time and space complexity. However, LRU is the **most popular** page replacement algorithm used in many operating systems.
+
+##### Steps
+
+```algo
+1. Start with empty page frames.
+2. For each page reference:
+   -> Check whether the page is already present in a frame.
+   -> If the page is present:
+     - It is a page hit.
+     - Update its recent-use information.
+   -> If the page is not present:
+     - It is a page fault.
+     - If there is an empty frame, load the page into it.
+     - Otherwise:
+       --> Find the page that was used least recently.
+       --> Remove that page from memory.
+       --> Insert the new page into the freed frame.
+3. Repeat until all page references are processed.
+4. Count the total number of page faults and page hits.
+```
+
+##### Example
+
+Reference String:`7, 0, 1, 2, 0, 3, 0, 4`  
+Number of Frames: `3`
+
+| Page | Frames After Replacement | Result |
+|------|--------------------------|--------|
+| 7 | 7 - - | Fault |
+| 0 | 7 0 - | Fault |
+| 1 | 7 0 1 | Fault |
+| 2 | 2 0 1 | Fault (7 removed) |
+| 0 | 2 0 1 | Hit |
+| 3 | 2 0 3 | Fault (1 removed) |
+| 0 | 2 0 3 | Hit |
+| 4 | 4 0 3 | Fault (2 removed) |
+
+- Total Page Faults: 6
+- Total Page Hits: 2
+
+---
+
 ### 4. LRU Approximation
 In this algorithm, reference bits are associated with each entry in the page table. Initially, all bits are cleared (0) by the OS. As a process executes, the hardware sets the reference bit (1) for each referenced page. By checking these bits later, the OS can identify which pages were recently used.
 
