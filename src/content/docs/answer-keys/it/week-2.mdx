@@ -2,6 +2,10 @@
 title: Week 2 Answer Keys
 description: Solutions and answer keys for IT Department Week 2 problems
 ---
+## Test 2 (ECE) 
+**Total Questions: 45**
+
+---
 
 ## Question 1
 1. The speed of a boat when travelling downstream is 32 km/h, whereas when 
@@ -1073,3 +1077,91 @@ As a result, the system cannot make further progress until the deadlock is resol
 
 ---
 
+## Question 42
+
+42. Which of the following is NOT a necessary condition for deadlock?
+
+- A) Mutual Exclusion
+- B) Hold and Wait
+- C) Process Synchronization
+- D) Circular Wait
+
+Correct Answer: C) Process Synchronization
+
+Explanation:
+
+A deadlock can occur only when all four Coffman conditions are present:
+
+• Mutual Exclusion  
+• Hold and Wait  
+• No Preemption  
+• Circular Wait
+
+Process synchronization helps coordinate processes but is not one of the necessary conditions for deadlock.
+
+---
+
+## Question 43
+
+43. A system is said to be in a safe state if:
+
+- A) No process is running
+- B) There exists at least one safe sequence
+- C) All resources are free
+- D) Deadlock has already occurred
+
+Correct Answer: B) There exists at least one safe sequence
+
+Explanation:
+
+A system is considered safe when there exists at least one order in which all processes can obtain the required resources and complete execution.
+
+Such an order is called a safe sequence.
+
+A safe state guarantees that deadlock can be avoided if resources are allocated carefully.
+
+---
+
+## Question 44
+
+44. Which graph is used for deadlock detection when there is only one instance of each resource type?
+
+- A) Precedence Graph
+- B) Resource Allocation Graph
+- C) Wait-For Graph
+- D) State Transition Graph
+
+Correct Answer: C) Wait-For Graph
+
+Explanation:
+
+A Wait-For Graph is a simplified form of a Resource Allocation Graph used when each resource type has only one instance.
+
+In this graph, nodes represent processes and edges indicate that one process is waiting for another.
+
+If a cycle exists in the Wait-For Graph, a deadlock is present.
+
+---
+
+## Question 45
+
+45. In the Resource Request Algorithm of Banker’s Algorithm, after verifying Request ≤ Need and Request ≤ Available, what happens next?
+
+- A) Process is terminated
+- B) Resources are allocated temporarily and safety algorithm is checked
+- C) Deadlock is declared immediately
+- D) All resources are released
+
+Correct Answer: B) Resources are allocated temporarily and safety algorithm is checked
+
+Explanation:
+
+Once the requested resources satisfy both Request ≤ Need and Request ≤ Available, the system assumes the allocation temporarily.
+
+The available, allocated, and needed resource values are updated accordingly.
+
+The Safety Algorithm is then executed to verify whether the system remains in a safe state.
+
+Only if the system stays safe is the resource request permanently granted.
+
+---
