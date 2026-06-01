@@ -503,7 +503,7 @@ Initially, when the degree of multiprogramming increases, the utilization of CPU
 
 The operating system always aims to find the optimal degree of multiprogramming. When thrashing begins, the performance of the system starts to degrade. So the OS will starts to reduce the degree of multiprogramming by swapping out some processes from memory to disk. This way the system can return to a state of optimal performance.
 
-### C. Detecting Thrashing — Working Set Model
+### C. Detecting Thrashing - Working Set Model
 To detect thrashing, the operating system uses working set model introduced by Peter Denning. For each process the OS keeps track of the pages it is currently using, known as its working set (W(t, Δ)). Where,
 
 -  t is the current time.    
