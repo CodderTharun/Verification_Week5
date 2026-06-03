@@ -199,14 +199,6 @@ items: [
       
     ],
   },
-  {
-    label: "Digital Signal Processing",
-    collapsed: true,
-    items: [
-      { label: "Week 3", link: "/ece/week-4/dsp" },
-      
-    ],
-  },
 ],
         },
 
@@ -233,6 +225,15 @@ items: [
       { label: "Week 1", link: "/ece/week-1/cprogramming" },
       { label: "Week 2", link: "/eee/week-2/cprogramming" },
       //{ label: "Week 1", link: "/ece/week-1/cprogramming" },
+      //{ label: "Week 1", link: "/ece/week-1/cprogramming" },
+      //{ label: "Week 1", link: "/ece/week-1/cprogramming" },
+    ],
+  },
+     {
+    label: "Embedded C",
+    collapsed: true,
+    items: [
+      { label: "Week 3", link: "/eee/week-3/embededc" },
       //{ label: "Week 1", link: "/ece/week-1/cprogramming" },
       //{ label: "Week 1", link: "/ece/week-1/cprogramming" },
     ],
@@ -490,6 +491,17 @@ items: [
               collapsed: true,
               items: [
                 { label: "Week 3", link: "/mech/week-3/fluid-mechanics" },
+                //{ label: "Week 2", link: "/mech/week-2/strength-materials" },
+                //{ label: "Strength of Materials", link: "/mech/week-1/strength-materials" },
+                //{ label: "Strength of Materials", link: "/mech/week-1/strength-materials" },
+                //{ label: "Strength of Materials", link: "/mech/week-1/strength-materials" },
+              ],
+            },
+            {
+              label: "Manufacturing Process",
+              collapsed: true,
+              items: [
+                { label: "Week 4", link: "/mech/week-4/manufacturing-process" },
                 //{ label: "Week 2", link: "/mech/week-2/strength-materials" },
                 //{ label: "Strength of Materials", link: "/mech/week-1/strength-materials" },
                 //{ label: "Strength of Materials", link: "/mech/week-1/strength-materials" },
