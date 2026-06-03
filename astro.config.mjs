@@ -131,7 +131,17 @@ items: [
       //{ label: "Week 5", link: "/ece/week-1/digital-logic" },
     ],
   },
-
+{
+    label: "Communications",
+    collapsed: true,
+    items: [
+      { label: "Week 4", link: "/ece/week-4/communications" },
+      //{ label: "Week 2", link: "/ece/week-1/digital-logic" },
+      //{ label: "Week 3", link: "/ece/week-1/digital-logic" },
+      //{ label: "Week 4", link: "/ece/week-1/digital-logic" },
+      //{ label: "Week 5", link: "/ece/week-1/digital-logic" },
+    ],
+  },
   {
     label: "Network Analysis",
     collapsed: true,
@@ -470,6 +480,17 @@ items: [
               items: [
                 { label: "Week 1", link: "/mech/week-1/strength-materials" },
                 { label: "Week 2", link: "/mech/week-2/strength-materials" },
+                //{ label: "Strength of Materials", link: "/mech/week-1/strength-materials" },
+                //{ label: "Strength of Materials", link: "/mech/week-1/strength-materials" },
+                //{ label: "Strength of Materials", link: "/mech/week-1/strength-materials" },
+              ],
+            },
+             {
+              label: "Heat and Mass Transfer",
+              collapsed: true,
+              items: [
+                { label: "Week 4", link: "/mech/week-4/heat-mass-transfer" },
+                //{ label: "Week 2", link: "/mech/week-2/strength-materials" },
                 //{ label: "Strength of Materials", link: "/mech/week-1/strength-materials" },
                 //{ label: "Strength of Materials", link: "/mech/week-1/strength-materials" },
                 //{ label: "Strength of Materials", link: "/mech/week-1/strength-materials" },
