@@ -429,7 +429,7 @@ items: [
     items: [
       { label: "Week 2", link: "/it/week-2/sdlc" },
       { label: "Week 3", link: "/it/week-3/sdlc" },
-      //{ label: "Week 4", link: "/it/week-1/sdlc" },
+      { label: "Week 4", link: "/it/week-4/sdlc" },
       //{ label: "Week ", link: "/it/week-1/sdlc" },
     ],
   },
