@@ -239,7 +239,7 @@ $$
     -   **Right Shift (Delay):** Replacing t with t−k (e.g., x(t−2)) shifts the signal to the right.
     -   **Left Shift (Advance):** Replacing t with t+k (e.g., x(t+2)) shifts the signal to the left.
     -   **Combined Operations:** Signals can be both folded and shifted, such as x(−t−2), which represents a **fold and left shift**, or x(−t+2), which represents a **fold and right shift**.
-   ### Property  
+   #### Property  
   
 If  
   
@@ -294,7 +294,7 @@ where:
 - \(0 < a < 1\) : Time Expansion  
 
   
-### Time Compression  
+#### Time Compression  
   
 When \(a > 1\),  
   
@@ -544,7 +544,7 @@ The output of an LTI system is obtained by convolving the input with the impulse
   }}
 />
 
-### Continuous Time
+### A. Continuous Time
 
 
 $$
@@ -555,7 +555,7 @@ $$
 y(t)=\int_{-\infty}^{\infty} x(\tau)\,h(t-\tau)\,d\tau
 $$
 
-### Discrete Time
+### B. Discrete Time
 
 
 $$
@@ -1165,13 +1165,13 @@ $$
 b_0=(-s_1)(-s_2)\cdots(-s_n)  
 $$
 
-### For Odd Order
+#### For Odd Order
 
 $$  
 K_n=b_0  
 $$
 
-### For Even Order
+#### For Even Order
 
 $$  
 K_n=\frac{b_0}{\sqrt{1+\epsilon^2}}  
@@ -1206,7 +1206,7 @@ is the passband cutoff frequency.
 -   Attenuation (< 0.1) for (\Omega \ge 4) rad/sec
     
 
-### Step 1: Determine Order
+#### Step 1: Determine Order
 
 Using the Chebyshev design equations,
 
@@ -1214,7 +1214,7 @@ $$
 n=3  
 $$
 
-### Step 2: Obtain Normalized Transfer Function
+#### Step 2: Obtain Normalized Transfer Function
 
 From the 3 dB Chebyshev table,
 
@@ -1223,7 +1223,7 @@ $$
 H_n(s)=\frac{0.25}{s^3+0.59s^2+0.93s+0.25}
 $$
 
-### Step 3: Frequency Scaling
+#### Step 3: Frequency Scaling
 
 Since
 
