@@ -268,6 +268,15 @@ items: [
       //{ label: "Week 1", link: "/ece/week-1/cprogramming" },
     ],
   },
+  {
+    label: "Power Systems",
+    collapsed: true,
+    items: [
+      { label: "Week 4", link: "/eee/week-4/power-systems" },
+      //{ label: "Week 1", link: "/ece/week-1/cprogramming" },
+      //{ label: "Week 1", link: "/ece/week-1/cprogramming" },
+    ],
+  },
 {
     label: "Electrical Vehicles",
     collapsed: true,
