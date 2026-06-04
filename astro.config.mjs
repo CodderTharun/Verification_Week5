@@ -530,6 +530,14 @@ items: [
               ],
             },
             {
+              label: "Theory of Machines",
+              collapsed: true,
+              items: [
+                { label: "Week 4", link: "/mech/week-4/theory-of-machines" },
+                 //{ label: "Week 1", link: "/mech/week-1/thermodynamics" },
+              ],
+            },
+            {
               label: "Kinematics of Machinery",
               collapsed: true,
               items: [
