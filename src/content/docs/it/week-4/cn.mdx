@@ -29,19 +29,19 @@ The Session Layer uses synchronization and resynchronization techniques to ensur
 |---|---|
 | **Session Establishment** | Establishes and manages sessions (connection-oriented or connectionless); maps sessions to transport connections. |
 
-![Week 3 CN Diagram](https://raw.githubusercontent.com/podummy04/images/main/IT/CN/week3/1.png)
+![Week 3 CN Diagram](https://github.com/CodderTharun/-WEEK-2-IMAGES/blob/main/IT/CN/a.jpeg?raw=true)
 
 | **Communication Synchronization** | Uses synchronization bits and checkpoints for reliable connectivity and recovery. |
 
-![Week 3 CN Diagram](https://raw.githubusercontent.com/podummy04/images/main/IT/CN/week3/2.png)
+![Week 3 CN Diagram](https://github.com/CodderTharun/-WEEK-2-IMAGES/blob/main/IT/CN/b.jpeg?raw=true)
 
 | **Dialog Management** | Decides whose turn it is to transmit. Uses a token mechanism for half-duplex, or supports full-duplex for simultaneous transmission. |
 
-![Week 3 CN Diagram](https://raw.githubusercontent.com/podummy04/images/main/IT/CN/week3/3.png)
+![Week 3 CN Diagram](https://github.com/CodderTharun/-WEEK-2-IMAGES/blob/main/IT/CN/c.jpeg?raw=true)
 
 | **Data Transfer** | Manages data exchange between systems. |
 
-![Week 3 CN Diagram](https://raw.githubusercontent.com/podummy04/images/main/IT/CN/week3/4.png)
+![Week 3 CN Diagram](https://github.com/CodderTharun/-WEEK-2-IMAGES/blob/main/IT/CN/d.jpeg?raw=true)
 
 ---
 
@@ -94,18 +94,14 @@ Supports streams of sockets over **RDMA** (Remote Direct Memory Access) network 
 
 The **Presentation Layer** is responsible for translating data between the application layer and the lower network layers. It acts as an intermediary that formats and encrypts data to ensure compatibility between different systems.
 
-![Week 3 CN Diagram](https://raw.githubusercontent.com/podummy04/images/main/IT/CN/week3/5.png)
+![Week 3 CN Diagram](https://github.com/CodderTharun/-WEEK-2-IMAGES/blob/main/IT/CN/e.jpeg?raw=true)
 
-<figure>
-  <img src="presentation-layer-diagram.png" alt="Presentation Layer in OSI Model" />
-  <figcaption>Figure: Presentation Layer position in the OSI Model</figcaption>
-</figure>
 
 ---
 
 ### A. Data Compression & Encryption
 
-![Week 3 CN Diagram](https://raw.githubusercontent.com/podummy04/images/main/IT/CN/week3/6.png)
+![Week 3 CN Diagram](https://github.com/CodderTharun/-WEEK-2-IMAGES/blob/main/IT/CN/f.jpeg?raw=true)
 
 #### 1. Data Compression
 
@@ -147,7 +143,7 @@ Encrypts data between web browsers and servers. Provides **authentication**, **c
 
 Allows exchange of different data types (text, images, audio) over email. Enables email clients to interpret and display various content types by specifying format and encoding.
 
-![Week 3 CN Diagram](https://raw.githubusercontent.com/podummy04/images/main/IT/CN/week3/7.png)
+![Week 3 CN Diagram](https://github.com/CodderTharun/-WEEK-2-IMAGES/blob/main/IT/CN/g.jpeg?raw=true)
 
 ---
 
@@ -172,7 +168,7 @@ The Presentation Layer standardizes data formats and encoding schemes so diverse
 
 ### B. HTTP Request & Response Structure
 
-![Week 3 CN Diagram](https://raw.githubusercontent.com/podummy04/images/main/IT/CN/week3/8.png)
+![Week 3 CN Diagram](https://github.com/CodderTharun/-WEEK-2-IMAGES/blob/main/IT/CN/h.jpeg?raw=true)
 
 #### 1. Request Components
 
@@ -243,7 +239,7 @@ These limitations led to **HTTP/2** and **HTTP/3**, which improve speed and effi
 
 ### F. HTTP Response Structure
 
-![Week 3 CN Diagram](https://raw.githubusercontent.com/podummy04/images/main/IT/CN/week3/9.png)
+![Week 3 CN Diagram](https://github.com/CodderTharun/-WEEK-2-IMAGES/blob/main/IT/CN/i.jpeg?raw=true)
 
 An HTTP Response consists of three main parts.
 
@@ -280,7 +276,7 @@ On errors, the body may include:
 
 ## HTTPS — HyperText Transfer Protocol Secure
 
-![Week 3 CN Diagram](https://raw.githubusercontent.com/podummy04/images/main/IT/CN/week3/10.png)
+![Week 3 CN Diagram](https://github.com/CodderTharun/-WEEK-2-IMAGES/blob/main/IT/CN/j.jpeg?raw=true)
 
 **HTTPS** is the secure variant of HTTP. It encrypts data transfer between the user's browser and the website using **SSL/TLS**.
 
@@ -339,10 +335,6 @@ This ensures:
 - **Integrity** — Data cannot be altered in transit.
 - **Authentication** — Client verifies server identity; prevents impersonation.
 
-<figure>
-  <img src="tls-handshake-diagram.png" alt="TLS Handshake Process" />
-  <figcaption>Figure: TLS Handshake between Browser and Server</figcaption>
-</figure>
 
 ---
 
@@ -394,7 +386,7 @@ Public access without a specific username/password. Users log in with `anonymous
 
 ### C. How FTP Works
 
-![Week 3 CN Diagram](https://raw.githubusercontent.com/podummy04/images/main/IT/CN/week3/11.png)
+![Week 3 CN Diagram](https://github.com/CodderTharun/-WEEK-2-IMAGES/blob/main/IT/CN/l.jpeg?raw=true)
 
 FTP uses two communication channels:
 
@@ -411,10 +403,7 @@ FTP uses two communication channels:
 4. A separate data connection is established for file transfer.
 5. Data connection is closed after transfer.
 
-<figure>
-  <img src="ftp-working-diagram.png" alt="How FTP Works" />
-  <figcaption>Figure: FTP Active vs Passive Connection Model</figcaption>
-</figure>
+
 
 ---
 
@@ -525,7 +514,7 @@ sftp> put -r local-directory
 
 ### E. Advantages & Disadvantages of SFTP
 
-![Week 3 CN Diagram](https://raw.githubusercontent.com/podummy04/images/main/IT/CN/week3/12.png)
+![Week 3 CN Diagram](https://github.com/CodderTharun/-WEEK-2-IMAGES/blob/main/IT/CN/l.jpeg?raw=true)
 
 | Advantages | Disadvantages |
 |---|---|
@@ -565,12 +554,8 @@ $$
 \text{Root Server} \rightarrow \text{TLD Server} \rightarrow \text{Authoritative Server}
 $$
 
-<figure>
-  <img src="dns-hierarchy-diagram.png" alt="DNS Hierarchy" />
-  <figcaption>Figure: DNS Hierarchical Structure</figcaption>
-</figure>
 
-![Week 3 CN Diagram](https://raw.githubusercontent.com/podummy04/images/main/IT/CN/week3/13.png)
+![Week 3 CN Diagram](https://github.com/CodderTharun/-WEEK-2-IMAGES/blob/main/IT/CN/m.jpeg?raw=true)
 
 ---
 
@@ -598,7 +583,7 @@ $$
 
 > A **zone** is an administrative unit; a **domain** is a subtree.
 
-![Week 3 CN Diagram](https://raw.githubusercontent.com/podummy04/images/main/IT/CN/week3/14.png)
+![Week 3 CN Diagram](https://github.com/CodderTharun/-WEEK-2-IMAGES/blob/main/IT/CN/n.jpeg?raw=true))
 
 ---
 
@@ -610,13 +595,13 @@ $$
 | **Country Domains** | `.in` (India), `.us`, `.uk` |
 | **Inverse Domains** | IP-to-domain name mapping (reverse DNS lookup) |
 
-![Week 3 CN Diagram](https://raw.githubusercontent.com/podummy04/images/main/IT/CN/week3/15.png)
+![Week 3 CN Diagram](https://github.com/CodderTharun/-WEEK-2-IMAGES/blob/main/IT/CN/o.jpeg?raw=true)
 
 ---
 
 ### D. DNS Lookup (DNS Resolution)
 
-![Week 3 CN Diagram](https://raw.githubusercontent.com/podummy04/images/main/IT/CN/week3/16.png)
+![Week 3 CN Diagram](https://github.com/CodderTharun/-WEEK-2-IMAGES/blob/main/IT/CN/p.jpeg?raw=true)
 
 **DNS Lookup** is the process of translating a domain name into its corresponding IP address.
 
