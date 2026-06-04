@@ -143,6 +143,26 @@ items: [
     ],
   },
   {
+    label: "Embedded C",
+    collapsed: true,
+    items: [
+      { label: "Week 4", link: "/eee/week-3/embededc" },
+      //{ label: "Week 1", link: "/ece/week-1/cprogramming" },
+      //{ label: "Week 1", link: "/ece/week-1/cprogramming" },
+    ],
+  },
+  {
+    label: "Control Sytems",
+    collapsed: true,
+    items: [
+      { label: "Week 4", link: "/eee/week-3/control-systems" },
+      //{ label: "Week 2", link: "/ece/week-1/networkanalysis" },
+      //{ label: "Week 3", link: "/ece/week-1/networkanalysis" },
+      //{ label: "Week 4", link: "/ece/week-1/networkanalysis" },
+      //{ label: "Week 5", link: "/ece/week-1/networkanalysis" },
+    ],
+  },
+  {
     label: "Network Analysis",
     collapsed: true,
     items: [
@@ -305,6 +325,7 @@ items: [
       //{ label: "Week 5", link: "/ece/week-1/networkanalysis" },
     ],
   },
+  
   {
     label: "VLSI",
     collapsed: true,
