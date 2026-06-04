@@ -66,18 +66,15 @@ export default defineConfig({
                 { label: "Logical and Analytical Reasoning", link: "/aptitude/week-3/logicalreasoning" },
               ],
             },
-            // {
-            //   label: "Week 4",
-            //   collapsed: true,
-            //   items: [
-            //     { label: "Overview", link: "/aptitude/week-4/" },
-            //     { label: "Quantitative Ability", link: "/aptitude/week-4/quantitative-ability" },
-            //     { label: "Logical Reasoning", link: "/aptitude/week-4/logical-reasoning" },
-            //     { label: "Verbal Reasoning", link: "/aptitude/week-4/verbal-reasoning" },
-            //     { label: "Data Interpretation", link: "/aptitude/week-4/data-interpretation" },
-            //     { label: "Problem Solving", link: "/aptitude/week-4/problem-solving" },
-            //   ],
-            // },
+             {
+               label: "Week 4",
+               collapsed: true,
+               items: [
+            
+                 { label: "Quantitative Ability", link: "/aptitude/week-4/quantitative-ability" },
+            
+            ],
+            },
             // {
             //   label: "Week 5",
             //   collapsed: true,
