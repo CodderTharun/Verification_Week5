@@ -306,6 +306,17 @@ items: [
     ],
   },
   {
+    label: "VLSI",
+    collapsed: true,
+    items: [
+      { label: "Week 4", link: "/eee/week-4/vlsi" },
+      //{ label: "Week 2", link: "/ece/week-1/networkanalysis" },
+      //{ label: "Week 3", link: "/ece/week-1/networkanalysis" },
+      //{ label: "Week 4", link: "/ece/week-1/networkanalysis" },
+      //{ label: "Week 5", link: "/ece/week-1/networkanalysis" },
+    ],
+  },
+  {
     label: "Control Sytems",
     collapsed: true,
     items: [
