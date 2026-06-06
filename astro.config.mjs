@@ -5,6 +5,7 @@ import starlightThemeRapide from 'starlight-theme-rapide'
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 
+
 export default defineConfig({
    site: 'https://p-cs-verification-7lkg.vercel.app', 
   integrations: [
@@ -656,4 +657,7 @@ items: [
 		}
     ),
   ],
+  markdown: {
+    gfm: true
+  }
 });
