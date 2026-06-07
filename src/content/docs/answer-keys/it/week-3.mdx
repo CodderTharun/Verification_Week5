@@ -1,105 +1,1234 @@
 ---
-title: IT Department - Week 3 Answer Keys
+title: Week 3 Answer Keys
 description: Solutions and answer keys for IT Department Week 3 problems
 ---
 
-# IT Department - Week 3 Answer Keys
+## Question 1
 
-## Data Structures and Algorithms (DSA)
+1. If in a certain code language ‘SECTOR’ is written as ‘SOTCER’, then how will ‘MOTHER’ be written in that code?
 
-### Problem Set 1: Dynamic Programming
-**Q1: Fibonacci using DP**
-```
-DP[n] = DP[n-1] + DP[n-2]
-Base: DP[0]=0, DP[1]=1
-Time: O(n), Space: O(n)
-```
+- A) MTOHER
+- B) MEHTOR
+- C) MEHOTR
+- D) METOHR
 
-**Q2: 0/1 Knapsack Problem**
-```
-DP[i][w] = max of:
-1. Don't include item i: DP[i-1][w]
-2. Include item i: DP[i-1][w-weight[i]] + value[i]
-```
+**Correct Answer:** B) MEHTOR
 
-## Computer Networks (CN)
+**Explanation:**
 
-### Problem Set 1: Protocol Analysis
-**Q1: TCP Flow Control**
-```
-Answer: Sliding window mechanism
-- Sender window size controlled by receiver
-- Prevents buffer overflow
-```
+Observe the position pattern:
 
-**Q2: Congestion Control Algorithms**
-- AIMD: Additive Increase Multiplicative Decrease
-- Slow start: Exponential increase phase
-- Congestion avoidance: Linear increase
+SECTOR → SOTCER
 
-## Object-Oriented Programming (OOPS)
+Position order changes from:
 
-### Problem Set 1: Design Patterns
-**Q1: Singleton Pattern**
-```
-Answer: Only one instance of class
-- Private constructor
-- Static getInstance() method
-```
+1 2 3 4 5 6 → 1 5 4 3 2 6
 
-**Q2: Observer Pattern**
-```
-Answer: Subject notifies observers of changes
-- Loose coupling
-- Event-driven architecture
-```
+Applying the same pattern to MOTHER:
 
-## Operating Systems (OS)
+M O T H E R
 
-### Problem Set 1: Virtual Memory
-**Q1: Page Fault Handling**
-```
-Answer: Steps for page fault
-1. Interrupt handling
-2. Find page location on disk
-3. Load to memory
-4. Update page table
-5. Resume process
-```
+Rearranging as 1, 5, 4, 3, 2, 6 gives:
 
-**Q2: TLB (Translation Lookaside Buffer)**
-```
-Answer: Cache for page table entries
-- Speeds up virtual to physical translation
-- Hit rate improves performance significantly
-```
+M E H T O R
 
-## Database Management Systems (DBMS)
-
-### Problem Set 1: Transactions and Locking
-**Q1: Deadlock Example**
-```
-Transaction 1: Lock A, Request B
-Transaction 2: Lock B, Request A
-→ Circular wait → Deadlock
-```
-
-**Q2: Isolation Levels**
-- Read Uncommitted: Dirty reads possible
-- Read Committed: No dirty reads
-- Repeatable Read: No dirty/non-repeatable reads
-- Serializable: Complete isolation
+Therefore, MOTHER → MEHTOR.
 
 ---
 
-## Checkpoints
+## Question 2
 
-| Concept | Verification |
-|---------|--------------|
-| DP Optimization | Check with small cases first |
-| TCP States | SYN, ESTABLISHED, FIN sequences |
-| OOP Design | Code should be DRY and SOLID |
-| Virtual Memory | Consider page fault rate |
-| Transactions | Verify ACID properties |
+2. If ‘DOG’ is called ‘COW’, ‘COW’ is called ‘LION’, ‘LION’ is called ‘BUFFALO’, ‘BUFFALO’ is called ‘OX’, and ‘OX’ is called ‘CAT’, then which of the following animals is a wild one?
 
-**Complete:** Week 3 advanced concepts review
+- A) DOG
+- B) BUFFALO
+- C) LION
+- D) OX
+
+**Correct Answer:** B) BUFFALO
+
+**Explanation:**
+
+The actual wild animal is Lion.
+
+According to the coding:
+
+LION → BUFFALO
+
+Therefore, the name assigned to the wild animal is BUFFALO.
+
+---
+
+## Question 3
+
+3. In a college party, 5 girls are sitting in a row. P is to the left of M and to the right of O. R is sitting to the right of N but to the left of O. Who is sitting in the middle?
+
+- A) O
+- B) P
+- C) R
+- D) N
+
+**Correct Answer:** A) O
+
+**Explanation:**
+
+P is left of M and right of O:
+
+O – P – M
+
+R is right of N and left of O:
+
+N – R – O
+
+Combining:
+
+N – R – O – P – M
+
+O occupies the middle position.
+
+---
+
+## Question 4
+
+4. Six persons are sitting in a circle facing the centre. Parikh is between Babita and Narendra. Asha is between Chitra and Pankaj. Chitra is to the immediate left of Babita. Who is to the immediate right of Babita?
+
+- A) Parikh
+- B) Narendra
+- C) Chitra
+- D) Asha
+
+**Correct Answer:** A) Parikh
+
+**Explanation:**
+
+Arranging according to the given conditions:
+
+Babita → Parikh → Narendra → Pankaj → Asha → Chitra
+
+Since everyone faces the centre, the immediate right of Babita is Parikh.
+
+---
+
+## Question 5
+
+5. There are six houses in a row. Mr Lal has Mr Bhasin and Mr Sachdeva as neighbours. Mr Bhatia has Mr Gupta and Mr Sharma as neighbours. Mr Gupta's house is not next to Mr Bhasin or Mr Sachdeva, and Mr Sharma does not live next to Mr Sachdeva. Who are Mr Bhasin's next-door neighbours?
+
+- A) Mr Lal and Mr Bhatia
+- B) Mr Lal and Mr Sachdeva
+- C) Mr Sharma and Mr Lal
+- D) Only Mr Lal
+
+**Correct Answer:** C) Mr Sharma and Mr Lal
+
+**Explanation:**
+
+Arranging the houses according to all given conditions:
+
+Sachdeva – Lal – Bhasin – Sharma – Bhatia – Gupta
+
+Therefore, Mr Bhasin's neighbours are Mr Lal and Mr Sharma.
+
+---
+
+## Question 6
+
+6. Find the wrong number in the series:
+
+1, 2, 5, 14, 41, 124
+
+- A) 2
+- B) 5
+- C) 14
+- D) 124
+
+**Correct Answer:** D) 124
+
+**Explanation:**
+
+Pattern:
+
+1 × 3 − 1 = 2
+
+2 × 3 − 1 = 5
+
+5 × 3 − 1 = 14
+
+14 × 3 − 1 = 41
+
+41 × 3 − 1 = 122
+
+Therefore, 124 is incorrect.
+
+---
+
+## Question 7
+
+7. Six members of a family A, B, C, D, E and F are psychologist, manager, advocate, jeweller, doctor and engineer, but not in the same order. What is the profession of E?
+
+I. Doctor is the grandfather of F who is a psychologist.
+
+II. Manager D is married to A.
+
+III. C, who is a jeweller, is married to advocate.
+
+IV. B is the mother of F and E.
+
+V. There are two married couples in the family.
+
+- A) Manager
+- B) Psychologist
+- C) Engineer
+- D) Doctor
+
+**Correct Answer:** C) Engineer
+
+**Explanation:**
+
+Using all the given clues:
+
+A – Doctor
+
+B – Manager
+
+C – Jeweller
+
+D – Advocate
+
+E – Engineer
+
+F – Psychologist
+
+Therefore, E is an Engineer.
+
+---
+
+## Question 8
+
+8. Refer to Question 7. How many male members are there in the family?
+
+- A) Two
+- B) Three
+- C) Four
+- D) Cannot be determined
+
+**Correct Answer:** B) Three
+
+**Explanation:**
+
+B is the mother of E and F.
+
+A is married to B.
+
+C is married to D.
+
+The male members are:
+
+A, D and F
+
+Therefore, the total number of male members is 3.
+
+---
+
+## Question 9
+
+9. Find the next number in the series:
+
+7, 12, 19, 28, 39, ?
+
+- A) 52
+- B) 50
+- C) 51
+- D) 48
+
+**Correct Answer:** A) 52
+
+**Explanation:**
+
+Differences:
+
+12 − 7 = 5
+
+19 − 12 = 7
+
+28 − 19 = 9
+
+39 − 28 = 11
+
+The pattern increases by 2 each time.
+
+Next difference = 13
+
+39 + 13 = 52
+
+Therefore, the next number is 52.
+
+---
+
+## Question 10
+
+10. Shreya started from point P and walked 2 m towards West. She then took a right turn and walked 3 m before taking a left turn and walking 5 m. She finally took a left turn, walked 3 m and stopped at a point Q. How far is point Q from point P?
+
+- A) 5 m
+- B) 6 m
+- C) 7 m
+- D) 8 m
+
+**Correct Answer:** C) 7 m
+
+**Explanation:**
+
+Movement:
+
+- 2 m West
+- 3 m North
+- 5 m West
+- 3 m South
+
+The North and South movements cancel each other.
+
+Net displacement:
+
+2 m West + 5 m West = 7 m West
+
+Therefore, point Q is 7 m from point P.
+
+---
+
+## Question 11
+
+11. A neural network consisting entirely of linear activation functions in all hidden layers behaves as:
+
+- A) A non-linear classifier with high expressive power
+- B) A transformer network
+- C) A single linear transformation regardless of the number of layers
+- D) A recurrent neural network
+
+**Correct Answer:** C) A single linear transformation regardless of the number of layers
+
+**Explanation:**
+
+Multiple linear layers combined together still produce a linear transformation.
+
+Therefore, the network cannot learn complex non-linear relationships.
+
+---
+
+## Question 12
+
+12. Which activation function simultaneously provides negative outputs and helps maintain self-normalizing behavior in deep networks?
+
+- A) ReLU
+- B) Leaky ReLU
+- C) ELU
+- D) SELU
+
+**Correct Answer:** D) SELU
+
+**Explanation:**
+
+SELU is specifically designed for self-normalizing neural networks and helps maintain stable activations with near-zero mean and unit variance.
+
+---
+
+## Question 13
+
+13. A deep network is suffering from vanishing gradients primarily because of repeated multiplication of very small derivatives. Which activation function is most likely contributing to this issue?
+
+- A) ReLU
+- B) Leaky ReLU
+- C) Sigmoid
+- D) SoftPlus
+
+**Correct Answer:** C) Sigmoid
+
+**Explanation:**
+
+Sigmoid activation saturates for large positive and negative values, producing very small gradients that can lead to the vanishing gradient problem.
+
+---
+
+## Question 14
+
+14. Why are positional encodings necessary in Transformers?
+
+- A) To reduce model size
+- B) To normalize gradients
+- C) Because transformers process tokens in parallel and lack inherent sequence order information
+- D) To replace embeddings
+
+**Correct Answer:** C) Because transformers process tokens in parallel and lack inherent sequence order information
+
+**Explanation:**
+
+Since Transformers process all tokens simultaneously, they need positional encodings to understand the order and position of words in a sequence.
+
+---
+
+## Question 15
+
+15. Which of the following combinations correctly describes the source of Queries (Q), Keys (K), and Values (V) in Encoder–Decoder Attention?
+
+- A) Q, K, and V all come from encoder outputs
+- B) Q comes from decoder outputs, while K and V come from encoder outputs
+- C) Q comes from encoder outputs, while K and V come from decoder outputs
+- D) Q, K, and V all come from decoder outputs
+
+**Correct Answer:** B) Q comes from decoder outputs, while K and V come from encoder outputs
+
+**Explanation:**
+
+In Encoder–Decoder Attention, the decoder generates Queries, while the encoder provides Keys and Values, enabling the decoder to focus on relevant parts of the input sequence.
+
+---
+
+## Question 16
+
+16. Which statement correctly differentiates BERT from GPT?
+
+- A) Both use only encoder layers
+- B) GPT uses bidirectional context while BERT uses only left context
+- C) BERT is encoder-only and uses bidirectional context
+- D) GPT is designed primarily for classification tasks
+
+**Correct Answer:** C) BERT is encoder-only and uses bidirectional context
+
+**Explanation:**
+
+BERT uses an encoder-only architecture and analyzes both left and right context simultaneously, whereas GPT uses a decoder-only architecture and predicts tokens autoregressively.
+
+---
+
+## Question 17
+
+17. A researcher wants output probabilities for five mutually exclusive classes such that the probabilities sum exactly to 1. Which output activation function should be used?
+
+- A) Sigmoid
+- B) ReLU
+- C) Tanh
+- D) Softmax
+
+**Correct Answer:** D) Softmax
+
+**Explanation:**
+
+Softmax converts raw output scores into a probability distribution where each probability lies between 0 and 1 and the sum of all probabilities equals 1.
+
+---
+
+## Question 18
+
+18. A rapidly growing social media platform wants to support millions of additional users while minimizing the risk of a single hardware failure bringing down the system. Which approach best satisfies both requirements?
+
+- A) Increase CPU and RAM of the existing server
+- B) Use database replication only
+- C) Add multiple servers behind a load balancer
+- D) Store all frequently accessed data in cache
+
+**Correct Answer:** C) Add multiple servers behind a load balancer
+
+**Explanation:**
+
+Horizontal scaling combined with load balancing improves both scalability and fault tolerance.
+
+Vertical scaling increases capacity but still leaves a single point of failure.
+
+---
+
+## Question 19
+
+19. A distributed system continues serving requests during a network partition, even though some users may temporarily see stale data. Which CAP theorem choice is the system most likely following?
+
+- A) CA
+- B) CP
+- C) AP
+- D) None of the above
+
+**Correct Answer:** C) AP
+
+**Explanation:**
+
+AP systems prioritize Availability and Partition Tolerance.
+
+During partitions, the system remains available even if consistency is temporarily sacrificed.
+
+---
+
+## Question 20
+
+20. Which scenario best demonstrates the primary benefit of database replication rather than sharding?
+
+- A) Splitting user records across multiple databases based on user ID
+- B) Reducing storage requirements by distributing data
+- C) Increasing read throughput by maintaining multiple copies of data
+- D) Ensuring each database stores unique subsets of records
+
+**Correct Answer:** C) Increasing read throughput by maintaining multiple copies of data
+
+**Explanation:**
+
+Replication improves read performance and availability by creating copies of the same data.
+
+Sharding distributes different portions of data across databases.
+
+---
+
+
+## Question 21
+
+21. Which architectural component is most suitable for enforcing authentication, routing requests, and rate limiting from a single centralized location?
+
+- A) CDN
+- B) Load Balancer
+- C) API Gateway
+- D) Database Replica
+
+**Correct Answer:** C) API Gateway
+
+**Explanation:**
+
+An API Gateway acts as a centralized entry point and commonly handles authentication, routing, request forwarding, and rate limiting.
+
+---
+
+## Question 22
+
+22. A company stores user data in the following manner:
+
+- Users 1–1M → Database A
+- Users 1M–2M → Database B
+- Users 2M–3M → Database C
+
+Which scaling technique is being used?
+
+- A) Replication
+- B) Caching
+- C) Sharding
+- D) Load Balancing
+
+**Correct Answer:** C) Sharding
+
+**Explanation:**
+
+Sharding divides data into smaller partitions distributed across multiple databases, allowing the system to scale storage and traffic.
+
+---
+
+## Question 23
+
+23. A URL shortener experiences a situation where one viral link receives millions of requests in a short time. What is this problem commonly called?
+
+- A) Cache Miss
+- B) Data Skew
+- C) Hot URL Problem
+- D) Network Partition
+
+**Correct Answer:** C) Hot URL Problem
+
+**Explanation:**
+
+A Hot URL Problem occurs when a small number of URLs receive an extremely large percentage of traffic, creating bottlenecks.
+
+---
+
+## Question 24
+
+24. Which statement about HTTP redirects in URL shorteners is most accurate?
+
+- A) 302 redirects are generally preferred because they improve SEO
+- B) 301 redirects indicate a permanent redirect and are usually cached by browsers
+- C) 301 redirects are temporary while 302 redirects are permanent
+- D) URL shorteners typically use 302 redirects for permanent links
+
+**Correct Answer:** B) 301 redirects indicate a permanent redirect and are usually cached by browsers
+
+**Explanation:**
+
+Most URL shorteners use 301 redirects because shortened links usually point permanently to the same destination.
+
+---
+
+## Question 25
+
+25. In operating systems, what is segmentation?
+
+- A) A technique to ensure data security
+- B) A memory management scheme that supports user view of memory
+- C) A method to enhance CPU performance
+- D) A type of external fragmentation
+
+**Correct Answer:** B) A memory management scheme that supports user view of memory
+
+**Explanation:**
+
+Segmentation is a memory management scheme that divides memory into logical segments such as functions, procedures, or data structures.
+
+It supports the user's view of memory as a collection of variable-sized segments.
+
+---
+
+## Question 26
+
+26. What distinguishes demand paging from pre-paging?
+
+- A) Demand paging only loads pages when they are needed, whereas pre-paging loads pages that are likely to be needed soon
+- B) Demand paging uses disk space, whereas pre-paging uses RAM exclusively
+- C) Demand paging is always faster than pre-paging
+- D) None of the above
+
+**Correct Answer:** A) Demand paging only loads pages when they are needed, whereas pre-paging loads pages that are likely to be needed soon
+
+**Explanation:**
+
+Demand paging loads a page into memory only when it is referenced and a page fault occurs.
+
+Pre-paging attempts to predict future page accesses and loads pages in advance to reduce page faults.
+
+---
+
+## Question 27
+
+27. In a virtual memory system, when a process references a page that is not currently present in main memory, the operating system transfers the required page from secondary storage to main memory. This memory management technique is known as:
+
+- A) Segmentation
+- B) Demand Paging
+- C) Contiguous Allocation
+- D) Static Partitioning
+
+**Correct Answer:** B) Demand Paging
+
+**Explanation:**
+
+Demand Paging loads a page from secondary memory into main memory only when it is required by a process.
+
+A page fault triggers this transfer.
+
+---
+
+## Question 28
+
+28. An operating system uses paging for memory management. Which of the following statements correctly describes the effect of paging on fragmentation?
+
+- A) Paging eliminates both internal and external fragmentation completely
+- B) Paging eliminates external fragmentation but may still suffer from internal fragmentation
+- C) Paging eliminates internal fragmentation but may still suffer from external fragmentation
+- D) Paging causes both internal and external fragmentation
+
+**Correct Answer:** B) Paging eliminates external fragmentation but may still suffer from internal fragmentation
+
+**Explanation:**
+
+Since paging uses fixed-size pages and frames, external fragmentation is eliminated.
+
+However, internal fragmentation may occur when the last page of a process is not completely filled.
+
+---
+
+## Question 29
+
+29. Which page replacement algorithm may exhibit Belady's Anomaly, where increasing the number of page frames can result in an increase in the number of page faults?
+
+- A) LRU
+- B) Optimal
+- C) FIFO
+- D) LFU
+
+**Correct Answer:** C) FIFO
+
+**Explanation:**
+
+FIFO replaces the oldest page in memory regardless of how frequently or recently it has been used.
+
+It is the classic page replacement algorithm that can suffer from Belady's Anomaly.
+
+---
+
+## Question 30
+
+30. A system has 3 page frames and uses the LRU page replacement algorithm.
+
+Consider the page reference string:
+
+7, 0, 1, 2, 0, 3, 0, 4, 2, 3
+
+- A) 7
+- B) 8
+- C) 9
+- D) 10
+
+**Correct Answer:** C) 9
+
+**Explanation:**
+
+Using the LRU algorithm, pages are replaced based on least recent usage.
+
+Tracking each reference results in a total of 9 page faults.
+
+---
+
+## Question 31
+
+31. Which of the following actions is most effective in reducing thrashing in a demand-paged system?
+
+- A) Increasing the degree of multiprogramming
+- B) Decreasing the number of available page frames
+- C) Reducing the degree of multiprogramming
+- D) Increasing page fault frequency
+
+**Correct Answer:** C) Reducing the degree of multiprogramming
+
+**Explanation:**
+
+Thrashing occurs when processes do not have enough frames to hold their working sets, causing excessive page faults.
+
+Reducing the degree of multiprogramming frees memory and provides more frames to active processes, reducing thrashing.
+
+---
+
+## Question 32
+
+32. Consider the Tables:
+
+**Table A**
+
+| A_ID |
+|------|
+| 1 |
+| 2 |
+| 4 |
+
+**Table B**
+
+| B_ID |
+|------|
+| 2 |
+| 3 |
+| 3 |
+
+What is the output of the query?
+
+```sql
+SELECT ID FROM A
+UNION
+SELECT ID FROM B
+UNION ALL
+SELECT ID FROM A WHERE ID = 1;
+```
+
+- A) 1, 2, 3, 4
+- B) 1, 2, 3, 4, 1
+- C) 1, 2, 3, 2, 3, 4, 1
+- D) Error
+
+**Correct Answer:** B) 1, 2, 3, 4, 1
+
+**Explanation:**
+
+The first `UNION` removes duplicate values and produces:
+
+1, 2, 3, 4
+
+Then `UNION ALL` appends another `1` without removing duplicates.
+
+Final Output:
+
+1, 2, 3, 4, 1
+
+---
+
+## Question 33
+
+33. Assume table EMPLOYEE contains 1 million rows.
+
+```sql
+SELECT *
+INTO EMP_BACKUP
+FROM EMPLOYEE
+WHERE SALARY > 100000;
+```
+
+Which statement is TRUE?
+
+- A) EMP_BACKUP must already exist
+- B) Only structure is copied
+- C) EMP_BACKUP is created automatically with selected rows
+- D) Constraints and indexes are always copied
+
+**Correct Answer:** C) EMP_BACKUP is created automatically with selected rows
+
+**Explanation:**
+
+`SELECT INTO` creates a new table and inserts the selected rows into it.
+
+The query copies the table structure and matching data but does not automatically copy primary keys, foreign keys, indexes, or triggers.
+
+---
+
+## Question 34
+
+34. A table ORDERS has the index:
+
+```sql
+CREATE INDEX idx_orders
+ON ORDERS(customer_id, order_date);
+```
+
+Which query can use this index most effectively?
+
+- A)
+
+```sql
+SELECT * FROM ORDERS
+WHERE order_date='2025-01-01';
+```
+
+- B)
+
+```sql
+SELECT * FROM ORDERS
+WHERE customer_id=101;
+```
+
+- C)
+
+```sql
+SELECT * FROM ORDERS
+WHERE customer_id=101
+AND order_date='2025-01-01';
+```
+
+- D) Both B and C
+
+**Correct Answer:** D) Both B and C
+
+**Explanation:**
+
+Composite indexes follow the leftmost-prefix rule.
+
+Index:
+
+```text
+(customer_id, order_date)
+```
+
+The index works efficiently for:
+
+```sql
+WHERE customer_id=101
+```
+
+and
+
+```sql
+WHERE customer_id=101
+AND order_date='2025-01-01'
+```
+
+but not efficiently for:
+
+```sql
+WHERE order_date='2025-01-01'
+```
+
+because the first indexed column is skipped.
+
+---
+
+## Question 35
+
+35. Which order correctly represents SQL query processing inside a DBMS?
+
+- A) Parsing → Evaluation → Optimization
+- B) Optimization → Parsing → Evaluation
+- C) Parsing → Optimization → Evaluation
+- D) Evaluation → Parsing → Optimization
+
+**Correct Answer:** C) Parsing → Optimization → Evaluation
+
+**Explanation:**
+
+SQL query processing occurs in three major phases:
+
+- Parsing checks syntax and semantics.
+- Optimization determines the most efficient execution plan.
+- Evaluation (Execution) executes the optimized query and returns the result.
+
+Therefore, the correct sequence is:
+
+Parsing → Optimization → Evaluation.
+
+---
+
+## Question 36
+
+36. Table STUDENTS contains 10 million rows.
+
+```sql
+EXPLAIN
+SELECT *
+FROM STUDENTS
+WHERE student_id = 5000;
+```
+
+Output:
+
+```text
+type = ALL
+rows = 10000000
+```
+
+What does this indicate?
+
+- A) Index seek is used
+- B) Full table scan is occurring
+- C) Query uses clustered index
+- D) Query is optimally tuned
+
+**Correct Answer:** B) Full table scan is occurring
+
+**Explanation:**
+
+If `EXPLAIN` shows:
+
+```text
+type = ALL
+```
+
+the database scans every row in the table.
+
+Since:
+
+```text
+rows = 10000000
+```
+
+all 10 million rows are examined to locate the required record.
+
+This usually indicates that an appropriate index is missing or cannot be used.
+
+---
+
+## Question 37
+
+37. What is the output of the following PL/SQL block?
+
+```sql
+DECLARE
+    x NUMBER := 10;
+    y NUMBER := 0;
+    z NUMBER;
+BEGIN
+    z := x / y;
+    DBMS_OUTPUT.PUT_LINE(z);
+
+EXCEPTION
+    WHEN ZERO_DIVIDE THEN
+        DBMS_OUTPUT.PUT_LINE('Division Error');
+END;
+```
+
+- A) 0
+- B) NULL
+- C) Division Error
+- D) Program terminates without output
+
+**Correct Answer:** C) Division Error
+
+**Explanation:**
+
+The statement:
+
+```sql
+z := x / y;
+```
+
+attempts to divide 10 by 0.
+
+Oracle raises the predefined exception `ZERO_DIVIDE`.
+
+Control immediately transfers to the exception-handling section, which executes:
+
+```sql
+DBMS_OUTPUT.PUT_LINE('Division Error');
+```
+
+Therefore, the output displayed is:
+
+**Division Error**
+
+---
+
+## Question 38
+
+38. Examine the following function:
+
+```sql
+CREATE OR REPLACE FUNCTION get_bonus
+(
+    salary NUMBER
+)
+RETURN NUMBER
+IS
+BEGIN
+    RETURN salary * 0.10;
+END;
+```
+
+Which statement is valid?
+
+- A) `EXEC get_bonus(50000);`
+- B)
+
+```sql
+SELECT get_bonus(50000)
+FROM dual;
+```
+
+- C) `CALL get_bonus(50000);`
+- D) Function cannot return NUMBER
+
+**Correct Answer:** B) SELECT get_bonus(50000) FROM dual;
+
+**Explanation:**
+
+The function `get_bonus` accepts a salary value and returns 10% of that salary as a bonus.
+
+Since functions return a value, they can be used directly within SQL statements such as `SELECT`, `WHERE`, and `ORDER BY`.
+
+Therefore, the following statement is valid:
+
+```sql
+SELECT get_bonus(50000)
+FROM dual;
+```
+
+This query returns:
+
+```text
+5000
+```
+
+because 10% of 50,000 is 5,000.
+
+In contrast, the `EXEC` command is generally used to invoke stored procedures rather than functions.
+
+Hence, option B is the correct choice.
+
+---
+
+## Question 39
+
+39. A router receives a packet destined for **192.168.10.57**.
+
+Its routing table has three entries:
+
+- 192.168.10.0/26
+- 192.168.10.32/28
+- 192.168.10.48/29
+
+Which route is selected?
+
+- A) 192.168.10.0/26 — it is the longest matching prefix
+- B) 192.168.10.32/28 — 57 falls within 32–47
+- C) 192.168.10.48/29 — longest prefix match among all matching entries
+- D) No route matches; packet is dropped
+
+**Correct Answer:** A) 192.168.10.0/26
+
+**Explanation:**
+
+Check each entry against `.57`:
+
+- 192.168.10.0/26 → range 0–63 ✓
+- 192.168.10.32/28 → range 32–47 ✗
+- 192.168.10.48/29 → range 48–55 ✗
+
+Only one entry matches, so:
+
+```text
+192.168.10.0/26
+```
+
+is selected.
+
+---
+
+## Question 40
+
+40. Client sends SYN (seq=300). Server replies SYN-ACK (seq=500, ack=301). What are the correct seq and ack values in the client's final ACK?
+
+- A) seq=300, ack=500
+- B) seq=301, ack=500
+- C) seq=301, ack=501
+- D) seq=300, ack=501
+
+**Correct Answer:** C) seq=301, ack=501
+
+**Explanation:**
+
+Client's SYN (`seq=300`) consumes one sequence number, so the next sequence number becomes:
+
+```text
+301
+```
+
+Server's SYN (`seq=500`) also consumes one sequence number, so the acknowledgment becomes:
+
+```text
+501
+```
+
+Therefore, the final ACK contains:
+
+```text
+seq = 301
+ack = 501
+```
+
+---
+
+## Question 41
+
+41. An organization needs exactly 500 usable host addresses. What is the smallest valid CIDR prefix that satisfies this requirement?
+
+- A) /22 — provides 1022 usable hosts
+- B) /23 — provides 510 usable hosts
+- C) /24 — provides 254 usable hosts
+- D) /21 — provides 2046 usable hosts
+
+**Correct Answer:** B) /23
+
+**Explanation:**
+
+- `/24` → 2⁸ − 2 = 254 hosts (insufficient)
+- `/23` → 2⁹ − 2 = 510 hosts (satisfies requirement)
+- `/22` → 1022 hosts (works but wastes addresses)
+
+Therefore, `/23` is the smallest valid subnet.
+
+---
+
+## Question 42
+
+42. Host A: 172.16.5.130, Mask: 255.255.255.192. Host B: 172.16.5.190. Do they communicate directly or through a router?
+
+- A) Directly — both are in the same /26 subnet (172.16.5.128)
+- B) Via router — B is in a different /26 subnet
+- C) Directly — both are in the 172.16.5.0/24 network
+- D) Via router — each host becomes its own subnet
+
+**Correct Answer:** A) Directly — both are in the same /26 subnet (172.16.5.128)
+
+**Explanation:**
+
+```text
+255.255.255.192 = /26
+```
+
+Subnet ranges:
+
+- .0 – .63
+- .64 – .127
+- .128 – .191
+- .192 – .255
+
+Host A (.130) belongs to:
+
+```text
+172.16.5.128 – 172.16.5.191
+```
+
+Host B (.190) belongs to:
+
+```text
+172.16.5.128 – 172.16.5.191
+```
+
+Both are in the same subnet and can communicate directly.
+
+---
+
+## Question 43
+
+43. Router X: cost to Y = 4, direct cost to Z = 7. Router Y reports its cost to Z = 2. What is X's updated cost to Z and via which next hop?
+
+- A) Cost 6 via Y
+- B) Cost 7 via direct link — existing route is shorter
+- C) Cost 9 via Y — X incorrectly adds costs
+- D) Cost 2 via Y — X simply adopts Y's cost
+
+**Correct Answer:** A) Cost 6 via Y
+
+**Explanation:**
+
+Using the Bellman-Ford equation:
+
+```text
+Dx(Z) = min { C(X,Z), C(X,Y) + Dy(Z) }
+```
+
+```text
+= min { 7, 4 + 2 }
+= min { 7, 6 }
+= 6
+```
+
+Therefore, Router X reaches Z via Y at a cost of 6.
+
+---
+
+## Question 44
+
+44. Token Bucket: capacity = 10 tokens, generation rate = 2 tokens/sec, and 1 token per packet. At t = 0, the bucket is full. A burst of 15 packets arrives. How many are sent immediately and how many wait?
+
+- A) 10 sent immediately, 5 wait for new tokens
+- B) 15 sent immediately — burst allowed up to line rate
+- C) 2 sent immediately, 13 wait
+- D) 10 sent immediately, 5 are dropped permanently
+
+**Correct Answer:** A) 10 sent immediately, 5 wait for new tokens
+
+**Explanation:**
+
+The bucket initially contains 10 tokens.
+
+- 10 packets consume the 10 available tokens and are transmitted immediately.
+- The remaining 5 packets wait until new tokens are generated at 2 tokens/sec.
+
+Token Bucket allows buffering of excess packets rather than immediately dropping them.
+
+---
+
+## Question 45
+
+45. Which statements about NAT are correct?
+
+① NAT breaks the end-to-end principle
+
+② NAT conserves IPv4 addresses
+
+③ NAT is required in IPv6
+
+④ NAT provides security equivalent to a firewall
+
+- A) ① and ② only
+- B) ②, ③ and ④
+- C) ① only
+- D) All four are correct
+
+**Correct Answer:** A) ① and ② only
+
+**Explanation:**
+
+① **TRUE** — NAT prevents direct end-to-end connectivity.
+
+② **TRUE** — NAT allows multiple devices to share a single public IPv4 address.
+
+③ **FALSE** — IPv6 was designed to eliminate the need for NAT.
+
+④ **FALSE** — NAT is not a replacement for a firewall and does not provide equivalent security.
+
+Therefore, the correct answer is:
+
+**① and ② only.**
+
+---
