@@ -1,105 +1,1523 @@
 ---
-title: ECE Department - Week 3 Answer Keys
+title: Week 3 Answer Keys
 description: Solutions and answer keys for ECE Department Week 3 problems
 ---
 
-# ECE Department - Week 3 Answer Keys
+## Question 1
 
-## Digital Logic
+1. If in a certain code language ‘BRIGHT’ is written as ‘CSJHIU’, then how will ‘PUNTER’ be written in that language?
 
-**Q1: Counter Design**
-```
-Binary counter: Count 0→15 in 4-bit
-Decade counter: Count 0→9 then reset
-Design using flip-flops and logic gates
-```
+- a) QVOUSF
+- b) QOVFUS
+- c) QVOFUS
+- d) QVOUFS
 
-**Q2: State Machine**
-```
-Mealy machine: Output depends on state and input
-Moore machine: Output depends on state only
-Design: State diagram → Next state logic
-```
+**Correct Answer:** d) QVOUFS
 
-## Microprocessors
+**Explanation:**
 
-**Q1: Assembly Language Program**
-```
-; Sum two 8-bit numbers
-LDA 2050    ; Load first number
-ADD 2051    ; Add second number
-STA 2052    ; Store result
+Each letter is replaced by the next letter in the English alphabet.
 
-Address ranges: 2050, 2051, 2052
-```
+P → Q
 
-**Q2: Stack Operations**
-```
-PUSH: Decrement SP, store data
-POP: Load data, increment SP
-Used for function calls and local storage
-```
+U → V
 
-## Signals and Systems
+N → O
 
-**Q1: Frequency Response**
-```
-H(jω) = Magnitude ∠ Phase
-Bode plot: 20log₁₀|H(jω)| vs log(ω)
-Nyquist plot: Real vs Imaginary parts
-```
+T → U
 
-**Q2: Filter Design**
-```
-Low-pass: Blocks high frequencies
-High-pass: Blocks low frequencies
-Band-pass: Allows only band
-Cutoff frequency: -3dB point
-```
+E → F
 
-## Communications
+R → S
 
-**Q1: PCM (Pulse Code Modulation)**
-```
-1. Sample: Nyquist rate sampling
-2. Quantize: Round to nearest level
-3. Encode: Binary representation
-Bandwidth = 2 × Sampling rate × bits
+Therefore, PUNTER → QVOUFS.
+
+---
+
+## Question 2
+
+2. If in a certain code language ‘BHAI’ is written as ‘2819’, then how will ‘CDGH’ be written in that language?
+
+- a) 8437
+- b) 7348
+- c) 3487
+- d) 3478
+
+**Correct Answer:** d) 3478
+
+**Explanation:**
+
+The code represents the alphabetical positions of the letters.
+
+B = 2, H = 8, A = 1, I = 9
+
+Therefore:
+
+```text
+BHAI → 2819
 ```
 
-**Q2: Channel Capacity with Noise**
-```
-Shannon: C = B·log₂(1 + S/N)
-For 10dB SNR in 1MHz band:
-C ≈ 3.3 Mbps theoretical maximum
-```
+Similarly,
 
-## Power Electronics
+C = 3
 
-**Q1: Inverter Output**
-```
-Single-phase inverter output PWM
-Voltage: ±Vs
-Frequency: f = switching frequency
-THD reduction with PWM modulation
-```
+D = 4
 
-**Q2: Transformer Efficiency**
-```
-η = Pout/(Pout + Ploss)
-Copper loss: I²R
-Core loss: Hysteresis + Eddy current
+G = 7
+
+H = 8
+
+Therefore,
+
+```text
+CDGH → 3478
 ```
 
 ---
 
-## Advanced Reference
+## Question 3
 
-| Topic | Key Formula |
-|-------|------------|
-| Bode | Magnitude, Phase separately |
-| Sampling | fs ≥ 2·fmax |
-| PCM | Bandwidth = 2·Bw·n (n=bits) |
-| Efficiency | Pout/Pin × 100% |
+3. If ‘DOG’ is called ‘COW’, ‘COW’ is called ‘LION’, ‘LION’ is called ‘BUFFALO’, ‘BUFFALO’ is called ‘OX’, and ‘OX’ is called ‘CAT’, then which of the following animals is a wild one?
 
-**Week 3 Advanced:** All formulas and reference implemented
+- a) DOG
+- b) BUFFALO
+- c) LION
+- d) OX
+
+**Correct Answer:** b) BUFFALO
+
+**Explanation:**
+
+We need to identify the name given to the wild animal **LION**.
+
+Given:
+
+```text
+LION → BUFFALO
+```
+
+Since Lion is the wild animal, the correct answer is **BUFFALO**.
+
+---
+
+## Question 4
+
+4. If in a certain code language ‘SECTOR’ is written as ‘SOTCER’, then how will ‘MOTHER’ be written in that code?
+
+- a) MTOHER
+- b) MEHTOR
+- c) MEHOTR
+- d) METOHR
+
+**Correct Answer:** b) MEHTOR
+
+**Explanation:**
+
+Observe the position pattern:
+
+```text
+SECTOR → SOTCER
+```
+
+Position order changes from:
+
+```text
+1 2 3 4 5 6 → 1 5 4 3 2 6
+```
+
+Applying the same pattern to:
+
+```text
+M O T H E R
+1 2 3 4 5 6
+```
+
+Rearranging as:
+
+```text
+1, 5, 4, 3, 2, 6
+```
+
+gives:
+
+```text
+M E H T O R
+```
+
+Therefore,
+
+```text
+MOTHER → MEHTOR
+```
+
+---
+
+## Question 5
+
+5. If in a certain code language ‘Sachin is great’ is written as ‘ga ma ra’, and ‘is he poor’ is written as ‘ta sa ga’, then find the code for ‘is’.
+
+- a) ta
+- b) sa
+- c) ga
+- d) ma
+
+**Correct Answer:** c) ga
+
+**Explanation:**
+
+Compare the two statements:
+
+```text
+Sachin is great → ga ma ra
+is he poor → ta sa ga
+```
+
+The common word in both sentences is:
+
+```text
+is
+```
+
+The common code in both code groups is:
+
+```text
+ga
+```
+
+Therefore, the code for **is** is **ga**.
+
+---
+
+## Question 6
+
+6. Rashmi goes towards East from a point P and then turns left. She walks some distance and then turns her right. Which direction is she facing now?
+
+- a) North
+- b) East
+- c) South
+- d) West
+
+**Correct Answer:** b) East
+
+**Explanation:**
+
+Initially, Rashmi faces East.
+
+Turning left from East makes her face:
+
+```text
+North
+```
+
+Turning right from North makes her face:
+
+```text
+East
+```
+
+Therefore, Rashmi is facing **East**.
+
+---
+
+## Question 7
+
+7. Shreya started from point P and walked 2 m towards West. She then took a right turn and walked 3 m before taking a left turn and walking 5 m. She finally took a left turn, walked 3 m and stopped at a point Q. How far is point Q from point P?
+
+- a) 5 m
+- b) 6 m
+- c) 7 m
+- d) 8 m
+
+**Correct Answer:** c) 7 m
+
+**Explanation:**
+
+Movement:
+
+- 2 m West
+- Right turn → North, 3 m
+- Left turn → West, 5 m
+- Left turn → South, 3 m
+
+The 3 m North and 3 m South movements cancel each other.
+
+Net displacement:
+
+```text
+2 m West + 5 m West = 7 m West
+```
+
+Therefore, point Q is **7 m** from point P.
+
+---
+
+## Question 8
+
+8. In a college party, 5 girls are sitting in a row. P is to the left of M and to the right of O. R is sitting to the right of N but to the left of O. Who is sitting in the middle?
+
+- a) O
+- b) P
+- c) R
+- d) N
+
+**Correct Answer:** a) O
+
+**Explanation:**
+
+Given:
+
+P is to the left of M and to the right of O:
+
+```text
+O – P – M
+```
+
+R is to the right of N but to the left of O:
+
+```text
+N – R – O
+```
+
+Combining:
+
+```text
+N – R – O – P – M
+```
+
+The middle position is occupied by:
+
+```text
+O
+```
+
+Therefore, the correct answer is **O**.
+
+---
+
+## Question 9
+
+9. Six persons are sitting in a circle facing the centre of the circle. Parikh is between Babita and Narendra. Asha is between Chitra and Pankaj. Chitra is to the immediate left of Babita. Who is to the immediate right of Babita?
+
+- a) Parikh
+- b) Narendra
+- c) Chitra
+- d) Asha
+
+**Correct Answer:** a) Parikh
+
+**Explanation:**
+
+Since all are facing the centre:
+
+- Parikh is between Babita and Narendra.
+- Asha is between Chitra and Pankaj.
+- Chitra is to the immediate left of Babita.
+
+Arrange them clockwise:
+
+```text
+Babita → Parikh → Narendra → Pankaj → Asha → Chitra
+```
+
+Since everyone is facing the centre, the person immediately to the right of Babita is **Parikh**.
+
+---
+
+## Question 10
+
+10. There are six houses in a row. Mr Lal has Mr Bhasin and Mr Sachdeva as neighbours. Mr Bhatia has Mr Gupta and Mr Sharma as neighbours. Mr Gupta's house is not next to Mr Bhasin or Mr Sachdeva, and Mr Sharma does not live next to Mr Sachdeva. Who are Mr Bhasin's next-door neighbours?
+
+- a) Mr Lal and Mr Bhatia
+- b) Mr Lal and Mr Sachdeva
+- c) Mr Sharma and Mr Lal
+- d) Only Mr Lal
+
+**Correct Answer:** c) Mr Sharma and Mr Lal
+
+**Explanation:**
+
+Arrange the houses according to the given conditions:
+
+```text
+Sachdeva – Lal – Bhasin – Sharma – Bhatia – Gupta
+```
+
+Checking the conditions:
+
+- Lal has Bhasin and Sachdeva as neighbours ✓
+- Bhatia has Gupta and Sharma as neighbours ✓
+- Gupta is not next to Bhasin or Sachdeva ✓
+- Sharma is not next to Sachdeva ✓
+
+Therefore, Mr Bhasin's next-door neighbours are:
+
+```text
+Mr Lal and Mr Sharma
+```
+
+---
+
+## Question 11
+
+11. Find the next number in the series:
+
+7, 12, 19, 28, 39, ?
+
+- a) 52
+- b) 50
+- c) 51
+- d) 48
+
+**Correct Answer:** a) 52
+
+**Explanation:**
+
+Find the differences between consecutive terms:
+
+```text
+12 − 7 = 5
+19 − 12 = 7
+28 − 19 = 9
+39 − 28 = 11
+```
+
+The differences form the pattern:
+
+```text
+5, 7, 9, 11
+```
+
+which increases by 2 each time.
+
+Therefore, the next difference is:
+
+```text
+13
+```
+
+So,
+
+```text
+39 + 13 = 52
+```
+
+Therefore, the next number is **52**.
+
+---
+
+## Question 12
+
+12. Find the wrong number in the series:
+
+1, 2, 5, 14, 41, 124
+
+- a) 2
+- b) 5
+- c) 14
+- d) 124
+
+**Correct Answer:** d) 124
+
+**Explanation:**
+
+Observe the pattern:
+
+```text
+1 × 3 − 1 = 2
+2 × 3 − 1 = 5
+5 × 3 − 1 = 14
+14 × 3 − 1 = 41
+41 × 3 − 1 = 122
+```
+
+The next number should be:
+
+```text
+122
+```
+
+but the series contains:
+
+```text
+124
+```
+
+Therefore, **124** is the wrong number.
+
+---
+
+## Question 13
+
+13. Six members of a family A, B, C, D, E and F are psychologist, manager, advocate, jeweller, doctor and engineer but not in the same order.
+
+I. Doctor is the grandfather of F who is a psychologist.
+
+II. Manager D is married to A.
+
+III. C, who is a jeweller, is married to advocate.
+
+IV. B is the mother of F and E.
+
+V. There are two married couples in the family.
+
+What is the profession of E?
+
+- a) Manager
+- b) Psychologist
+- c) Engineer
+- d) Doctor
+
+**Correct Answer:** c) Engineer
+
+**Explanation:**
+
+Given:
+
+- F is a Psychologist.
+- Doctor is the grandfather of F.
+- B is the mother of E and F.
+- D is the Manager and is married to A.
+- C is a Jeweller and is married to the Advocate.
+- There are exactly two married couples.
+
+The professions can be assigned as:
+
+```text
+A – Doctor
+B – Advocate
+C – Jeweller
+D – Manager
+E – Engineer
+F – Psychologist
+```
+
+Therefore, **E is an Engineer**.
+
+---
+
+## Question 14
+
+14. Refer to Question 13. How many male members are there in the family?
+
+- a) Two
+- b) Three
+- c) Four
+- d) Cannot be determined
+
+**Correct Answer:** d) Cannot be determined
+
+**Explanation:**
+
+We can determine:
+
+- B is female because she is the mother of E and F.
+- A is male because he is the grandfather (Doctor) of F.
+- D is female because D is married to A.
+- C is married to B and is therefore male.
+
+However:
+
+- The gender of E is not given.
+- The gender of F is not given.
+
+Possible cases:
+
+```text
+Case 1:
+A, C, F are male → 3 males
+```
+
+```text
+Case 2:
+Only A and C are male → 2 males
+```
+
+Since multiple valid answers are possible, the number of male members **cannot be determined uniquely**.
+
+Therefore, the correct answer is **Cannot be determined**.
+
+---
+
+## Question 15
+
+15. Refer to Question 13. Who are the two couples in the family?
+
+- a) AD and CB
+- b) AB and CD
+- c) AE and DE
+- d) AC and BD
+
+**Correct Answer:** a) AD and CB
+
+**Explanation:**
+
+From Statement II:
+
+```text
+D is married to A
+```
+
+Therefore, one couple is:
+
+```text
+A – D
+```
+
+From Statement III:
+
+```text
+C (Jeweller) is married to the Advocate
+```
+
+Since there are only two married couples and B is the mother of E and F, B must have a spouse.
+
+C cannot be married to:
+
+- A (already married to D)
+- D (Manager, not Advocate)
+- E or F (would leave B without a spouse)
+
+Therefore:
+
+```text
+B must be the Advocate
+```
+
+and
+
+```text
+C is married to B
+```
+
+Hence the two couples are:
+
+```text
+A – D
+B – C
+```
+
+Therefore, the correct answer is **AD and CB**.
+
+---
+
+## Question 16
+
+16. The expression for threshold voltage for the enhancement mode nMOSFET is:
+
+- A) Φgc − 2ϕf − Qbo/Cox − Qox/Cox
+- B) Φgc + ϕf − Qbo/Cox
+- C) Φgc − ϕf − Qbo/Cox + Qox/Cox
+- D) Φgc + 2ϕf − Qbo/Cox − Qox/Cox
+
+**Correct Answer:** A) Φgc − 2ϕf − Qbo/Cox − Qox/Cox
+
+**Explanation:**
+
+The threshold voltage (VT) of an enhancement-mode nMOSFET is the minimum gate-to-source voltage required to create a strong inversion layer (n-channel).
+
+The threshold voltage is given by:
+
+```math
+V_T = \Phi_{gc} - 2\phi_f - \frac{Q_{bo}}{C_{ox}} - \frac{Q_{ox}}{C_{ox}}
+```
+
+where:
+
+- Φgc = gate-to-channel work function difference
+- ϕf = Fermi potential
+- Qbo = depletion charge density
+- Qox = oxide charge density
+- Cox = oxide capacitance per unit area
+
+---
+
+## Question 17
+
+17. For enhancement mode n-MOSFET, the threshold voltage is:
+
+- A) Equal to 0
+- B) Greater than zero or Positive quantity
+- C) Negative voltage or lesser than zero
+- D) All of the mentioned
+
+**Correct Answer:** B) Greater than zero or Positive quantity
+
+**Explanation:**
+
+An enhancement-mode n-MOSFET does not have a conducting channel when:
+
+```math
+V_{GS}=0
+```
+
+A positive gate-to-source voltage greater than the threshold voltage must be applied to create an inversion layer.
+
+Therefore, the threshold voltage is positive.
+
+---
+
+## Question 18
+
+18. The major purpose of source degeneration in a CS amplifier is to:
+
+- A) Increase gain only
+- B) Increase output swing only
+- C) Improve linearity
+- D) Eliminate body effect
+
+**Correct Answer:** C) Improve linearity
+
+**Explanation:**
+
+Source degeneration introduces a resistor in series with the source terminal.
+
+This creates negative feedback:
+
+- Reduces sensitivity to device variations.
+- Improves linearity.
+- Makes amplifier behavior more predictable.
+
+Although gain decreases, linearity improves significantly.
+
+---
+
+## Question 19
+
+19. Which amplifier topology generally provides the highest voltage gain among the following?
+
+- A) CS with resistor load
+- B) CS with diode-connected load
+- C) CS with current-source load
+- D) CS with source degeneration
+
+**Correct Answer:** C) CS with current-source load
+
+**Explanation:**
+
+A current-source load provides a very high output resistance.
+
+Since voltage gain is proportional to load resistance:
+
+```math
+A_v \propto R_{load}
+```
+
+the current-source loaded common-source amplifier achieves the highest voltage gain.
+
+---
+
+## Question 20
+
+20. Which condition maximizes the intrinsic gain gmro?
+
+- A) Small gm and small ro
+- B) Large gm and large ro
+- C) Large gm and small ro
+- D) Small gm and large ro
+
+**Correct Answer:** B) Large gm and large ro
+
+**Explanation:**
+
+Intrinsic gain is:
+
+```math
+A_v = g_m r_o
+```
+
+To maximize intrinsic gain:
+
+- gm should be large.
+- ro should be large.
+
+Therefore, maximum intrinsic gain occurs when both gm and ro are large.
+
+---
+
+## Question 21
+
+21. The voltage gain of a common-gate amplifier is:
+
+- A) Av = −gmRD
+- B) Av = gm(1 + η)RD
+- C) Av = gmRD/(1 + gmRS)
+- D) Av = 1
+
+**Correct Answer:** B) Av = gm(1 + η)RD
+
+**Explanation:**
+
+The common-gate amplifier includes body-effect contribution.
+
+Its gain is:
+
+```math
+A_v = g_m(1+\eta)R_D
+```
+
+where:
+
+```math
+\eta = \frac{g_{mb}}{g_m}
+```
+
+Unlike the common-source amplifier, the common-gate stage provides positive voltage gain.
+
+---
+
+## Question 22
+
+22. The cascode amplifier reduces Miller effect because:
+
+- A) It decreases threshold voltage
+- B) It keeps the drain voltage of the CS transistor nearly constant
+- C) It removes gate-drain capacitance
+- D) It increases body effect
+
+**Correct Answer:** B) It keeps the drain voltage of the CS transistor nearly constant
+
+**Explanation:**
+
+In a cascode amplifier:
+
+- The common-gate transistor minimizes voltage variation at the drain of the common-source transistor.
+- The voltage across the gate-drain capacitance remains small.
+
+As a result, Miller multiplication is greatly reduced, improving high-frequency performance.
+
+---
+
+## Question 23
+
+23. In a differential pair, when Vin1 = Vin2, the drain currents are:
+
+- A) ID1 = ISS and ID2 = 0
+- B) ID1 = 0 and ID2 = ISS
+- C) ID1 = ID2 = ISS/2
+- D) ID1 > ID2
+
+**Correct Answer:** C) ID1 = ID2 = ISS/2
+
+**Explanation:**
+
+When:
+
+```math
+V_{in1}=V_{in2}
+```
+
+the differential input voltage is zero.
+
+Because both transistors are matched:
+
+```math
+I_{D1}=I_{D2}=\frac{I_{SS}}{2}
+```
+
+Thus, the tail current divides equally between the two branches.
+
+---
+
+## Question 24
+
+24. If (W/L)₁ = 3(W/L)REF in a current mirror, then the output current is:
+
+- A) IREF/3
+- B) IREF
+- C) 2IREF
+- D) 3IREF
+
+**Correct Answer:** D) 3IREF
+
+**Explanation:**
+
+For MOSFETs operating in saturation:
+
+```math
+I_D \propto \frac{W}{L}
+```
+
+If:
+
+```math
+\left(\frac{W}{L}\right)_1
+=
+3\left(\frac{W}{L}\right)_{REF}
+```
+
+then:
+
+```math
+I_{OUT}=3I_{REF}
+```
+
+Current mirrors scale current according to transistor dimensions.
+
+---
+
+## Question 25
+
+25. Which op-amp parameter indicates the ability to reject power-supply noise?
+
+- A) Slew rate
+- B) Output swing
+- C) Supply rejection
+- D) Offset voltage
+
+**Correct Answer:** C) Supply rejection
+
+**Explanation:**
+
+Supply rejection measures how effectively an op-amp prevents power-supply variations from affecting the output.
+
+A high supply rejection ratio:
+
+- Reduces supply-induced noise.
+- Improves accuracy.
+- Is important in mixed-signal systems.
+
+Therefore, supply rejection indicates the ability to reject power-supply noise.
+
+---
+
+## Question 26
+
+26. In an NMOS current mirror, the reference current is 100 µA. If (W/L)₁ = 3(W/L)REF, the output current is:
+
+- A) 33.3 µA
+- B) 100 µA
+- C) 200 µA
+- D) 300 µA
+
+**Correct Answer:** D) 300 µA
+
+**Explanation:**
+
+For an NMOS current mirror:
+
+```math
+I_{out}=I_{REF}\times\frac{(W/L)_1}{(W/L)_{REF}}
+```
+
+Substituting the values:
+
+```math
+I_{out}=100\times3
+```
+
+```math
+I_{out}=300\ \mu A
+```
+
+Therefore, the output current is **300 µA**.
+
+---
+
+## Question 27
+
+27. A source follower has gm = 4 mS and gmb = 1 mS. The approximate voltage gain is:
+
+- A) 0.2
+- B) 0.5
+- C) 0.8
+- D) 1.2
+
+**Correct Answer:** C) 0.8
+
+**Explanation:**
+
+The voltage gain of a source follower is approximately:
+
+```math
+A_v=\frac{g_m}{g_m+g_{mb}}
+```
+
+Substituting:
+
+```math
+A_v=\frac{4}{4+1}
+```
+
+```math
+A_v=0.8
+```
+
+Thus, the gain is approximately **0.8**.
+
+---
+
+## Question 28
+
+28. A MOSFET has VGS = 2V, VT = 0.8V, and VDS = 0.5V. Which region is it operating in?
+
+- A) Cutoff
+- B) Saturation
+- C) Linear/Triode
+- D) Subthreshold
+
+**Correct Answer:** C) Linear/Triode
+
+**Explanation:**
+
+For saturation:
+
+```math
+V_{DS}\geq(V_{GS}-V_T)
+```
+
+Calculate:
+
+```math
+V_{GS}-V_T=2-0.8=1.2V
+```
+
+Since:
+
+```math
+V_{DS}=0.5V<1.2V
+```
+
+the MOSFET operates in the **Linear (Triode) Region**.
+
+---
+
+## Question 29
+
+29. Channel length modulation introduces a finite output resistance ro in a MOSFET. Its expression is:
+
+- A) ro = λID
+- B) ro = ID/λ
+- C) ro = 1/(λID)
+- D) ro = λ/VDS
+
+**Correct Answer:** C) ro = 1/(λID)
+
+**Explanation:**
+
+Channel length modulation causes drain current to increase slightly with VDS.
+
+The resulting output resistance is:
+
+```math
+r_o=\frac{1}{\lambda I_D}
+```
+
+A smaller λ gives:
+
+- Larger output resistance
+- Better current-source behavior
+
+---
+
+## Question 30
+
+30. In constant-field scaling with factor S, how does power per device scale?
+
+- A) Increases by S
+- B) Remains constant
+- C) Decreases by 1/S
+- D) Decreases by 1/S²
+
+**Correct Answer:** D) Decreases by 1/S²
+
+**Explanation:**
+
+Under constant-field scaling:
+
+```math
+C\rightarrow\frac{1}{S}
+```
+
+```math
+V\rightarrow\frac{1}{S}
+```
+
+```math
+f\rightarrow S
+```
+
+Power:
+
+```math
+P=CV^2f
+```
+
+Thus:
+
+```math
+P\rightarrow
+\left(\frac{1}{S}\right)
+\left(\frac{1}{S^2}\right)
+(S)
+=
+\frac{1}{S^2}
+```
+
+Hence power decreases by:
+
+```math
+\frac{1}{S^2}
+```
+
+---
+
+## Question 31
+
+31. A CMOS inverter has Vtn = 0.4V, |Vtp| = 0.4V, VDD = 1.8V, and equal transistor strengths. What is Vm?
+
+- A) 0.4V
+- B) 0.9V
+- C) 1.4V
+- D) 1.8V
+
+**Correct Answer:** B) 0.9V
+
+**Explanation:**
+
+For equal transistor strengths:
+
+```math
+V_m=\frac{V_{DD}}{2}
+```
+
+Substituting:
+
+```math
+V_m=\frac{1.8}{2}
+```
+
+```math
+V_m=0.9V
+```
+
+The inverter switches at half the supply voltage.
+
+---
+
+## Question 32
+
+32. For a CMOS inverter with VOH = 1.8V and VIH = 1.2V, what is NMH?
+
+- A) 0.6V
+- B) 1.2V
+- C) 1.8V
+- D) 0.3V
+
+**Correct Answer:** A) 0.6V
+
+**Explanation:**
+
+Noise Margin High is:
+
+```math
+NM_H=V_{OH}-V_{IH}
+```
+
+Substituting:
+
+```math
+NM_H=1.8-1.2
+```
+
+```math
+NM_H=0.6V
+```
+
+Therefore:
+
+```math
+NM_H=0.6V
+```
+
+---
+
+## Question 33
+
+33. In the RC model of a CMOS inverter, the fall time (tfall) is:
+
+- A) 0.69RnCL
+- B) 2.2RnCL
+- C) 0.69RpCL
+- D) 2.2RpCL
+
+**Correct Answer:** B) 2.2RnCL
+
+**Explanation:**
+
+The fall time corresponds to the output transition:
+
+```text
+90% → 10%
+```
+
+For an RC discharge:
+
+```math
+t_{fall}=2.2R_nC_L
+```
+
+Hence:
+
+```math
+t_{fall}=2.2R_nC_L
+```
+
+---
+
+## Question 34
+
+34. In a 2-input CMOS NOR gate, increasing the number of series pMOS transistors primarily causes:
+
+- A) Faster rise time
+- B) Slower rise time
+- C) Reduced leakage current
+- D) Lower threshold voltage
+
+**Correct Answer:** B) Slower rise time
+
+**Explanation:**
+
+Series pMOS transistors increase the effective pull-up resistance.
+
+This causes:
+
+- Slower charging of load capacitance.
+- Increased output rise time.
+
+Therefore, the rise time becomes slower.
+
+---
+
+## Question 35
+
+35. Subthreshold conduction in a MOSFET is dominated by:
+
+- A) Drift current
+- B) Displacement current
+- C) Diffusion current
+- D) Tunneling current
+
+**Correct Answer:** C) Diffusion current
+
+**Explanation:**
+
+When:
+
+```math
+V_{GS}<V_T
+```
+
+the MOSFET operates in weak inversion.
+
+In this region:
+
+- Drift current is very small.
+- Carrier transport is dominated by diffusion.
+
+Therefore, subthreshold conduction is mainly due to **diffusion current**.
+
+---
+
+## Question 36
+
+36. During the evaluation phase of a dynamic CMOS gate, if the pull-down network does not conduct, the output:
+
+- A) Discharges to ground
+- B) Floats randomly
+- C) Retains VDD
+- D) Settles to VDD/2
+
+**Correct Answer:** C) Retains VDD
+
+**Explanation:**
+
+The output node is precharged to:
+
+```math
+V_{DD}
+```
+
+during the precharge phase.
+
+If the pull-down network remains OFF during evaluation:
+
+- No discharge path exists.
+- The stored charge remains on the output capacitor.
+
+Therefore, the output retains:
+
+```math
+V_{DD}
+```
+
+---
+
+## Question 37
+
+37. A dynamic logic gate has Cout = 200 fF precharged to 1.8V and an internal node Cx = 50 fF initially at 0V. What is the output voltage after charge sharing?
+
+- A) 1.8V
+- B) 1.44V
+- C) 0.9V
+- D) 0.36V
+
+**Correct Answer:** B) 1.44V
+
+**Explanation:**
+
+The charge-sharing voltage is:
+
+```math
+V_{out}=V_{DD}\times\frac{C_{out}}{C_{out}+C_x}
+```
+
+Substituting:
+
+```math
+V_{out}
+=
+1.8\times\frac{200}{200+50}
+```
+
+```math
+V_{out}
+=
+1.8\times0.8
+```
+
+```math
+V_{out}=1.44V
+```
+
+Therefore, the output voltage is **1.44V**.
+
+---
+
+## Question 38
+
+38. What is the setup-time condition in a synchronous digital system?
+
+- A) Tclk ≥ Tclk→Q + Tcomb + Tsetup + Tskew
+- B) Tclk→Q + Tmin ≥ Thold + Tskew
+- C) Tclk ≥ Thold + Tskew
+- D) Tcomb ≥ Tsetup − Tclk→Q
+
+**Correct Answer:** A) Tclk ≥ Tclk→Q + Tcomb + Tsetup + Tskew
+
+**Explanation:**
+
+The setup-time requirement is:
+
+```math
+T_{clk}
+\geq
+T_{clk\rightarrow Q}
++
+T_{comb}
++
+T_{setup}
++
+T_{skew}
+```
+
+The clock period must be long enough to accommodate:
+
+- Clock-to-Q delay
+- Combinational delay
+- Setup time
+- Clock skew
+
+Otherwise, a setup-time violation occurs.
+
+---
+
+## Question 39
+
+39. In domino logic, each dynamic gate is followed by a static CMOS inverter mainly to:
+
+- A) Increase transistor count
+- B) Satisfy monotonicity requirement
+- C) Add precharge path
+- D) Reduce clock feedthrough
+
+**Correct Answer:** B) Satisfy monotonicity requirement
+
+**Explanation:**
+
+The static inverter:
+
+- Converts the dynamic output into a non-inverting signal.
+- Ensures monotonic transitions.
+- Allows safe cascading of dynamic logic stages.
+
+Therefore, the inverter satisfies the **monotonicity requirement**.
+
+---
+
+## Question 40
+
+40. Which string instruction in the 8086 microprocessor is designed to maintain iteration until the CX register is zero or the Zero Flag (ZF) is reset to one?
+
+- A) REP
+- B) REPE/REPZ
+- C) REPNE/REPNZ
+- D) MOVS/MOVSB
+
+**Correct Answer:** C) REPNE/REPNZ
+
+**Explanation:**
+
+The instruction:
+
+```assembly
+REPNE / REPNZ
+```
+
+repeats execution while:
+
+- CX ≠ 0
+- ZF = 0
+
+Execution stops when:
+
+- CX becomes zero, or
+- ZF becomes one
+
+This is commonly used in string scanning operations.
+
+---
+
+## Question 41
+
+41. What is the size of the address bus in the 8086 microprocessor?
+
+- A) 8-bit
+- B) 16-bit
+- C) 20-bit
+- D) 32-bit
+
+**Correct Answer:** C) 20-bit
+
+**Explanation:**
+
+The 8086 microprocessor has:
+
+```text
+20-bit address bus
+```
+
+Therefore, the maximum addressable memory space is:
+
+```math
+2^{20}=1,048,576\ bytes
+```
+
+which is approximately:
+
+```text
+1 MB
+```
+
+---
+
+## Question 42
+
+42. Which architecture prioritizes minimizing the total number of instructions by shifting operational complexity to the hardware?
+
+- A) CISC (Complex Instruction Set Computer)
+- B) RISC (Reduced Instruction Set Computer)
+- C) DSP (Digital Signal Processor)
+- D) Harvard Architecture
+
+**Correct Answer:** A) CISC (Complex Instruction Set Computer)
+
+**Explanation:**
+
+CISC architecture:
+
+- Uses complex instructions.
+- Reduces the total number of program instructions.
+- Places more complexity in hardware.
+
+Examples include:
+
+- Intel x86 processors
+
+Therefore, the correct answer is **CISC**.
+
+---
+
+## Question 43
+
+43. What software is tasked with translating human-readable assembly language instructions into executable binary machine code?
+
+- A) Compiler
+- B) RTOS
+- C) Assembler
+- D) Firmware
+
+**Correct Answer:** C) Assembler
+
+**Explanation:**
+
+An assembler:
+
+- Converts assembly language instructions into machine code.
+- Produces executable binary instructions understood by the processor.
+
+Therefore, the correct answer is **Assembler**.
+
+---
+
+## Question 44
+
+44. Which communication interface protocol features a unique address-based data targeting mechanism and supports multi-master and multi-slave configurations?
+
+- A) SPI
+- B) UART
+- C) I2C
+- D) RS-232
+
+**Correct Answer:** C) I2C
+
+**Explanation:**
+
+I2C (Inter-Integrated Circuit):
+
+- Uses only two wires.
+- Supports multiple masters.
+- Supports multiple slaves.
+- Uses device addresses for communication.
+
+Therefore, I2C provides address-based data targeting.
+
+---
+
+## Question 45
+
+45. Which type of interrupt represents high-priority requests that the processor architecturally cannot suppress?
+
+- A) Maskable Interrupts
+- B) Non-Maskable Interrupts (NMI)
+- C) Software Interrupts
+- D) Peripheral Interrupts
+
+**Correct Answer:** B) Non-Maskable Interrupts (NMI)
+
+**Explanation:**
+
+Non-Maskable Interrupts (NMI):
+
+- Cannot be disabled by software.
+- Have the highest priority.
+- Are reserved for critical events.
+
+Examples include:
+
+- Power failures
+- Hardware faults
+- Emergency conditions
+
+Therefore, the correct answer is **NMI**.
+
+---
