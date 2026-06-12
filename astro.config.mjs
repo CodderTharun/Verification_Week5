@@ -419,7 +419,7 @@ items: [
       { label: "Week 2", link: "/it/week-2/aiml" },
       { label: "Week 3", link: "/it/week-3/aiml" },
       { label: "Week 4", link: "/it/week-4/aiml" },
-      //{ label: "Week 5", link: "/it/week-1/aiml" },
+      { label: "Week 5", link: "/it/week-5/aiml" },
     ],
   },
    {
