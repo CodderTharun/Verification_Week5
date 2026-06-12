@@ -129,17 +129,13 @@ items: [
       //{ label: "Week 5", link: "/ece/week-1/digital-logic" },
     ],
   },
-// {
-//     label: "Communications",
-//     collapsed: true,
-//     items: [
-//       { label: "Week 4", link: "/ece/week-4/communications" },
-//       //{ label: "Week 2", link: "/ece/week-1/digital-logic" },
-//       //{ label: "Week 3", link: "/ece/week-1/digital-logic" },
-//       //{ label: "Week 4", link: "/ece/week-1/digital-logic" },
-//       //{ label: "Week 5", link: "/ece/week-1/digital-logic" },
-//     ],
-//   },
+{
+    label: "Communications",
+    collapsed: true,
+    items: [
+      { label: "Week 5", link: "ece/week-5/communications" },
+    ],
+  },
   {
     label: "Embedded C",
     collapsed: true,
