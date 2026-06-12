@@ -1,51 +1,1027 @@
 ---
-title: Machine Design - Week 5
+title: Machine Design
 description: Advanced design and optimization
 ---
 
+##  Basics of Machine Drawing
 
+### A. Purpose and Standards
 
-## CAD and Simulation
+Machine drawing is the technical language of engineering. It communicates the shape, size, material, and manufacturing requirements of a part unambiguously. Indian standards follow **IS 696**, aligned with ISO conventions.
 
-### Design Tools
-- 3D modeling
-- FEA (Finite Element Analysis)
-- CFD (Computational Fluid Dynamics)
+### B. Types of Lines (IS 10714)
 
-### Virtual Prototyping
-- Simulation before production
-- Cost and time savings
+| Line Type | Appearance | Application |
+|-----------|-----------|-------------|
+| Continuous thick | ——— | Visible outlines, edges |
+| Continuous thin | ——— | Dimension lines, hatching |
+| Dashed thin | - - - - | Hidden edges |
+| Chain thin | –·–·– | Centre lines, axes |
+| Chain thick | –·–·– (thick) | Cutting planes |
+| Zigzag / wavy | ~~~~ | Break lines |
 
-## Optimization
+### C. Orthographic Projection
 
-### Design Variables
-- Dimensions
-- Materials
-- Manufacturing processes
+**First Angle (European / IS standard):** Object is placed between the observer and the plane of projection.
 
-### Optimization Objectives
-- Minimize weight
-- Minimize cost
-- Maximize stiffness
-- Maximize efficiency
+**Third Angle (American):** Plane of projection is placed between the observer and the object.
 
-## Advanced Topics
+### D. Sections and Conventions
 
-- Additive manufacturing design
-- Topology optimization
-- Multi-objective optimization
+- **Full section:** Complete cut through the object.
+- **Half section:** One quarter removed; useful for symmetric parts.
+- **Revolved section:** Cross-section rotated 90° within the view.
+- **Hatching:** Thin lines at 45° spaced 2–5 mm; different materials use different patterns per IS 696.
 
-### This Week
+> **Key rule:** Solid parts (shafts, keys, bolts, ribs) are **not** hatched when cut along their longitudinal axis.
 
-- CAD/CAE software
-- FEA workflow
-- Optimization methods
-- Design automation
-- Industry 4.0 concepts
+---
 
-### Practice
+##  Limits, Fits and Geometrical Tolerances
 
-- Use CAD software
-- Run simulations
-- Optimize designs
-- Interpret results
+### A. Fundamental Definitions
+
+| Term | Definition |
+|------|-----------|
+| **Basic size** | Theoretical exact dimension from which limits are derived |
+| **Actual size** | Measured dimension of the manufactured part |
+| **Limits** | Maximum and minimum permissible sizes |
+| **Tolerance** | Algebraic difference between upper and lower limits |
+| **Deviation** | Algebraic difference: actual size − basic size |
+| **Fundamental deviation** | Deviation closest to basic size (defines position of tolerance zone) |
+
+### B. Hole-Basis vs Shaft-Basis System
+
+**Hole-Basis (preferred):** Hole size is fixed (fundamental deviation = 0); shaft size varies.
+
+**Shaft-Basis:** Shaft size is fixed; hole size varies.
+
+### C. IS/ISO Tolerance Notation
+
+```
+Example:  Ø 50 H7 / g6
+              ↑↑  ↑↑
+              ||  └─ Tolerance grade (IT grade, 1–18)
+              |└──── Fundamental deviation letter (capital = hole, lower = shaft)
+              └───── Basic size
+```
+
+**IT Grades:** IT01 (finest) → IT18 (coarsest). Grades IT5–IT10 cover most engineering fits.
+
+### D. Types of Fits
+
+| Fit Type | Application |
+|----------|------------|
+| Clearance | Sliding bearings, bushes, loose assemblies |
+| Transition | Locating fits, gear hubs, pulleys |
+| Interference | Press fits, shrink fits, force transmission without keys |
+
+### E. Geometrical Tolerances (GD&T)
+
+| Symbol | Characteristic | Type |
+|--------|---------------|------|
+| ◯ | Circularity (roundness) | Form |
+| □ | Flatness | Form |
+| ⌭ | Cylindricity | Form |
+| — | Straightness | Form |
+| ∥ | Parallelism | Orientation |
+| ⊥ | Perpendicularity | Orientation |
+| ∠ | Angularity | Orientation |
+| ◎ | Concentricity / Coaxiality | Location |
+| ⊕ | True position | Location |
+| ↗ | Circular run-out | Run-out |
+| ⇗ | Total run-out | Run-out |
+
+#### Feature Control Frame
+
+```
+┌───┬────────────┬───────┐
+│ ⊥ │  0.05      │  A    │
+└───┴────────────┴───────┘
+  ↑        ↑          ↑
+Symbol  Tolerance   Datum
+```
+
+**Maximum Material Condition (MMC):** Part contains maximum material (shaft at max, hole at min size).
+
+**Least Material Condition (LMC):** Opposite of MMC.
+
+---
+
+##  Dimensioning and Surface Texture Symbols
+
+### A. General Rules of Dimensioning (IS 11669)
+
+1. Every dimension should be given **once only**.
+2. Dimensions should be placed **outside** the view whenever possible.
+3. Leader lines terminate with an **arrowhead** at the feature, **dot** inside the material, or **tick** on extension line.
+4. **Projection lines** do not touch the outline; leave a 1–2 mm gap.
+5. Larger dimensions are placed **outside** smaller ones.
+
+### B. Types of Dimensioning Systems
+
+| System | Description |
+|--------|-------------|
+| **Aligned** | Dimension text reads from bottom or right |
+| **Unidirectional** | All dimensions read from the bottom |
+| **Chain** | Each dimension from previous feature (accumulates error) |
+| **Parallel (Datum)** | All dimensions from a single datum (preferred) |
+| **Progressive** | Datum at one end with cumulative values |
+
+### C. Surface Roughness Parameters
+
+**Ra (Arithmetic Mean Roughness):** Average of absolute deviations from mean line over sampling length.
+
+$$R_a = \frac{1}{L} \int_0^L |y(x)| \, dx$$
+
+**Rz (Ten-Point Height):** Average of the five highest peaks and five deepest valleys.
+
+| Process | Typical Ra (μm) |
+|---------|----------------|
+| Grinding | 0.2 – 1.6 |
+| Turning | 0.8 – 6.3 |
+| Milling | 0.8 – 6.3 |
+| Reaming | 0.4 – 3.2 |
+| Honing | 0.1 – 0.8 |
+| Lapping | 0.025 – 0.4 |
+
+### D. Surface Texture Symbol (IS 3073 / ISO 1302)
+
+```
+          a
+       ╱──── Ra value (e.g., 1.6)
+      ╱  b ── machining allowance
+     ╱   c ── cutoff / sampling length
+    ╱    d ── direction of lay
+   ╱     e ── minimum Ra
+  ╱      f ── process indication
+ ╱
+√  ← basic symbol (material removal required)
+√̄  ← bar added = no material removal (as-cast, as-forged)
+○  ← circle added = all surfaces same texture
+```
+
+#### Direction of Lay Symbols
+
+| Symbol | Meaning |
+|--------|---------|
+| = | Parallel to projection plane |
+| ⊥ | Perpendicular to projection plane |
+| X | Crossed two oblique directions |
+| M | Multi-directional |
+| C | Circular relative to centre |
+| R | Radial |
+
+---
+
+##  Theories of Failure and Factor of Safety
+
+### A. Why Failure Theories?
+
+Material tests yield uniaxial data (σ_y from tensile test). Machine components experience **multi-axial** stress states. Failure theories predict when a multi-axial state becomes equivalent to the failure condition in uniaxial tension.
+
+### B. Summary of Theories
+
+#### 1. Maximum Normal Stress Theory (Rankine)
+
+> **Applies to:** Brittle materials.
+
+Failure when:
+
+$$\sigma_1 = S_{ut} \quad \text{or} \quad \sigma_3 = -S_{uc}$$
+
+#### 2. Maximum Shear Stress Theory (Tresca / Guest)
+
+> **Applies to:** Ductile materials (conservative).
+
+Failure when:
+
+$$\tau_{max} = \frac{\sigma_1 - \sigma_3}{2} = \frac{S_{yt}}{2}$$
+
+Equivalent stress:
+
+$$\sigma_{eq} = \sigma_1 - \sigma_3 = S_{yt}$$
+
+#### 3. Distortion Energy Theory (Von Mises)
+
+> **Applies to:** Ductile materials (most accurate, ~15% less conservative than Tresca).
+
+$$\sigma_{VM} = \sqrt{\sigma_x^2 - \sigma_x\sigma_y + \sigma_y^2 + 3\tau_{xy}^2} \leq S_{yt}$$
+
+For principal stresses:
+
+$$\sigma_{VM} = \sqrt{\sigma_1^2 - \sigma_1\sigma_2 + \sigma_2^2} \leq S_{yt}$$
+
+#### 4. Maximum Strain Theory (Saint-Venant)
+
+Failure when maximum principal strain equals yield strain. Rarely used in practice.
+
+#### 5. Maximum Strain Energy Theory (Beltrami)
+
+Failure when total strain energy equals strain energy at yield. Intermediate between Tresca and Von Mises.
+
+### C. Comparison at a Glance
+
+```
+Shear yield stress predicted by each theory:
+─────────────────────────────────────────────
+Tresca:    τ_y = 0.500 × S_yt  (conservative)
+Von Mises: τ_y = 0.577 × S_yt  (accurate)
+─────────────────────────────────────────────
+Difference ≈ 15%. Experimental values agree with Von Mises.
+```
+
+### D. Factor of Safety (FoS)
+
+$$\text{FoS} = \frac{\text{Failure-inducing load (or stress)}}{\text{Allowable load (or stress)}}$$
+
+| Situation | Typical FoS |
+|-----------|-------------|
+| Well-known loads, ductile material | 1.25 – 1.5 |
+| Known loads, ordinary material | 1.5 – 2.0 |
+| Unknown loads or brittle material | 2.0 – 3.0 |
+| Impact or shock loads | 3.0 – 4.0 |
+| Critical safety applications | 4.0 – 12 |
+
+**FoS must account for:**
+
+- Load uncertainty
+- Material property scatter
+- Stress analysis accuracy
+- Consequence of failure
+- Environmental degradation
+
+---
+
+##  Stress Concentration and Mitigation Techniques
+
+### A. Stress Concentration Factor (Kt)
+
+A geometric discontinuity (notch, hole, fillet) causes localised stress rise:
+
+$$K_t = \frac{\sigma_{max}}{\sigma_{nom}}$$
+
+where σ_nom is the nominal stress calculated on the net cross-section.
+
+> **Kt is a theoretical (geometric) factor** determined by theory of elasticity or experiment. It depends only on geometry, not on material.
+
+### B. Common Kt Values (approximate)
+
+| Feature | Kt (tension) |
+|---------|-------------|
+| Circular hole in flat plate | ≈ 3.0 |
+| Semicircular notch | ≈ 3.0 |
+| Shoulder fillet (r/d = 0.1) | ≈ 1.5 – 2.0 |
+| Keyway (end-milled) | ≈ 2.0 – 3.0 |
+| Threaded section | ≈ 2.0 – 4.0 |
+
+### C. Notch Sensitivity (q)
+
+Actual stress concentration in fatigue (Kf) is less than Kt for ductile materials:
+
+$$K_f = 1 + q(K_t - 1)$$
+
+$$q = \frac{1}{1 + \sqrt{a/r}} \quad \text{(Peterson's formula)}$$
+
+where:
+
+- **q** = notch sensitivity index (0 = not sensitive, 1 = fully sensitive)
+- **a** = Neuber's constant (material property, related to grain size)
+- **r** = notch radius
+
+> **Ductile materials** with small notch radii: q ≈ 0.5 – 0.8. **Brittle materials:** q → 1 (Kf ≈ Kt).
+
+### D. Mitigation Techniques
+
+| Method | Principle | Example |
+|--------|-----------|---------|
+| **Increase fillet radius** | Reduces stress gradient | Shoulder radius r/d ≥ 0.1 |
+| **Undercut (relief groove)** | Redistributes stress away from shoulder | Shaft-bearing seat |
+| **Drilled stress-relief holes** | Introduces competing stress fields | Near notch tips |
+| **Surface treatments** | Compressive residual stress | Shot peening, case hardening |
+| **Material upgrade** | Higher Sut → smaller Neuber constant | Alloy steel vs plain carbon |
+| **Reducing surface roughness** | Eliminates micro-notches | Polishing, grinding |
+| **Tapering** | Gradual load transfer | Tapered interference fits |
+
+---
+
+##  Fatigue Design — Soderberg, Goodman, Gerber
+
+### A. Fluctuating Stress Components
+
+Any fluctuating stress can be resolved into:
+
+$$\sigma_m = \frac{\sigma_{max} + \sigma_{min}}{2} \quad \text{(mean stress)}$$
+
+$$\sigma_a = \frac{\sigma_{max} - \sigma_{min}}{2} \quad \text{(amplitude / alternating stress)}$$
+
+**Stress ratio:** R = σ_min / σ_max
+
+- Fully reversed: R = −1, σ_m = 0
+- Repeated (zero-to-max): R = 0, σ_m = σ_a
+- Static: R = +1, σ_a = 0
+
+### B. Fatigue Failure Criteria
+
+All three criteria plot on the σ_m (x-axis) vs σ_a (y-axis) diagram and define the safe operating boundary.
+
+#### 1. Soderberg Line (Conservative)
+
+Uses **yield strength** Syt as the static failure reference:
+
+$$\frac{\sigma_a}{S_e} + \frac{\sigma_m}{S_{yt}} = 1 \quad \Rightarrow \quad \frac{1}{n} = \frac{\sigma_a}{S_e} + \frac{\sigma_m}{S_{yt}}$$
+
+#### 2. Goodman Line (Modified — Industry Standard)
+
+Uses **ultimate tensile strength** Sut:
+
+$$\frac{\sigma_a}{S_e} + \frac{\sigma_m}{S_{ut}} = 1 \quad \Rightarrow \quad \frac{1}{n} = \frac{\sigma_a}{S_e} + \frac{\sigma_m}{S_{ut}}$$
+
+#### 3. Gerber Parabola (Non-conservative, closest to experimental data)
+
+$$\frac{\sigma_a}{S_e} + \left(\frac{\sigma_m}{S_{ut}}\right)^2 = 1$$
+
+```
+σ_a
+ │
+Se│ • ← Soderberg (most conservative)
+ │  \
+ │   \  ← Goodman (industry standard)
+ │    \____
+ │    ╰────── ← Gerber parabola (least conservative)
+ │
+─┼────────────── σ_m
+ 0    Syt  Sut
+```
+
+### C. Comparison
+
+| Criteria | Failure reference | Position | Use |
+|----------|-----------------|----------|-----|
+| Soderberg | Syt | Most conservative | Ductile, high safety |
+| Goodman | Sut | Intermediate | General engineering |
+| Gerber | Sut | Least conservative | Research / non-critical |
+
+> **Modified Goodman** (with yielding check) is the most widely used in practice. Always verify that σ_m + σ_a ≤ Syt to prevent first-cycle yielding.
+
+---
+
+##  Endurance Limit and S-N Curves
+
+### A. S-N Curve (Wöhler Diagram)
+
+Plots **stress amplitude (S)** vs **number of cycles to failure (N)** on a log-log or semi-log scale.
+
+```
+Stress
+amplitude
+(S)
+ │
+ │  Finite-life region    │ Infinite-life
+ │ ╲                      │ region
+ │   ╲                    │
+Se ─│───╲───────────────────│──────────
+ │       ╲________________ │
+ │                         │
+ └─────────────────────────┴──────── log N
+  10³    10⁴   10⁵   10⁶  10⁷
+                            ↑
+                     Endurance limit (for steel)
+                     N ≈ 10⁶ – 10⁷ cycles
+```
+
+### B. Endurance Limit (Se)
+
+For steels, the **rotating-beam endurance limit** Se' is empirically approximated:
+
+$$S_e' = \begin{cases} 0.5 \, S_{ut} & \text{if } S_{ut} \leq 1400 \text{ MPa} \\ 700 \text{ MPa} & \text{if } S_{ut} > 1400 \text{ MPa} \end{cases}$$
+
+> Non-ferrous metals (aluminium, copper) do not exhibit a true endurance limit — fatigue strength is quoted at 10⁸ cycles.
+
+### C. Endurance Limit Modifying Factors (Marin Equation)
+
+The **corrected endurance limit** for an actual component:
+
+$$S_e = k_a \cdot k_b \cdot k_c \cdot k_d \cdot k_e \cdot k_f \cdot S_e'$$
+
+| Factor | Symbol | Accounts for |
+|--------|--------|-------------|
+| Surface finish | ka | Machined, ground, as-forged, etc. |
+| Size | kb | Diameter effect (larger = lower Se) |
+| Loading | kc | Bending = 1, Torsion = 0.59, Axial = 0.85 |
+| Temperature | kd | Se decreases at elevated temperature |
+| Reliability | ke | 50% → 1.0; 99% → 0.814; 99.9% → 0.753 |
+| Miscellaneous | kf | Residual stress, corrosion, etc. |
+
+### D. Finite-Life Fatigue Strength
+
+For N between 10³ and 10⁶ cycles:
+
+$$S_N = a \cdot N^b$$
+
+$$b = -\frac{1}{3}\log\left(\frac{0.9 \, S_{ut}}{S_e}\right), \quad a = \frac{(0.9 \, S_{ut})^2}{S_e}$$
+
+---
+
+##  Shaft Design — Combined Bending and Torsion
+
+### A. Loading on a Shaft
+
+A power-transmitting shaft typically carries:
+
+- **Bending moment (M)** from transverse loads (gears, pulleys, belt tensions)
+- **Torque (T)** from power transmission
+- **Axial load (P)** — often neglected unless significant
+
+### B. Stresses in a Shaft
+
+#### 1. Solid Circular Shaft (diameter d)
+
+$$\sigma_b = \frac{32M}{\pi d^3} \qquad \tau = \frac{16T}{\pi d^3}$$
+
+#### 2. Hollow Shaft (outer dia D, inner dia d)
+
+$$\sigma_b = \frac{32MD}{\pi(D^4 - d^4)} \qquad \tau = \frac{16TD}{\pi(D^4 - d^4)}$$
+
+### C. ASME Design Equations
+
+#### 1. Maximum Shear Stress Theory (static loading)
+
+$$d^3 = \frac{16}{\pi \tau_{all}} \sqrt{(K_b M)^2 + (K_t T)^2}$$
+
+#### 2. Von Mises–Hencky Theory (ductile shaft)
+
+$$d^3 = \frac{16}{\pi \tau_{all}} \sqrt{(K_b M)^2 + \frac{3}{4}(K_t T)^2}$$
+
+where:
+
+- **Kb** = shock/fatigue factor for bending (1.5 – 2.0 for minor shocks)
+- **Kt** = shock/fatigue factor for torsion (1.0 – 1.5)
+
+### D. ASME Shaft Equation (Fatigue — Soderberg)
+
+When bending stress is alternating and torsional stress is mean:
+
+$$\frac{16}{\pi d^3} \sqrt{\left(\frac{K_f M_a}{S_e}\right)^2 + \frac{3}{4}\left(\frac{K_{fs} T_m}{S_y}\right)^2} = \frac{1}{n}$$
+
+### E. Hollow vs Solid Shaft
+
+Let **K = d/D** (ratio of inner to outer diameter):
+
+| Property | Solid | Hollow |
+|---------|-------|--------|
+| Weight | Proportional to D² | Proportional to D²(1 − K²) |
+| Polar moment J | πD⁴/32 | π(D⁴ − d⁴)/32 |
+| Strength/weight ratio | Lower | Higher |
+| Application | General machinery | Aircraft, automobiles |
+
+> For same torque capacity, a hollow shaft is **lighter** but **more expensive** to manufacture.
+
+---
+
+##  Keyway Design and Failure Modes
+
+### A. Purpose of a Key
+
+A key transmits torque between a shaft and hub (gear, pulley, sprocket). It fits in keyways machined in both shaft and hub.
+
+### B. Types of Keys
+
+| Key Type | Section | Mounting |
+|----------|---------|---------|
+| Sunk (rectangular/square) | Rectangular | Half in shaft, half in hub |
+| Feather key | Rectangular | Sliding fit in hub |
+| Woodruff key | Semicircular | Fits curved keyway in shaft |
+| Tangential key | Pair of keys | Heavy torque, one-directional |
+| Gib-head key | Tapered with head | Easy removal |
+
+### C. Standard Proportions (IS 2048)
+
+For shaft diameter d:
+
+- Width: **w = d/4**
+- Height: **h = d/6** (approximately)
+- Length: **L** determined by design
+
+### D. Failure Modes and Design Equations
+
+#### 1. Shear Failure (key shears across width w × length L)
+
+$$\tau = \frac{F}{wL} = \frac{2T}{d \cdot wL} \leq \tau_{all}$$
+
+$$L_{shear} = \frac{2T}{d \cdot w \cdot \tau_{all}}$$
+
+#### 2. Crushing / Bearing Failure (compressive stress on side face h/2 × L)
+
+$$\sigma_c = \frac{F}{(h/2) \cdot L} = \frac{4T}{d \cdot h \cdot L} \leq \sigma_{c,all}$$
+
+$$L_{crush} = \frac{4T}{d \cdot h \cdot \sigma_{c,all}}$$
+
+> **Design length** = max(L_shear, L_crush). In practice, crushing governs because σ_c,all < 2τ_all.
+
+### E. Effect of Keyway on Shaft Strength
+
+A keyway introduces a stress concentration and reduces shaft section. **Equivalent bending moment** approach: use Kt ≈ 2.0 for end-milled keyways.
+
+---
+
+##  Threaded Fastener Design
+
+### A. Thread Terminology
+
+| Term | Definition |
+|------|-----------|
+| **Pitch (p)** | Axial distance between adjacent thread crests |
+| **Lead** | Axial advance per one revolution |
+| **Minor diameter (d_r)** | Smallest diameter (root) — used for stress area |
+| **Major diameter (d)** | Nominal bolt diameter |
+| **Tensile stress area (A_t)** | Effective area for strength calculations |
+
+For metric threads: $A_t = \frac{\pi}{4}\left(\frac{d_p + d_r}{2}\right)^2$ where d_p = pitch diameter, d_r = minor diameter.
+
+### B. Preload and Joint Stiffness
+
+**Preload (Fi):** Initial clamping force induced by torquing the bolt.
+
+$$F_i = 0.75 \cdot A_t \cdot S_p \quad \text{(typical recommended preload)}$$
+
+where Sp = proof strength of bolt.
+
+**Joint members stiffness:**
+
+$$k_m = \frac{\pi E d \tan\alpha}{2 \ln\left(\frac{(2L\tan\alpha + D_w - d)(D_w + d)}{(2L\tan\alpha + D_w + d)(D_w - d)}\right)}$$
+
+Simplified: use km ≈ 3 × kb as a rule of thumb for cast iron flanges.
+
+### C. Load Distribution (Bolted Joint Under External Load)
+
+```
+External load P is shared between bolt and joint members:
+
+Bolt load increase:   ΔFb = C · P
+Joint load decrease:  ΔFm = (1 - C) · P
+
+Stiffness ratio:  C = kb / (kb + km)   [joint constant, 0 < C < 1]
+```
+
+- **Bolt total load:** Fb = Fi + C·P
+- **Joint remaining clamp load:** Fm = Fi − (1 − C)·P
+
+> **Joint separation** occurs when Fm ≤ 0, i.e., P ≥ Fi / (1 − C). The bolt must be preloaded adequately to prevent this.
+
+### D. Fatigue of Bolts
+
+**Bolt stress amplitude:**
+
+$$\sigma_a = \frac{C \cdot P}{2 \cdot A_t}$$
+
+**Bolt mean stress:**
+
+$$\sigma_m = \frac{F_i}{A_t} + \frac{C \cdot P}{2 \cdot A_t}$$
+
+Apply **Modified Goodman** to check fatigue life.
+
+> **High preload reduces bolt fatigue** — it keeps bolt stress amplitude low even as external load varies, since the joint absorbs most of the load variation.
+
+### E. Tightening Torque
+
+$$T_{tighten} = K \cdot F_i \cdot d$$
+
+where **K** is the torque coefficient (≈ 0.2 for dry threads, 0.15 for lubricated).
+
+---
+
+##  Welded and Riveted Joint Failure Modes
+
+### A. Welded Joints
+
+#### 1. Types of Welds
+
+| Type | Symbol | Application |
+|------|--------|------------|
+| Butt weld | — | Axial load, tension |
+| Fillet weld | △ | Lap joints, T-joints |
+| Plug/slot weld | ○/⬜ | Limited access joints |
+
+#### 2. Fillet Weld Geometry
+
+For a fillet weld of leg size **h**:
+
+- **Throat thickness:** t = 0.707h (for 45° equal-leg fillet)
+- **Effective area:** A = 0.707h × L (L = weld length)
+
+#### 3. Failure Modes in Welded Joints
+
+1. **Shear across throat** — most common, fillet weld design basis
+2. **Tension/compression in parent metal** — base metal failure
+3. **Weld root cracking** — inadequate penetration
+4. **HAZ (Heat Affected Zone) cracking** — brittleness from thermal cycle
+5. **Fatigue crack initiation** at weld toe (high stress concentration)
+
+#### 4. Design of Fillet Weld (Shear Loading)
+
+$$\tau = \frac{P}{0.707 \cdot h \cdot L} \leq \tau_{all}$$
+
+For eccentric loading, combine direct shear with torsional shear vectorially.
+
+### B. Riveted Joints
+
+#### 1. Failure Modes
+
+| Mode | Location | Equation |
+|------|----------|---------|
+| **Shear of rivet** | Rivet shank | τ = P/(n·π·d²/4) |
+| **Crushing of rivet/plate** | Bearing surface | σ_c = P/(n·d·t) |
+| **Tearing of plate** | Net section | σ_t = P/((p−d)·t) |
+| **Shear-out (edge tear)** | Plate behind hole | τ = P/(2·m·t) |
+
+where: n = number of rivets, d = rivet diameter, t = plate thickness, p = pitch, m = edge margin.
+
+#### 2. Efficiency of Riveted Joint
+
+$$\eta = \frac{\text{Strength of joint}}{\text{Strength of solid plate}} = \min\left(\frac{p-d}{p},\ \frac{\tau_{rivet} \cdot \pi d^2/4}{\sigma_t \cdot p \cdot t},\ \frac{\sigma_c \cdot d}{\sigma_t \cdot p}\right)$$
+
+---
+
+##  Helical Compression Springs
+
+### A. Spring Terminology
+
+| Term | Symbol | Definition |
+|------|--------|-----------|
+| Wire diameter | d | Diameter of spring wire |
+| Mean coil diameter | D | Diameter measured at wire centres |
+| Spring index | C = D/d | Measure of curvature |
+| Free length | Lf | Unstressed length |
+| Solid length | Ls | All coils touching: Ls = N·d |
+| Active coils | N (or Na) | Coils contributing to deflection |
+| Pitch | p | Axial distance between coils |
+| Stiffness | k | Load per unit deflection |
+
+### B. Stress in a Helical Spring
+
+**Neglecting direct shear (approximate):**
+
+$$\tau = \frac{8FD}{\pi d^3}$$
+
+**Including direct shear correction (Wahl factor):**
+
+$$\tau = K_W \cdot \frac{8FD}{\pi d^3}$$
+
+#### Wahl's Stress Correction Factor
+
+$$K_W = \frac{4C - 1}{4C - 4} + \frac{0.615}{C}$$
+
+where C = D/d is the spring index.
+
+> **Wahl factor accounts for:** curvature effect (stress higher on inner coil surface) + direct shear effect.
+
+**Alternative — Bergsträsser factor:**
+
+$$K_B = \frac{4C + 2}{4C - 3}$$
+
+Slightly more accurate for curvature alone; widely used in ISO standard.
+
+### C. Deflection and Stiffness
+
+$$\delta = \frac{8FD^3N}{Gd^4} = \frac{8FC^3N}{Gd}$$
+
+$$k = \frac{F}{\delta} = \frac{Gd^4}{8D^3N} = \frac{Gd}{8C^3N}$$
+
+where G = shear modulus of wire material (~80 GPa for spring steel).
+
+### D. Spring Design Summary
+
+```
+Design sequence:
+1. Specify F (load), δ (deflection), τ_all, G
+2. Select spring index C (typically 6 ≤ C ≤ 12)
+3. Calculate Kw
+4. Find d from: d = ∛(8KwFC / π·τ_all) → round to std wire gauge
+5. D = C × d
+6. N from deflection equation
+7. Check solid length, buckling (Lf/D > 4 → guide recommended)
+```
+
+### E. Spring Materials
+
+| Material | G (GPa) | Max stress | Application |
+|---------|---------|-----------|-------------|
+| Hard-drawn wire | 80 | Moderate | General purpose |
+| Oil-tempered wire | 80 | High | General automotive |
+| Chrome-vanadium | 80 | Very high | Aircraft, heavy duty |
+| Stainless steel 302 | 69 | Moderate | Corrosive environments |
+| Phosphor bronze | 41 | Low | Electrical, non-magnetic |
+
+---
+
+##  Friction Clutch Design
+
+### A. Disc / Plate Clutch Geometry
+
+Consider an annular disc with inner radius R1 and outer radius R2, coefficient of friction μ, under applied axial force W.
+
+### B. Two Theories
+
+#### 1. Uniform Pressure Theory
+
+> Assumes contact pressure p = constant throughout the face.
+
+$$W = p \cdot \pi (R_2^2 - R_1^2)$$
+
+$$T = \frac{2}{3} \mu W \cdot \frac{R_2^3 - R_1^3}{R_2^2 - R_1^2}$$
+
+**Mean radius:** $R_{mean} = \frac{2(R_2^3 - R_1^3)}{3(R_2^2 - R_1^2)}$
+
+#### 2. Uniform Wear Theory
+
+> Assumes p·r = constant (pressure higher at inner radius, wear equalises over time).
+
+Condition: $p_{max} \cdot R_1 = p \cdot r = C$
+
+$$W = 2\pi C (R_2 - R_1) = \pi p_{max} R_1 (R_2 - R_1) \cdot 2$$
+
+$$T = \mu W \cdot \frac{R_1 + R_2}{2} = \mu W \cdot R_{mean}$$
+
+**Mean radius:** $R_{mean} = \frac{R_1 + R_2}{2}$
+
+### C. Comparison
+
+| Aspect | Uniform Pressure | Uniform Wear |
+|--------|-----------------|-------------|
+| Assumption | New clutch, rigid disc | Worn-in clutch |
+| Torque (for same W) | Higher | Lower |
+| Practical application | Initial engagement | Steady-state design |
+| **Design basis** | Not used | **Used for design** |
+
+> **Uniform Wear theory gives lower (conservative) torque** → use it for design. Uniform Pressure applies only to new, stiff clutches.
+
+### D. Multi-Plate Clutch
+
+$$T = n \cdot \mu W \cdot R_{mean}$$
+
+where **n = number of friction surfaces** = (no. of driving plates + no. of driven plates − 1).
+
+### E. Cone Clutch
+
+Semi-cone angle α; for small α, frictional torque is amplified:
+
+$$T = \mu W \cdot R_{mean} / \sin\alpha \quad \text{(uniform wear)}$$
+
+Normal force on cone surface: $N = W / \sin\alpha$
+
+> As α decreases, self-locking tendency increases (α < 8° → difficult disengagement).
+
+---
+
+##  Hydrodynamic Bearing Design
+
+### A. Lubrication Regimes (Stribeck Curve)
+
+```
+Coefficient
+of friction
+μ
+ │
+ │   ╲        Boundary
+ │    ╲     lubrication
+ │     ╲
+ │      ╲____   Mixed lubrication
+ │           ╲────────────────────── Full film (Hydrodynamic)
+ │                                  ↑ Design target
+ └─────────────────────────────────── η·N/P (Bearing characteristic number)
+```
+
+| Regime | Film Condition | μ |
+|--------|--------------|---|
+| Boundary | Metal-to-metal | High (0.1–0.3) |
+| Mixed | Partial film | Moderate |
+| Hydrodynamic | Full fluid film | Low (0.001–0.01) |
+| Hydrostatic | Externally pressurised | Very low |
+
+### B. Reynolds Equation (Simplified)
+
+For a short journal bearing, the pressure distribution in the lubricant film:
+
+$$\frac{\partial}{\partial x}\left(h^3 \frac{\partial p}{\partial x}\right) = 6\mu U \frac{\partial h}{\partial x}$$
+
+where h = local film thickness, μ = dynamic viscosity, U = journal surface speed.
+
+### C. Sommerfeld Number (S)
+
+$$S = \left(\frac{r}{c}\right)^2 \cdot \frac{\mu N}{P}$$
+
+where:
+
+- r = journal radius
+- c = radial clearance
+- μ = absolute viscosity (Pa·s)
+- N = journal speed (rev/s)
+- P = unit bearing pressure = W/(L·D)
+
+> **S is the key dimensionless design parameter.** All bearing performance variables (eccentricity ratio, friction coefficient, minimum film thickness) are plotted against S on Raimondi–Boyd charts.
+
+### D. Design Parameters from Charts
+
+Using S on Raimondi–Boyd charts, obtain:
+
+- **Eccentricity ratio ε = e/c** (e = journal displacement from centre)
+- **Minimum film thickness:** h_min = c(1 − ε) — must exceed surface roughness
+- **Friction variable:** (r/c)·f → friction force
+- **Flow variable** → lubricant flow rate
+- **Temperature rise** → check viscosity stability
+
+### E. Critical Design Conditions
+
+$$h_{min} \geq 5 \times (R_{a,journal} + R_{a,bearing}) \quad \text{(minimum film safety)}$$
+
+**Petroff's equation** (lightly loaded, concentric journal, S → ∞):
+
+$$f = \frac{2\pi^2 \mu N r}{P c}$$
+
+where f = coefficient of friction.
+
+---
+
+##  Rolling-Contact Bearing Selection
+
+### A. Types of Rolling-Contact Bearings
+
+| Type | Radial load | Thrust load | Application |
+|------|-------------|-------------|-------------|
+| Deep-groove ball | High | Moderate | General purpose |
+| Angular contact ball | High | High (one-way) | Gearboxes |
+| Cylindrical roller | Very high | None/limited | Heavy radial loads |
+| Tapered roller | High | High | Wheel hubs, differentials |
+| Spherical roller | High | Moderate | Misalignment-tolerant |
+| Thrust ball | None | Pure thrust | Vertical shafts |
+| Needle roller | Moderate | None | Limited space |
+
+### B. Basic Load Ratings
+
+**Basic dynamic load rating (C):** Constant radial load that 90% of a batch will survive for **10⁶ revolutions** (L10 life = 1 million revolutions).
+
+**Basic static load rating (C₀):** Load causing a total permanent deformation of 0.0001 × rolling element diameter.
+
+### C. L10 Life (Rated Life)
+
+$$L_{10} = \left(\frac{C}{P}\right)^p \times 10^6 \text{ revolutions}$$
+
+where:
+
+- **C** = basic dynamic load rating (kN)
+- **P** = equivalent dynamic bearing load (kN)
+- **p** = load-life exponent: **3** for ball bearings, **10/3** for roller bearings
+
+**Converting to hours:**
+
+$$L_{10h} = \frac{10^6}{60 \cdot n} \cdot \left(\frac{C}{P}\right)^p$$
+
+where n = rotational speed (rpm).
+
+### D. Equivalent Dynamic Load
+
+For combined radial and thrust loads:
+
+$$P = X \cdot F_r + Y \cdot F_a$$
+
+where X = radial factor, Y = thrust factor (from bearing catalogue, depend on Fa/C₀).
+
+For pure radial load: P = Fr.
+
+### E. Reliability Adjustment
+
+For reliability other than 90%:
+
+$$L_{na} = a_1 \cdot a_2 \cdot a_3 \cdot L_{10}$$
+
+| Reliability (%) | a₁ |
+|-----------------|-----|
+| 90 | 1.00 |
+| 95 | 0.62 |
+| 99 | 0.21 |
+| 99.9 | 0.082 |
+
+where a₂ = material factor, a₃ = lubrication/operating condition factor.
+
+### F. Bearing Selection Procedure
+
+```
+1. Determine loads: Fr, Fa, speed n, required life Lh
+2. Calculate P = X·Fr + Y·Fa
+3. Required C = P × (60·n·Lh / 10⁶)^(1/p)
+4. Select bearing from catalogue with C ≥ C_required
+5. Check static safety: C₀/P₀ ≥ 0.5 (light shock) to 2.0 (heavy shock)
+6. Verify bore/OD dimensions fit the shaft/housing
+```
+
+---
+
+##  Spur Gear — Lewis and Buckingham Equations
+
+### A. Gear Terminology
+
+| Term | Symbol | Definition |
+|------|--------|-----------|
+| Module | m | m = D/T = pitch circle diameter / number of teeth |
+| Circular pitch | Pc | Pc = π·m |
+| Pressure angle | φ | Standard: 20° (full depth) or 14.5° |
+| Addendum | a | a = m (distance from pitch circle to tip) |
+| Dedendum | d | d = 1.25m (pitch circle to root) |
+| Face width | b | Width of tooth along axis; b ≈ 8m to 12m |
+
+### B. Lewis Beam Strength Equation
+
+Treats the gear tooth as a **cantilever beam** subjected to tangential force Wt:
+
+$$W_t = \sigma_b \cdot b \cdot m \cdot Y$$
+
+**Lewis form factor Y** depends on number of teeth and pressure angle (tabulated):
+
+| T (teeth) | Y (20° full depth) |
+|-----------|-------------------|
+| 12 | 0.245 |
+| 14 | 0.276 |
+| 17 | 0.303 |
+| 20 | 0.320 |
+| 25 | 0.339 |
+| 30 | 0.354 |
+| 50 | 0.408 |
+| ∞ (rack) | 0.485 |
+
+**Beam strength (Sb):** Maximum tangential force tooth can sustain without bending failure:
+
+$$S_b = \sigma_{all} \cdot b \cdot m \cdot Y$$
+
+### C. Dynamic Load — Barth's Velocity Factor (Lewis)
+
+To account for dynamic effects, a velocity factor Cv is applied:
+
+$$W_t^{dynamic} = \frac{W_t}{C_v}$$
+
+**Barth's factor (cast/cut gears):**
+
+$$C_v = \frac{3}{3 + v} \quad \text{(v in m/s, for ordinary cut gears)}$$
+
+$$C_v = \frac{6}{6 + v} \quad \text{(for accurately cut gears)}$$
+
+### D. Buckingham's Dynamic Load Equation
+
+More accurate than Barth's factor; explicitly accounts for mass of gear teeth, tooth profile error, and elastic deformation of teeth.
+
+$$W_d = W_t + W_i$$
+
+where **incremental dynamic load:**
+
+$$W_i = \frac{0.164 \cdot v \cdot (bc + W_t)}{0.164v + 1.485\sqrt{bc + W_t}}$$
+
+**Deformation factor c:**
+
+$$c = \frac{1}{\frac{1}{E_p} + \frac{1}{E_g}} \times \phi_{error}$$
+
+For standard steel gears: c values tabulated vs pitch and error (IS/AGMA tables).
+
+### E. Hertz / Wear Strength (Buckingham's Wear Equation)
+
+The **wear load (Sw)** limits surface contact stress (pitting failure):
+
+$$S_w = b \cdot D_p \cdot Q \cdot K$$
+
+where:
+
+- **b** = face width
+- **Dp** = pitch circle diameter of pinion
+- **Q** = ratio factor = $\frac{2T_g}{T_g + T_p}$ (Tg, Tp = number of gear, pinion teeth)
+- **K** = surface endurance factor (depends on material hardness and φ)
+
+**K factor (surface endurance — BHN-based):**
+
+$$K = \frac{S_{es}^2 \sin\phi}{1.4} \left(\frac{1}{E_p} + \frac{1}{E_g}\right)$$
+
+where Ses = surface endurance limit (MPa) ≈ 2.76 × BHN − 70 MPa.
+
+### F. Design Criterion
+
+```
+For safe gear design, BOTH conditions must be satisfied:
+
+Beam strength condition:    Sb ≥ n × Wd   (no bending failure)
+Wear strength condition:    Sw ≥ n × Wd   (no pitting/wear failure)
+
+The weaker of Sb and Sw governs the design.
+
+Sb > Sw  →  gear will fail by pitting (upgrade surface hardness)
+Sw > Sb  →  gear will fail by bending (increase face width or module)
+```
+
+### G. Comparison: Lewis vs Buckingham
+
+| Aspect | Lewis Equation | Buckingham Equation |
+|--------|---------------|-------------------|
+| Type | Bending strength | Bending + dynamic load |
+| Dynamic load | Velocity factor (approximate) | Explicit incremental load |
+| Accuracy | Lower (conservative) | Higher |
+| Wear | Not included | Separate wear equation |
+| Use | Preliminary design | Final design verification |
+
+---
