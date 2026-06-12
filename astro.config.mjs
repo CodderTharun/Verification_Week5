@@ -133,7 +133,7 @@ items: [
     label: "Communications",
     collapsed: true,
     items: [
-      { label: "Week 5", link: "ece/week-5/communications" },
+      { label: "Week 5", link: "/ece/week-5/communications" },
     ],
   },
   {
