@@ -1,58 +1,558 @@
 ---
-title: CN - Week 5
+title: Computer Network
 description: Application Layer Protocols
 ---
 
+## Client-Server Model
+
+The Client-Server Model is a distributed application architecture that divides tasks or workloads between **servers** (providers of resources or services) and **clients** (requesters of those services). In this model, a client sends a request to a server for data, which is typically processed on the server side. The server then returns the requested data to the client.
+
+Clients generally do not share resources with each other, but instead rely on the server to provide the resources or services requested. Common examples include email systems and the World Wide Web (WWW).
+
+---
+
+### A. Key Components
+
+#### 1. Client
+
+A **Client** refers to a device (usually a computer, smartphone, or application) that requests and receives services from a server. It is the entity that initiates communication, asking for data or resources from the server.
+
+- Examples: web browsers like Google Chrome, Mozilla Firefox, or Safari.
+
+#### 2. Server
+
+A **Server** is a remote computer or system that provides data, resources, or services to clients. It listens to incoming client requests, processes them, and sends the required information back.
+
+- A server can handle multiple client requests simultaneously.
+- Examples: web servers host websites; database servers store and serve databases for applications.
+
+---
+<img
+  src="https://github.com/CodderTharun/-WEEK-2-IMAGES/blob/main/IT/CN/w1.jpeg?raw=true"
+  alt="Week 3 CN Diagram"
+  style={{
+    width: "100%",
+    height: "100%",
+    display: "block",
+    margin: "20px auto"
+  }}
+/>
 
 
-## Application Layer
+### B. How the Browser Interacts With Servers
 
-Provides services directly to user applications.
+The process involves several steps when a URL is entered in a browser:
 
-### HTTP/HTTPS
+#### 1. User Enters the URL
+The user types a website address (e.g., `www.example.com`) into the browser's address bar.
 
-Hypertext Transfer Protocol.
+#### 2. DNS Lookup
+The browser sends a request to the **DNS (Domain Name System)** server to resolve the human-readable URL into an IP address.
 
-- **HTTP** - Insecure, port 80
-- **HTTPS** - Encrypted with SSL/TLS, port 443
-- **Methods**: GET, POST, PUT, DELETE, PATCH
-- **Status Codes**: 2xx, 3xx, 4xx, 5xx
+#### 3. DNS Server Resolves the Address
+The DNS server looks up the domain name and returns the **IP address** of the web server hosting the requested website.
 
-### Email Protocols
+#### 4. Browser Sends HTTP/HTTPS Request
+The browser sends an **HTTP/HTTPS** request to the IP address of the web server to fetch the website's data.
 
-1. **SMTP** - Send emails (port 25)
-2. **POP3** - Retrieve emails (port 110)
-3. **IMAP** - Retrieve and manage emails (port 143)
+#### 5. Server Sends Website Files
+The server processes the request and sends the necessary website files (HTML, CSS, JavaScript, images, etc.) back to the browser.
 
-### DNS (Domain Name System)
+#### 6. Rendering the Website
 
-- Translates domain names to IP addresses
-- Hierarchical naming system
-- DNS queries and responses
+The browser renders the files and displays the website to the user using the following components, collectively known as **Just-In-Time (JIT) Compilers**:
 
-### FTP (File Transfer Protocol)
+- **DOM (Document Object Model) Interpreter** — Processes the HTML structure.
+- **CSS Interpreter** — Applies styles to the HTML elements.
+- **JS Engine** — Executes JavaScript code for interactivity.
 
-- Transfers files between computers
-- Active and passive modes
-- Port 20/21
+<div>
+  {/* Insert browser-server interaction diagram here */}
+</div>
 
-### SSH (Secure Shell)
+<img
+  src="https://github.com/CodderTharun/-WEEK-2-IMAGES/blob/main/IT/CN/w2.jpeg?raw=true"
+  alt="Week 3 CN Diagram"
+  style={{
+    width: "100%",
+    height: "100%",
+    display: "block",
+    margin: "20px auto"
+  }}
+/>
+---
 
-- Secure remote access
-- Encryption and authentication
-- Port 22
+### C. Advantages of the Client-Server Model
 
-### This Week
+- **Centralized Data Management** — All data is stored in a centralized server, making it easier to manage, update, and back up.
+- **Cost Efficiency** — Clients require fewer resources since the server handles most of the processing.
+- **Scalability** — Both clients and servers can be scaled separately without significant infrastructure changes.
+- **Data Recovery** — Centralized storage enables better recovery and backup strategies.
+- **Security** — Firewalls, encryption, and authentication can be centralized on the server.
 
-- HTTP request/response cycle
-- REST API design
-- DNS resolution process
-- Email system
-- API Security basics
-- Rate limiting and caching
+---
 
-### Practice
+### D. Disadvantages of the Client-Server Model
 
-- Analyze HTTP traffic
-- Design RESTful APIs
-- Understand authentication
+- **Clients Are Vulnerable** — Clients are prone to viruses, Trojans, and worms if present in or uploaded to the server.
+- **Servers Are Targets** — Servers are prone to **Denial of Service (DoS)** attacks.
+- **Data Spoofing and Modification** — Data packets may be spoofed or modified during transmission without proper encryption.
+- **Man-in-the-Middle (MITM) Attacks** — Phishing and credential capturing are common threats.
+
+---
+
+### E. Real-World Examples
+
+#### 1. Email Systems
+- *Client:* User's email client (e.g., Microsoft Outlook, Gmail App)
+- *Server:* Email server (e.g., Gmail Server, Yahoo Mail Server)
+- *How It Works:* The email client requests emails from the server and the server delivers them. When sending, the client communicates with the server to dispatch the message.
+
+#### 2. The World Wide Web
+- *Client:* A web browser (e.g., Google Chrome, Mozilla Firefox)
+- *Server:* A web server (e.g., Apache, Nginx)
+- *How It Works:* The browser requests web pages from the server, which sends HTML files back to the client for rendering.
+
+#### 3. Cloud Storage Services
+- *Client:* The user's device (e.g., smartphone, PC)
+- *Server:* A cloud server (e.g., Google Drive, Dropbox)
+- *How It Works:* The client uploads files to the server and downloads them when needed. The server stores all files centrally, ensuring remote access.
+
+---
+
+## What Is A Firewall?
+
+A **firewall** is either a hardware device or a software application that helps protect your network from attackers. It acts as a 24/7 filter, scanning data that attempts to enter your network and preventing anything suspicious from getting through.
+
+---
+
+### A. How a Firewall Works
+
+Firewalls monitor and control network traffic by inspecting **data packets** and comparing them against predefined rules to determine whether to allow or block them. Rules can be based on:
+
+- Source and destination IP addresses
+- Ports
+- Protocols
+
+Techniques used include **packet filtering**, **proxy services**, and **stateful inspection**.
+
+#### 1. Firewall Filtering Process (5 Steps)
+
+##### a. Traffic Monitoring
+Constantly monitors all incoming and outgoing network traffic.
+
+##### b. Rule Application
+Compares each data packet against predefined security rules.
+
+##### c. Packet Inspection
+Examines packet headers and contents, including source/destination IP addresses and ports.
+
+##### d. Decision Making
+Based on inspection and rules, allows legitimate traffic and blocks potential threats.
+
+##### e. Logging and Alerts
+Maintains detailed logs of actions and generates alerts for suspicious activity or unauthorized access attempts.
+
+---
+
+### B. Types of Firewalls
+
+#### 1. Hardware Firewalls
+
+A hardware firewall works independently from the computer it protects, filtering information coming in from the internet.
+
+- Checks data coming from various parts of the internet and verifies it is safe.
+- Uses **packet filtering** to examine each data packet and check source/destination.
+- Can protect **all computers attached to it**, making it a scalable solution.
+
+<div>
+  {/* Insert hardware firewall diagram here */}
+</div>
+
+<img
+  src="https://github.com/CodderTharun/-WEEK-2-IMAGES/blob/main/IT/CN/w3.jpeg?raw=true"
+  alt="Week 3 CN Diagram"
+  style={{
+    width: "100%",
+    height: "100%",
+    display: "block",
+    margin: "20px auto"
+  }}
+/>
+
+#### 2. Software Firewalls
+
+A software firewall is a program used by a computer to inspect data going in and out of the device.
+
+- Can be customized by the user.
+- Can also monitor traffic **leaving** your computer to prevent it from being used to attack other networks.
+- Must be installed on **each computer** individually — protects only one computer at a time.
+
+---
+
+### C. Firewall Methods
+
+#### 1. Packet Filtering
+Data is organized in packets. The firewall examines packets against filters that identify malicious data.
+
+- Packets matching threat parameters are **discarded**.
+- Safe packets are **allowed through**.
+
+#### 2. Proxy Service
+The firewall acts as a go-between positioned between your computer and anything that tries to connect to it.
+
+- Provides separation between your computer and the internet — attackers cannot form a direct connection.
+- *Limitations:* Some applications (e.g., Spotify, Google Play) have issues with proxies; proxies also tend to work slower.
+
+#### 3. Stateful Inspection
+Inspects every data packet and compares it against a **threat database**.
+
+- Checks source of data, ports used, and associated applications.
+- Can also collect data on passing packets to gain insights into future threats.
+
+---
+
+### D. What Does a Firewall Protect Against?
+
+- **Backdoors** — Vulnerabilities in applications or OS bugs that attackers exploit.
+- **DoS Attacks** — Flood of connection requests overwhelming the server.
+- **Macros** — Malicious scripts hidden in seemingly innocent data that execute harmful actions.
+- **Remote Logins** — Unauthorized remote access that can expose full system control.
+- **Spam** — Emails with links to malicious sites that force cookies onto a computer and create backdoors.
+- **Viruses** — Self-replicating malicious code that can erase data or spread across the network.
+
+> **Note:** It is better to use **antivirus software in conjunction with a firewall** to maximize security.
+
+---
+
+## What is SSL?
+
+**SSL (Secure Sockets Layer)** is an encryption-based Internet security protocol, first developed by Netscape in 1995 to ensure **privacy**, **authentication**, and **data integrity** in Internet communications. SSL is the predecessor to the modern **TLS (Transport Layer Security)** encryption used today.
+
+A website implementing SSL/TLS has `HTTPS` in its URL instead of `HTTP`.
+
+---
+
+### A. How SSL/TLS Works
+
+#### 1. Encryption
+SSL encrypts data transmitted across the web so anyone intercepting it sees only a garbled mix of characters that is nearly impossible to decrypt.
+
+#### 2. Handshake (Authentication)
+SSL initiates an **authentication process called a handshake** between two communicating devices to ensure both devices are who they claim to be.
+
+#### 3. Data Integrity
+SSL **digitally signs data** to verify that it is not tampered with before reaching its intended recipient.
+
+---
+
+### B. Why is SSL/TLS Important?
+
+Originally, data on the web was transmitted in **plaintext** — readable by anyone intercepting the message (e.g., credit card numbers sent in the open).
+
+SSL corrects this by:
+
+- **Encrypting data** between user and web server.
+- **Authenticating web servers** to prevent fake/phishing websites.
+- **Preventing data tampering** in transit, like a tamper-proof seal.
+
+---
+
+### C. SSL vs TLS
+
+- In **1999**, the Internet Engineering Task Force (IETF) proposed an update to SSL; since Netscape was no longer involved, the name changed to **TLS**.
+- The differences between SSL 3.0 and TLS 1.0 are not drastic — the name change signified a change in ownership.
+- SSL has not been updated since **SSL 3.0 in 1996** and is now **deprecated**. Most modern browsers no longer support SSL.
+- TLS is the current industry standard, though many still refer to it as "SSL encryption."
+
+---
+
+### D. SSL Certificates
+
+An **SSL certificate** (technically a "TLS certificate") is like an ID card that proves a website is who it claims to be.
+
+- Contains the website's **public key**, which enables encryption and authentication.
+- The web server holds a **private key** (kept secret) that decrypts data encrypted with the public key.
+- **Certificate Authorities (CA)** are responsible for issuing SSL certificates.
+
+#### 1. Types by Domain Coverage
+
+##### a. Single-Domain
+Applies to only **one domain** (e.g., `www.cloudflare.com`).
+
+##### b. Wildcard
+Applies to one domain and all its **subdomains** (e.g., covers `www.cloudflare.com`, `blog.cloudflare.com`, `developers.cloudflare.com`).
+
+##### c. Multi-Domain
+Can apply to **multiple unrelated domains**.
+
+#### 2. Types by Validation Level
+
+##### a. Domain Validation
+- Least stringent and cheapest.
+- Business only needs to prove they **control the domain**.
+
+##### b. Organization Validation
+- The CA directly contacts the person or business requesting the certificate.
+- More trustworthy for users.
+
+##### c. Extended Validation
+- Requires a **full background check** of an organization before the certificate is issued.
+
+---
+
+## World Wide Web (WWW)
+
+The **World Wide Web (WWW)**, often called the Web, is a system of interconnected webpages and information accessible using the Internet. It was created to help people share and find information easily using **hyperlinks** connecting different pages together.
+
+All public websites accessible via the internet are collectively known as the **W3**.
+
+<img
+  src="https://github.com/CodderTharun/-WEEK-2-IMAGES/blob/main/IT/CN/w4.jpeg?raw=true"
+  alt="Week 3 CN Diagram"
+  style={{
+    width: "100%",
+    height: "100%",
+    display: "block",
+    margin: "20px auto"
+  }}
+/>
+
+---
+
+### A. Key Parts of the Web
+
+#### 1. URL (Uniform Resource Locator)
+The address of a webpage (e.g., `https://www.example.com`). It tells your browser exactly where to find the page.
+
+#### 2. HTTP (Hypertext Transfer Protocol)
+The set of rules that lets your browser and the server talk to each other to send and receive webpages.
+
+#### 3. HTML (Hypertext Markup Language)
+The code that tells browsers how to display a webpage, including where to put text, pictures, and links.
+
+---
+
+### B. Working of WWW
+
+A **web browser** is used to access web pages — programs that display text, data, pictures, animation, and video on the Internet. The Web operates just like the **client-server architecture**:
+
+- User requests a web page via the browser.
+- The browser (client) sends the request to the web server.
+- The web server provides the requested service back to the browser.
+- The user utilizes the requested service.
+
+<div>
+  {/* Insert WWW client-server flow diagram here */}
+</div>
+
+<img
+  src="https://github.com/CodderTharun/-WEEK-2-IMAGES/blob/main/IT/CN/w5.jpeg?raw=true"
+  alt="Week 3 CN Diagram"
+  style={{
+    width: "100%",
+    height: "100%",
+    display: "block",
+    margin: "20px auto"
+  }}
+/>
+---
+
+## What is IP Security (IPSec)?
+
+**IPSec (IP Security)** refers to a collection of communication rules or protocols used to establish **secure network connections**. It enhances the standard **Internet Protocol (IP)** by introducing encryption and authentication.
+
+$$
+\text{IPSec} = \text{IP} + \text{Encryption} + \text{Authentication}
+$$
+
+IPSec **encrypts data at the source** and **decrypts it at the destination**, while also verifying the source of the data.
+
+---
+
+### A. Importance of IPSec
+
+- Protects data through **encryption**.
+- Provides **data integrity**.
+- Used in **VPNs** to create secure, private connections.
+- Protects from **cyber attacks**.
+
+---
+
+### B. Features of IPSec
+
+- **Authentication** — Verifies IP packets using digital signatures or shared secrets, ensuring packets are not tampered with or forged.
+- **Confidentiality** — Encrypts IP packets, preventing eavesdropping.
+- **Integrity** — Ensures IP packets have not been modified or corrupted during transmission.
+- **Key Management** — Includes key exchange and revocation for secure cryptographic key management.
+- **Tunneling** — Allows IP packets to be encapsulated within another protocol (e.g., GRE or L2TP).
+- **Flexibility** — Configurable for point-to-point, site-to-site, and remote access connections.
+- **Interoperability** — Open standard, supported by a wide range of vendors.
+
+---
+
+### C. How IPSec Works
+
+IPSec operates in two primary modes:
+
+<img
+  src="https://github.com/CodderTharun/-WEEK-2-IMAGES/blob/main/IT/CN/w6.jpeg?raw=true"
+  alt="Week 3 CN Diagram"
+  style={{
+    width: "100%",
+    height: "100%",
+    display: "block",
+    margin: "20px auto"
+  }}
+/>
+
+#### 1. Transport Mode
+Only the **data payload** is encrypted; the IP header remains unchanged.
+
+- The unencrypted header enables routers to determine the destination address.
+- Used in **closed, trusted networks** for end-to-end communication between hosts.
+
+#### 2. Tunnel Mode
+**The entire original IP packet** (header + data) is encapsulated and encrypted; a new header is added.
+
+- Improves data security against unauthorized parties on public networks.
+- Mostly deployed in **site-to-site VPNs**.
+
+$$
+\text{Tunnel Mode:} \quad \underbrace{[\text{New Header} \mid \overbrace{[\text{Original Header} \mid \text{Payload}]}^{\text{Encrypted}}]}_{\text{IPSec Packet}}
+$$
+
+$$
+\text{Transport Mode:} \quad [\text{Original Header} \mid \underbrace{[\text{Payload}]}_{\text{Encrypted}}]
+$$
+
+---
+
+### D. Protocols Used in IPSec
+
+#### 1. ESP (Encapsulating Security Payload)
+Provides **data integrity, encryption, authentication, and anti-replay**. Also provides authentication for the payload.
+
+#### 2. AH (Authentication Header)
+Provides **data integrity, authentication, and anti-replay** but **does not provide encryption**. Anti-replay protection guards against unauthorized retransmission of packets.
+
+<img
+  src="https://github.com/CodderTharun/-WEEK-2-IMAGES/blob/main/IT/CN/w7.jpeg?raw=true"
+  alt="Week 3 CN Diagram"
+  style={{
+    width: "100%",
+    height: "100%",
+    display: "block",
+    margin: "20px auto"
+  }}
+/>
+
+#### 3. IKE (Internet Key Exchange)
+A network security protocol designed to **dynamically exchange encryption keys** and establish **Security Associations (SA)** between two devices.
+
+<img
+  src="https://github.com/CodderTharun/-WEEK-2-IMAGES/blob/main/IT/CN/w8.jpeg?raw=true"
+  alt="Week 3 CN Diagram"
+  style={{
+    width: "100%",
+    height: "100%",
+    display: "block",
+    margin: "20px auto"
+  }}
+/>
+
+- Uses **ISAKMP (Internet Security Association and Key Management Protocol)** as a framework.
+- Implements standard algorithms such as **SHA** and **MD5**.
+- Each packet gets a unique identifier; packets that are not authorized are discarded.
+
+---
+
+### E. IPSec Connection Establishment
+
+#### 1. Phase 1 — Establishing the IKE Tunnel
+
+Main aim: establish the **secure IKE tunnel** used for further negotiations.
+
+##### a. Main Mode
+- A **six-message exchange** procedure.
+- More secure but longer, since identity information is transmitted during negotiations.
+
+##### b. Aggressive Mode
+- A **three-message exchange** procedure.
+- Faster but less secure, since more identity information is disclosed during negotiation.
+
+#### 2. Phase 2 — Establishing the IPSec Tunnel (Quick Mode)
+
+Negotiates the **IPSec Security Associations** after the IKE tunnel is established, operating in either **Tunnel Mode** or **Transport Mode** (described above).
+
+---
+
+### F. IPSec Architecture
+
+IPSec architecture uses two core protocols — **ESP** and **AH** — to provide three main services:
+
+$$
+\text{IPSec Services} = \{\text{Confidentiality},\ \text{Authenticity},\ \text{Integrity}\}
+$$
+
+Components include: Protocols, Algorithms, DOI (Domain of Interpretation), and Key Management.
+<img
+  src="https://github.com/CodderTharun/-WEEK-2-IMAGES/blob/main/IT/CN/w9.jpeg?raw=true"
+  alt="Week 3 CN Diagram"
+  style={{
+    width: "100%",
+    height: "100%",
+    display: "block",
+    margin: "20px auto"
+  }}
+/>
+---
+
+### G. IPSec Encryption
+
+IPSec supports a variety of encryption algorithms, including **AES** and **Triple DES**. It combines:
+
+- **Asymmetric encryption** — The encryption key is public; the decryption key is private. Used to build the secure connection.
+- **Symmetric encryption** — The same key is used for both encryption and decryption. Used after connection establishment to speed up data transmission.
+
+$$
+\text{Speed}: \text{Symmetric} > \text{Asymmetric}
+\quad\quad
+\text{Key Setup}: \text{Asymmetric} \rightarrow \text{Symmetric}
+$$
+
+---
+
+### H. IPSec VPN
+
+An **IPSec VPN** is a type of VPN software that uses the IPSec protocol to establish **encrypted tunnels** over the internet. It offers **end-to-end encryption** — data is broken down at the source computer and reassembled at the receiving server.
+
+---
+
+### I. Uses of IPSec
+
+- Encrypting application layer data.
+- Providing security for routers sending routing data across the public internet.
+- Providing authentication without encryption (verifying data originates from a known sender).
+- Protecting network data by setting up encrypted circuits (VPN connections) between two endpoints.
+
+---
+
+### J. Advantages of IPSec
+
+- **Strong Security** — Strong cryptographic services protecting sensitive data.
+- **Wide Compatibility** — Open standard supported by diverse vendors and environments.
+- **Flexibility** — Configurable for various network topologies.
+- **Scalability** — Can secure large-scale networks, scaled up or down as needed.
+- **Improved Network Performance** — Can reduce network congestion and improve efficiency.
+
+---
+
+### K. Disadvantages of IPSec
+
+- **Configuration Complexity** — Complex to configure; requires specialized knowledge.
+- **Compatibility Issues** — May have issues with some network devices and applications.
+- **Performance Impact** — Encryption/decryption overhead can impact network performance.
+- **Key Management** — Requires effective key management to ensure cryptographic security.
+- **Limited Protection** — Only protects IP traffic; other protocols (ICMP, DNS, routing protocols) may still be vulnerable.
+

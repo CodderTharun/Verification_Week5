@@ -435,7 +435,7 @@ items: [
       { label: "Week 2", link: "/it/week-2/cn" },
       { label: "Week 3", link: "/it/week-3/cn" },
       { label: "Week 4", link: "/it/week-4/cn" },
-      //{ label: "Week 5", link: "/it/week-1/cn" },
+      { label: "Week 5", link: "/it/week-5/cn" },
     ],
   },
      {
