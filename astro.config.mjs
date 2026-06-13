@@ -76,18 +76,18 @@ export default defineConfig({
             
             ],
             },
-            // {
-            //   label: "Week 5",
-            //   collapsed: true,
-            //   items: [
-            //     { label: "Overview", link: "/aptitude/week-5/" },
-            //     { label: "Quantitative Ability", link: "/aptitude/week-5/quantitative-ability" },
-            //     { label: "Logical Reasoning", link: "/aptitude/week-5/logical-reasoning" },
-            //     { label: "Verbal Reasoning", link: "/aptitude/week-5/verbal-reasoning" },
-            //     { label: "Data Interpretation", link: "/aptitude/week-5/data-interpretation" },
-            //     { label: "Problem Solving", link: "/aptitude/week-5/problem-solving" },
-            //   ],
-            // },
+            {
+              label: "Week 5",
+              collapsed: true,
+              items: [
+                { label: "Overview", link: "/aptitude/week-5/" },
+                { label: "Quantitative Ability", link: "/aptitude/week-5/quantitative-ability" },
+                // { label: "Logical Reasoning", link: "/aptitude/week-5/logical-reasoning" },
+                // { label: "Verbal Reasoning", link: "/aptitude/week-5/verbal-reasoning" },
+                // { label: "Data Interpretation", link: "/aptitude/week-5/data-interpretation" },
+                // { label: "Problem Solving", link: "/aptitude/week-5/problem-solving" },
+              ],
+            },
           ],
         },
 
