@@ -17,7 +17,7 @@ A disk drive is attached to a computer by a set of wires called an **I/O bus**. 
 
 The data transfers on a bus are carried out by special electronic processors called **controllers**. The **host controller** is the controller at the computer end of the bus. A **disk controller** is built into each disk drive. To perform disk I/O operations, the computer places a command into the host controller using memory-mapped I/O ports.
 
-<div style={{ textAlign: "center" }}><img src="public\IT\os5.1.png" alt="Magnetic Disk Structure" /></div>
+<div style={{ textAlign: "center" }}><img src="\IT\os5.1.png" alt="Magnetic Disk Structure" /></div>
 
 ---
 
@@ -38,7 +38,7 @@ Whenever a process needs I/O from the disk, it issues a system call to the opera
 
 **For example:** A disk queue with requests for I/O to blocks on cylinders **98, 183, 37, 122, 14, 124, 65, 67** and disk head is initially at cylinder **53**. It will first move from 53 to 98, then to 183, 37, 122, 14, 124, 65 and 67 as shown in below figure for a **total head movement of 640 cylinders**.
 
-<div style={{ textAlign: "center" }}><img src="Os5.2.png" alt="FCFS Scheduling Diagram" /></div>
+<div style={{ textAlign: "center" }}><img src="\IT\os5.2.png" alt="FCFS Scheduling Diagram" /></div>
 
 ### B. SSTF Scheduling (Short-Seek-Time-First)
 
@@ -49,7 +49,7 @@ For the queue **98, 183, 37, 122, 14, 124, 65, 67** with head position = **53**.
 
 **SSTF may cause starvation of some processes.**
 
-<div style={{ textAlign: "center" }}><img src="Os5.3.png" alt="SSTF Scheduling Diagram" /></div>
+<div style={{ textAlign: "center" }}><img src="\IT\os5.3.png" alt="SSTF Scheduling Diagram" /></div>
 
 ### C. SCAN Scheduling (Elevator algorithm) *(end points are not considered)*
 
@@ -58,7 +58,7 @@ For the queue **98, 183, 37, 122, 14, 124, 65, 67** with head position = **53**.
 
 Consider requests **98, 183, 37, 122, 14, 124, 65 and 67**, head position = **53**. For this algorithm we need to know the direction of head movement. If the disk arm is moving towards 0, the head will service 37 and then 14. At cylinder 0, the arm will reverse and move towards the other end servicing the requests at 65, 67, 98, 122, 124 and 183 as shown in below figure. This method results in a **total head movement of only 208 cylinders**.
 
-<div style={{ textAlign: "center" }}><img src="/IT/Os5.4.png" alt="SCAN Scheduling Diagram" /></div>
+<div style={{ textAlign: "center" }}><img src="/IT/os5.4.png" alt="SCAN Scheduling Diagram" /></div>
 
 ### D. C-SCAN Scheduling *(end points are considered)*
 
@@ -69,7 +69,7 @@ Consider requests **98, 183, 37, 122, 14, 124, 65 and 67**, head position = **53
 
 This scheduling method results in a **total head movement of only 382 cylinders**.
 
-<div style={{ textAlign: "center" }}><img src="os5.5.png" alt="C-SCAN Scheduling Diagram" /></div>
+<div style={{ textAlign: "center" }}><img src="\IT\os5.5.png" alt="C-SCAN Scheduling Diagram" /></div>
 
 ### E. LOOK Scheduling
 
@@ -79,7 +79,7 @@ This scheduling method results in a **total head movement of only 382 cylinders*
 
 This scheduling method results in a **total head movement of only 299 cylinders**.
 
-<div style={{ textAlign: "center" }}><img src="Os5.6.png" alt="LOOK Scheduling Diagram" /></div>
+<div style={{ textAlign: "center" }}><img src="\IT\os5.6.png" alt="LOOK Scheduling Diagram" /></div>
 
 ### F. C-LOOK Scheduling *(without servicing while returning)*
 
@@ -88,7 +88,7 @@ This scheduling method results in a **total head movement of only 299 cylinders*
 
 This scheduling method results in a **total head movement of only 322 cylinders**.
 
-<div style={{ textAlign: "center" }}><img src="Os5.7.png" alt="C-LOOK Scheduling Diagram" /></div>
+<div style={{ textAlign: "center" }}><img src="\IT\os5.7.png" alt="C-LOOK Scheduling Diagram" /></div>
 
 ---
 
@@ -174,4 +174,4 @@ The processes in an operating system must be protected from one another's activi
 - Process in domain **D3** can read file F2 and execute file F3.
 - Process in domain **D4** can read and write file F1 and file F3.
 
-<div style={{ textAlign: "center" }}><img src="os5.8.png" alt="Access Matrix Diagram" /></div>
+<div style={{ textAlign: "center" }}><img src="\IT\os5.8.png" alt="Access Matrix Diagram" /></div>
