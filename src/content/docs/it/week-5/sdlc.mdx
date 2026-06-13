@@ -1,0 +1,2697 @@
+---
+title: SDLC
+description: Application Layer Protocols
+---
+
+## Low Level Design (LLD)
+
+
+## Introduction to Low Level Design
+
+
+### A. What is Low Level Design?
+
+
+Low Level Design (LLD) is the process of designing the internal structure of a software system before implementation begins.
+
+
+After the overall architecture of a system has been finalized, developers need to determine how individual components will be built. This includes deciding:
+
+
+**What classes should exist**
+
+
+**What responsibilities each class should have**
+
+
+**What data each class should store**
+
+
+**What methods each class should perform**
+
+
+**How classes interact with one another**
+
+
+This detailed planning process is known as Low Level Design.
+
+
+LLD acts as a bridge between system design and actual coding. It helps developers understand how a software solution should be implemented before writing code.
+
+
+### B. Why Do We Need LLD?
+
+
+Imagine a team building a Library Management System.
+
+
+Without a proper design, different developers may create:
+
+
+**Duplicate classes**
+
+
+**Confusing relationships**
+
+
+**Poorly organized code**
+
+
+**Unnecessary dependencies**
+
+
+As the project grows, maintaining such a system becomes difficult.
+
+
+Low Level Design helps avoid these problems by providing a structured plan before implementation.
+
+
+Benefits of LLD include:
+
+
+**Better code organization**
+
+
+**Easier maintenance**
+
+
+**Improved readability**
+
+
+**Better scalability**
+
+
+**Reduced development time**
+
+
+**Easier debugging**
+
+
+A well-designed system is generally easier to understand and modify than a poorly designed one.
+
+
+### C. Where Does LLD Fit in Software Development?
+
+
+Software development typically follows these stages:
+
+
+**Requirements Gathering**
+
+
+**High Level Design**
+
+
+**Low Level Design**
+
+
+**Implementation**
+
+
+**Testing**
+
+
+**Deployment**
+
+
+High Level Design focuses on the overall architecture.
+
+
+Low Level Design focuses on the implementation details of individual components.
+
+
+Developers use the Low Level Design as a blueprint while writing code.
+
+
+## HLD vs LLD
+
+
+Many beginners confuse High Level Design and Low Level Design. Although both are important, they focus on different aspects of software development.
+
+
+### A. High Level Design
+
+
+High Level Design provides a broad overview of the system.
+
+
+It focuses on:
+
+
+**Major components**
+
+
+**System architecture**
+
+
+**Databases**
+
+
+**External services**
+
+
+**Communication between modules**
+
+
+For example, when designing an Online Movie Ticket Booking System, the High Level Design may identify:
+
+
+**Frontend Application**
+
+
+**Backend Application**
+
+
+**Payment Service**
+
+
+**Notification Service**
+
+
+**Database**
+
+
+At this stage, we are only concerned with the overall structure of the system.
+
+
+### B. Low Level Design
+
+
+Low Level Design focuses on the internal design of these components.
+
+
+For the same Movie Ticket Booking System, developers may identify:
+
+
+**Movie Class**
+
+
+**Theater Class**
+
+
+**Seat Class**
+
+
+**Booking Class**
+
+
+**User Class**
+
+
+**Payment Class**
+
+
+They also decide:
+
+
+**What attributes each class contains**
+
+
+**What methods each class performs**
+
+
+**How classes communicate**
+
+
+This level of detail belongs to Low Level Design.
+
+
+### C. Simple Example
+
+
+Suppose we are designing a Food Delivery Application.
+
+
+High Level Design may contain:
+
+
+**Mobile Application**
+
+
+**Restaurant Service**
+
+
+**Delivery Service**
+
+
+**Payment Service**
+
+
+**Database**
+
+
+Low Level Design may contain:
+
+
+**Restaurant Class**
+
+
+Attributes:
+
+
+**restaurantId**
+
+
+**name**
+
+
+**address**
+
+
+Methods:
+
+
+**addMenuItem()**
+
+
+**updateMenu()**
+
+
+**Order Class**
+
+
+Attributes:
+
+
+**orderId**
+
+
+**orderStatus**
+
+
+**totalAmount**
+
+
+Methods:
+
+
+**placeOrder()**
+
+
+**cancelOrder()**
+
+
+This is the level of detail expected in LLD.
+
+
+### D. Key Difference
+
+
+A simple way to remember:
+
+
+High Level Design answers:
+
+
+**"What components should exist in the system?"**
+
+
+Low Level Design answers:
+
+
+**"How should those components be implemented?"**
+
+
+## Object-Oriented Design Basics
+
+
+Most modern Low Level Designs are based on Object-Oriented Programming (OOP).
+
+
+OOP helps developers model real-world entities as software objects.
+
+
+Instead of treating a system as a collection of functions, OOP organizes software around objects that contain both data and behavior.
+
+
+This approach makes systems easier to understand, maintain, and extend.
+
+
+## Classes and Objects
+
+
+### A. What is a Class?
+
+
+A Class is a blueprint used to create objects.
+
+
+A class defines:
+
+
+**What data should be stored**
+
+
+**What operations can be performed**
+
+
+Think of a class as a template.
+
+
+For example, consider a Student.
+
+
+Every student has:
+
+
+**Student ID**
+
+
+**Name**
+
+
+**Course**
+
+
+Every student can:
+
+
+**Enroll in a course**
+
+
+**View details**
+
+
+**Update profile**
+
+
+These properties and behaviors can be grouped into a Student class.
+
+
+### B. What is an Object?
+
+
+An Object is an instance of a class.
+
+
+If Student is a class, then Rahul and Anita are objects created from that class.
+
+
+Example:
+
+
+**Student Class**
+
+
+Properties:
+
+
+**studentId**
+
+
+**name**
+
+
+**course**
+
+
+**Object 1:**
+
+
+**studentId = 101**
+
+
+**name = Rahul**
+
+
+**course = CSE**
+
+
+**Object 2:**
+
+
+**studentId = 102**
+
+
+**name = Anita**
+
+
+**course = ISE**
+
+
+Both objects belong to the same class but store different data.
+
+
+### C. Why Classes and Objects are Important
+
+
+Classes and objects help:
+
+
+**Organize code**
+
+
+**Reduce duplication**
+
+
+**Improve maintainability**
+
+
+**Model real-world entities**
+
+
+Almost every software system is built using classes and objects.
+
+
+Examples:
+
+
+**User**
+
+
+**Product**
+
+
+**Order**
+
+
+**Payment**
+
+
+**Movie**
+
+
+**Seat**
+
+
+**Vehicle**
+
+
+All of these are typically represented as classes during Low Level Design.
+
+
+## Encapsulation
+
+
+### A. What is Encapsulation?
+
+
+Encapsulation is the process of combining data and the methods that operate on that data into a single unit called a class.
+
+
+It also involves restricting direct access to internal data and providing controlled access through methods.
+
+
+In simple terms, encapsulation helps protect an object's data from being modified incorrectly.
+
+
+### B. Why Do We Need Encapsulation?
+
+
+Consider a Bank Account.
+
+
+Every account has:
+
+
+**Account Number**
+
+
+**Account Holder Name**
+
+
+**Balance**
+
+
+Suppose the balance is publicly accessible.
+
+
+Any part of the program could directly change it:
+
+
+**Set balance to a negative value**
+
+
+**Add money incorrectly**
+
+
+**Remove money without validation**
+
+
+This can lead to incorrect system behavior.
+
+
+Instead, we keep the balance protected and allow changes only through methods such as:
+
+
+**deposit()**
+
+
+**withdraw()**
+
+
+These methods perform validations before modifying the balance.
+
+
+This idea forms the foundation of encapsulation.
+
+
+### C. Real World Example
+
+
+Think about an ATM.
+
+
+When withdrawing money:
+
+
+**You enter the amount.**
+
+
+**The ATM checks whether sufficient balance exists.**
+
+
+**The transaction is processed.**
+
+
+You cannot directly modify the bank's database.
+
+
+The system provides controlled access through specific operations.
+
+
+Encapsulation works in a similar manner.
+
+
+### D. Benefits of Encapsulation
+
+
+#### 1. Data Protection
+
+
+Sensitive information remains protected.
+
+
+#### 2. Better Maintainability
+
+
+Internal implementation can change without affecting other classes.
+
+
+#### 3. Better Control
+
+
+Data modifications happen only through defined methods.
+
+
+#### 4. Reduced Bugs
+
+
+Invalid data updates can be prevented.
+
+
+## Inheritance
+
+
+### A. What is Inheritance?
+
+
+Inheritance allows one class to acquire the properties and methods of another class.
+
+
+Instead of rewriting common functionality, developers can reuse existing classes.
+
+
+Inheritance promotes code reuse and reduces duplication.
+
+
+### B. Why Do We Need Inheritance?
+
+
+Suppose we are building a University Management System.
+
+
+The system contains:
+
+
+**Student**
+
+
+**Teacher**
+
+
+**Administrator**
+
+
+All three share common information:
+
+
+**Name**
+
+
+**Age**
+
+
+**Address**
+
+
+**Phone Number**
+
+
+Without inheritance, these attributes would need to be repeated in every class.
+
+
+This leads to duplication.
+
+
+Instead, we can create a common Person class.
+
+
+Student, Teacher, and Administrator can inherit from Person.
+
+
+### C. Example
+
+
+**Person**
+
+
+Properties:
+
+
+**Name**
+
+
+**Age**
+
+
+**Address**
+
+
+Methods:
+
+
+**displayDetails()**
+
+
+**Student**
+
+
+Additional Properties:
+
+
+**Student ID**
+
+
+**Course**
+
+
+**Teacher**
+
+
+Additional Properties:
+
+
+**Employee ID**
+
+
+**Department**
+
+
+The Student and Teacher classes automatically inherit the common functionality of Person.
+
+
+### D. Real World Example
+
+
+Consider vehicles.
+
+
+Every vehicle has:
+
+
+**Brand**
+
+
+**Speed**
+
+
+**Start()**
+
+
+**Stop()**
+
+
+Instead of rewriting these features for:
+
+
+**Car**
+
+
+**Bike**
+
+
+**Truck**
+
+
+We create a Vehicle class.
+
+
+Other vehicle types inherit from it.
+
+
+### E. Benefits of Inheritance
+
+
+#### 1. Code Reusability
+
+
+Common functionality is reused.
+
+
+#### 2. Reduced Duplication
+
+
+Repeated code is minimized.
+
+
+#### 3. Easier Maintenance
+
+
+Changes in the parent class automatically benefit child classes.
+
+
+#### 4. Better Organization
+
+
+Related classes can be grouped together.
+
+
+## Polymorphism
+
+
+### A. What is Polymorphism?
+
+
+Polymorphism means "many forms."
+
+
+It allows the same operation to behave differently depending on the object being used.
+
+
+The same method name can have different implementations.
+
+
+### B. Why Do We Need Polymorphism?
+
+
+Consider a Payment System.
+
+
+The application supports:
+
+
+**Credit Card**
+
+
+**UPI**
+
+
+**Net Banking**
+
+
+All payment methods perform a payment operation.
+
+
+However, the internal implementation differs.
+
+
+Instead of creating:
+
+
+**creditCardPayment()**
+
+
+**upiPayment()**
+
+
+**netBankingPayment()**
+
+
+We can simply use:
+
+
+**processPayment()**
+
+
+Each payment type provides its own implementation.
+
+
+### C. Example
+
+
+Method:
+
+
+**processPayment()**
+
+
+Credit Card Payment:
+
+
+**Validate card**
+
+
+**Check expiry date**
+
+
+UPI Payment:
+
+
+**Validate UPI ID**
+
+
+**Verify PIN**
+
+
+Both use the same method name but perform different operations.
+
+
+### D. Real World Example
+
+
+Consider a notification system.
+
+
+Method:
+
+
+**sendNotification()**
+
+
+Different implementations:
+
+
+**Email Notification**
+
+
+**SMS Notification**
+
+
+**Push Notification**
+
+
+The application uses the same operation while allowing different behavior.
+
+
+### E. Benefits of Polymorphism
+
+
+#### 1. Flexibility
+
+
+New implementations can be added easily.
+
+
+#### 2. Cleaner Code
+
+
+Developers work with common interfaces.
+
+
+#### 3. Better Extensibility
+
+
+The system can grow without major modifications.
+
+
+## UML Basics
+
+
+### A. What is UML?
+
+
+UML stands for Unified Modeling Language.
+
+
+It is a standard visual language used to represent software designs.
+
+
+Before developers start implementation, UML helps visualize how a system is structured and how different components interact.
+
+
+UML is widely used because software systems often become too large to understand through text descriptions alone.
+
+
+A diagram provides a clearer representation.
+
+
+### B. Why UML is Important?
+
+
+UML helps developers:
+
+
+**Visualize software designs**
+
+
+**Understand relationships**
+
+
+**Communicate ideas**
+
+
+**Create documentation**
+
+
+**Reduce design mistakes**
+
+
+For large projects involving multiple developers, UML becomes especially useful.
+
+
+### C. Types of UML Diagrams
+
+
+There are many UML diagrams.
+
+
+For beginners, the most important are:
+
+
+**Class Diagram**
+
+
+**Sequence Diagram**
+
+
+These diagrams are commonly used in Low Level Design discussions.
+
+
+## Class Diagram
+
+
+### A. What is a Class Diagram?
+
+
+A Class Diagram represents the static structure of a system.
+
+
+It shows:
+
+
+**Classes**
+
+
+**Attributes**
+
+
+**Methods**
+
+
+**Relationships**
+
+
+Class diagrams are among the most frequently used diagrams in Low Level Design.
+
+
+### B. Understanding a Class Diagram
+
+
+A class is generally divided into three sections.
+
+
+Example:
+
+
+**Student**
+
+
+Attributes:
+
+
+**studentId**
+
+
+**name**
+
+
+**course**
+
+
+Methods:
+
+
+**enroll()**
+
+
+**displayDetails()**
+
+
+The top section contains the class name.
+
+
+The middle section contains attributes.
+
+
+The bottom section contains methods.
+
+
+### C. Why Class Diagrams are Useful?
+
+
+Class diagrams help developers understand:
+
+
+**What classes exist**
+
+
+**What responsibilities each class has**
+
+
+**How classes interact**
+
+
+Before implementation begins, teams often create class diagrams to validate the design.
+
+
+### D. Example
+
+
+Library Management System
+
+
+Possible Classes:
+
+
+**Book**
+
+
+**Member**
+
+
+**Librarian**
+
+
+**IssueRecord**
+
+
+The class diagram helps identify:
+
+
+**Stored data**
+
+
+**Available operations**
+
+
+**Relationships**
+
+
+This makes implementation easier.
+
+
+<div align="center">
+  <img
+    src="https://raw.githubusercontent.com/Anii1010/LGP_Photos/refs/heads/main/uml-class-diagram-example.png"
+    alt="uml-class-diagram-example"
+    width="65%"
+  />
+</div>
+
+
+## Sequence Diagram
+
+
+### A. What is a Sequence Diagram?
+
+
+A Sequence Diagram represents how objects interact over time.
+
+
+While a Class Diagram shows structure, a Sequence Diagram shows behavior.
+
+
+It focuses on:
+
+
+**Order of execution**
+
+
+**Communication between objects**
+
+
+**Flow of operations**
+
+
+### B. Why Do We Need Sequence Diagrams?
+
+
+Knowing which classes exist is not enough.
+
+
+We also need to understand:
+
+
+**Who talks to whom?**
+
+
+**What happens first?**
+
+
+**What happens next?**
+
+
+Sequence diagrams answer these questions.
+
+
+### C. Example: Book Issue Flow
+
+
+Suppose a member wants to borrow a book.
+
+
+The interaction may occur as follows:
+
+
+**Step 1: Member requests a book.**
+
+
+**Step 2: Library System checks availability.**
+
+
+**Step 3: Book status is verified.**
+
+
+**Step 4: Issue Record is created.**
+
+
+**Step 5: Book is assigned to the member.**
+
+
+This sequence of interactions can be represented using a Sequence Diagram.
+
+
+<div align="center">
+  <img
+    src="https://raw.githubusercontent.com/Anii1010/LGP_Photos/refs/heads/main/sequence-diagram-book-issue.png"
+    alt="sequence-diagram-book-issue"
+    width="65%"
+  />
+</div>
+
+
+
+
+### D. Difference Between Class Diagram and Sequence Diagram
+
+
+Class Diagram focuses on:
+
+
+**Structure**
+
+
+**Classes**
+
+
+**Relationships**
+
+
+Sequence Diagram focuses on:
+
+
+**Behavior**
+
+
+**Interaction Flow**
+
+
+**Order of Operations**
+
+
+Both diagrams provide different perspectives of the same system.
+
+
+### E. When Should We Use Them?
+
+
+Class Diagrams are useful when:
+
+
+**Identifying classes**
+
+
+**Designing relationships**
+
+
+Sequence Diagrams are useful when:
+
+
+**Understanding workflows**
+
+
+**Visualizing interactions**
+
+
+**Designing business processes**
+
+
+Together, these diagrams help developers build systems more effectively.
+
+
+## SOLID Principles
+
+
+As software systems grow, maintaining them becomes increasingly difficult.
+
+
+Developers often face problems such as:
+
+
+**Large classes with too many responsibilities**
+
+
+**Code duplication**
+
+
+**Tight coupling between components**
+
+
+**Difficulty adding new features**
+
+
+**Increased chances of bugs**
+
+
+To solve these problems, a set of design principles known as SOLID was introduced.
+
+
+SOLID helps developers build software that is:
+
+
+**Easy to understand**
+
+
+**Easy to maintain**
+
+
+**Easy to extend**
+
+
+**Less prone to errors**
+
+
+In this syllabus, we focus on three important SOLID principles:
+
+
+**Single Responsibility Principle (SRP)**
+
+
+**Open Closed Principle (OCP)**
+
+
+**Dependency Inversion Principle (DIP)**
+
+
+## Single Responsibility Principle (SRP)
+
+
+### A. What is SRP?
+
+
+The Single Responsibility Principle states that:
+
+
+**A class should have only one reason to change.**
+
+
+In simple terms, a class should have only one responsibility.
+
+
+A class should focus on doing one job and doing it well.
+
+
+### B. Why Do We Need SRP?
+
+
+Suppose we have a Student class.
+
+
+The class:
+
+
+**Stores student information**
+
+
+**Sends emails**
+
+
+**Generates reports**
+
+
+**Handles fee payments**
+
+
+At first this may seem convenient.
+
+
+However, problems quickly arise.
+
+
+If email functionality changes, the Student class must change.
+
+
+If report generation changes, the Student class must change.
+
+
+If payment logic changes, the Student class must change.
+
+
+Now one class has multiple reasons to change.
+
+
+This violates SRP.
+
+
+### C. Bad Design Example
+
+
+Student Class
+
+
+Responsibilities:
+
+
+**Store Student Details**
+
+
+**Send Email Notifications**
+
+
+**Generate Reports**
+
+
+**Calculate Fees**
+
+
+This class is handling too many tasks.
+
+
+Such classes become difficult to:
+
+
+**Maintain**
+
+
+**Test**
+
+
+**Extend**
+
+
+### D. Good Design Example
+
+
+Student Class
+
+
+Responsibilities:
+
+
+**Store Student Information**
+
+
+EmailService Class
+
+
+Responsibilities:
+
+
+**Send Emails**
+
+
+ReportService Class
+
+
+Responsibilities:
+
+
+**Generate Reports**
+
+
+FeeService Class
+
+
+Responsibilities:
+
+
+**Calculate Fees**
+
+
+Each class now performs a single responsibility.
+
+
+### E. Benefits of SRP
+
+
+#### 1. Easier Maintenance
+
+
+Changes affect only one class.
+
+
+#### 2. Better Readability
+
+
+Responsibilities become clear.
+
+
+#### 3. Easier Testing
+
+
+Classes can be tested independently.
+
+
+#### 4. Better Reusability
+
+
+Components can be reused elsewhere.
+
+
+## Open Closed Principle (OCP)
+
+
+### A. What is OCP?
+
+
+The Open Closed Principle states that:
+
+
+**Software entities should be open for extension but closed for modification.**
+
+
+This means we should be able to add new functionality without changing existing code.
+
+
+### B. Why Do We Need OCP?
+
+
+Imagine a Payment System.
+
+
+Initially the application supports:
+
+
+**Credit Card Payments**
+
+
+Later the company decides to support:
+
+
+**UPI**
+
+
+**Net Banking**
+
+
+**Wallet Payments**
+
+
+A poor design would require modifying existing payment logic every time a new payment method is introduced.
+
+
+Frequent modifications increase the risk of introducing bugs.
+
+
+OCP helps avoid this problem.
+
+
+### C. Bad Design Example
+
+
+Payment Service
+
+
+If payment type is:
+
+
+**Credit Card → Process Credit Card**
+
+
+Else if payment type is:
+
+
+**UPI → Process UPI**
+
+
+Else if payment type is:
+
+
+**Wallet → Process Wallet**
+
+
+Every new payment method requires modifying existing code.
+
+
+This violates OCP.
+
+
+### D. Good Design Example
+
+
+Create separate classes:
+
+
+**CreditCardPayment**
+
+
+**UPIPayment**
+
+
+**WalletPayment**
+
+
+All implement a common Payment interface.
+
+
+When a new payment method is added:
+
+
+**Create a new class**
+
+
+**No need to modify existing classes**
+
+
+The system becomes easier to extend.
+
+
+### E. Real World Example
+
+
+Consider a Food Delivery Application.
+
+
+Initially:
+
+
+**Cash Payment**
+
+
+**Card Payment**
+
+
+Later:
+
+
+**UPI Payment**
+
+
+**Gift Card Payment**
+
+
+A good design allows new payment methods to be added without rewriting old code.
+
+
+### F. Benefits of OCP
+
+
+#### 1. Reduced Risk
+
+
+Existing code remains untouched.
+
+
+#### 2. Easier Feature Addition
+
+
+New functionality can be added quickly.
+
+
+#### 3. Better Maintainability
+
+
+Code becomes easier to manage.
+
+
+#### 4. Improved Scalability
+
+
+Applications can grow more easily.
+
+
+## Dependency Inversion Principle (DIP)
+
+
+### A. What is DIP?
+
+
+The Dependency Inversion Principle states that:
+
+
+**High-level modules should not depend on low-level modules.**
+
+
+**Both should depend on abstractions.**
+
+
+Although this sounds complicated, the idea is simple.
+
+
+Instead of directly depending on specific implementations, classes should depend on common interfaces or abstractions.
+
+
+### B. Why Do We Need DIP?
+
+
+Consider a Notification System.
+
+
+Initially the application sends Email Notifications.
+
+
+Notification Service directly depends on:
+
+
+**EmailService**
+
+
+Everything works fine.
+
+
+Later the company wants to add:
+
+
+**SMS Notifications**
+
+
+**Push Notifications**
+
+
+Now the Notification Service must be modified.
+
+
+This creates tight coupling.
+
+
+### C. Bad Design Example
+
+
+Notification Service
+
+
+Depends directly on:
+
+
+**EmailService**
+
+
+If EmailService changes, Notification Service may also need modifications.
+
+
+### D. Good Design Example
+
+
+Create a Notification Interface.
+
+
+Implementations:
+
+
+**EmailNotification**
+
+
+**SMSNotification**
+
+
+**PushNotification**
+
+
+Notification Service depends on the interface rather than specific implementations.
+
+
+Now new notification types can be added easily.
+
+
+### E. Real World Example
+
+
+Consider a Payment Application.
+
+
+Instead of depending directly on:
+
+
+**Credit Card Payment**
+
+
+The application depends on:
+
+
+**Payment Interface**
+
+
+Implementations:
+
+
+**Credit Card Payment**
+
+
+**UPI Payment**
+
+
+**Wallet Payment**
+
+
+This makes the application more flexible.
+
+
+### F. Benefits of DIP
+
+
+#### 1. Reduced Coupling
+
+
+Components become independent.
+
+
+#### 2. Better Flexibility
+
+
+New implementations can be introduced easily.
+
+
+#### 3. Easier Testing
+
+
+Mock implementations can be used during testing.
+
+
+#### 4. Better Maintainability
+
+
+Changes in one component do not heavily affect others.
+
+
+## Design Patterns
+
+
+During software development, developers often encounter common design problems.
+
+
+Over time, certain solutions have proven effective and reusable.
+
+
+These reusable solutions are called Design Patterns.
+
+
+Design Patterns are not complete code implementations.
+
+
+Instead, they are proven approaches to solving recurring software design problems.
+
+
+Benefits of Design Patterns:
+
+
+**Better code organization**
+
+
+**Reusability**
+
+
+**Easier maintenance**
+
+
+**Improved scalability**
+
+
+In this syllabus, we study:
+
+
+**Singleton Pattern**
+
+
+**Factory Pattern**
+
+
+## Singleton Pattern
+
+
+### A. What is Singleton Pattern?
+
+
+The Singleton Pattern ensures that only one object of a class exists throughout the application.
+
+
+Whenever an object is requested, the same instance is returned.
+
+
+### B. Why Do We Need Singleton Pattern?
+
+
+Some resources should have only one instance.
+
+
+Creating multiple instances may lead to:
+
+
+**Inconsistent state**
+
+
+**Resource wastage**
+
+
+**Synchronization issues**
+
+
+Singleton helps prevent such problems.
+
+
+### C. Real World Example
+
+
+Consider a Database Connection Manager.
+
+
+If every module creates its own database connection:
+
+
+**Memory usage increases**
+
+
+**Connections are wasted**
+
+
+**Performance decreases**
+
+
+Instead, a single Database Connection Manager can be shared across the application.
+
+
+### D. Other Examples
+
+
+Singleton is commonly used for:
+
+
+**Logger**
+
+
+**Configuration Manager**
+
+
+**Database Connection Manager**
+
+
+**Cache Manager**
+
+
+### E. Benefits of Singleton Pattern
+
+
+#### 1. Controlled Access
+
+
+Only one instance exists.
+
+
+#### 2. Better Resource Management
+
+
+Unnecessary objects are avoided.
+
+
+#### 3. Consistent State
+
+
+Every module uses the same object.
+
+
+### F. When Should We Use Singleton?
+
+
+Use Singleton when:
+
+
+**Only one instance is required**
+
+
+**Shared access is needed**
+
+
+**Global state must be maintained**
+
+
+## Factory Pattern
+
+
+### A. What is Factory Pattern?
+
+
+The Factory Pattern creates objects without exposing object creation logic to the client.
+
+
+Instead of directly creating objects, the responsibility is delegated to a Factory.
+
+
+### B. Why Do We Need Factory Pattern?
+
+
+Suppose an application supports multiple vehicle types:
+
+
+**Car**
+
+
+**Bike**
+
+
+**Truck**
+
+
+Without a Factory, the client must know:
+
+
+**Which class to create**
+
+
+**How to create it**
+
+
+This increases coupling.
+
+
+Factory Pattern hides these details.
+
+
+### C. Real World Analogy
+
+
+Consider a Vehicle Showroom.
+
+
+A customer requests a vehicle.
+
+
+The customer does not build the vehicle.
+
+
+The showroom decides whether to provide:
+
+
+**Car**
+
+
+**Bike**
+
+
+**Truck**
+
+
+Similarly, a Factory decides which object should be created.
+
+
+### D. Example
+
+
+Vehicle Factory
+
+
+Supported Vehicles:
+
+
+**Car**
+
+
+**Bike**
+
+
+**Truck**
+
+
+The client simply requests a vehicle.
+
+
+The factory creates and returns the appropriate object.
+
+
+### E. Benefits of Factory Pattern
+
+
+#### 1. Loose Coupling
+
+
+Clients do not depend on concrete classes.
+
+
+#### 2. Better Maintainability
+
+
+Object creation logic remains centralized.
+
+
+#### 3. Easier Extension
+
+
+New object types can be added easily.
+
+
+#### 4. Cleaner Code
+
+
+Creation logic is separated from business logic.
+
+
+### F. Where is Factory Pattern Commonly Used?
+
+
+Factory Pattern is commonly used in:
+
+
+**Payment Systems**
+
+
+**Notification Systems**
+
+
+**Database Drivers**
+
+
+**UI Component Creation**
+
+
+**Vehicle Management Systems**
+
+
+By centralizing object creation, Factory Pattern makes applications more flexible and easier to maintain.
+
+
+## Common Design Problems
+
+
+The best way to learn Low Level Design is by designing real-world systems.
+
+
+When solving an LLD problem, developers usually follow a structured approach:
+
+
+**Understand the requirements**
+
+
+**Identify important entities**
+
+
+**Convert entities into classes**
+
+
+**Define attributes and methods**
+
+
+**Identify relationships**
+
+
+**Apply OOP principles**
+
+
+**Apply SOLID principles where appropriate**
+
+
+The goal is not to immediately write code.
+
+
+The goal is to model the real-world problem correctly.
+
+
+## Parking Lot System
+
+
+Parking Lot is one of the most popular Low Level Design interview problems.
+
+
+Although the actual implementation can become complex, understanding the design is extremely valuable because it teaches object modeling and responsibility separation.
+
+
+### A. Requirements
+
+
+The system should be able to:
+
+
+**Park vehicles**
+
+
+**Vacate parking spots**
+
+
+**Generate tickets**
+
+
+**Track available spots**
+
+
+**Support multiple vehicle types**
+
+
+Examples of vehicles:
+
+
+**Car**
+
+
+**Bike**
+
+
+**Truck**
+
+
+### B. Identifying the Entities
+
+
+Whenever we receive a problem statement, the first step is identifying the important entities.
+
+
+For a Parking Lot System, the major entities are:
+
+
+**Vehicle**
+
+
+**Parking Spot**
+
+
+**Parking Floor**
+
+
+**Ticket**
+
+
+**Parking Lot**
+
+
+These entities naturally become classes.
+
+
+### C. Vehicle Class
+
+
+The Vehicle class represents any vehicle entering the parking lot.
+
+
+Attributes:
+
+
+**vehicleNumber**
+
+
+**vehicleType**
+
+
+Methods:
+
+
+**getVehicleDetails()**
+
+
+A Car, Bike, or Truck can all be represented using this class.
+
+
+### D. Parking Spot Class
+
+
+A Parking Spot represents a location where a vehicle can be parked.
+
+
+Attributes:
+
+
+**spotId**
+
+
+**spotType**
+
+
+**isOccupied**
+
+
+Methods:
+
+
+**assignVehicle()**
+
+
+**removeVehicle()**
+
+
+### E. Parking Floor Class
+
+
+Large parking lots often have multiple floors.
+
+
+Each floor contains multiple parking spots.
+
+
+Responsibilities:
+
+
+**Manage parking spots**
+
+
+**Track availability**
+
+
+**Allocate spots**
+
+
+### F. Ticket Class
+
+
+Whenever a vehicle enters, a ticket is generated.
+
+
+Attributes:
+
+
+**ticketId**
+
+
+**entryTime**
+
+
+**vehicleDetails**
+
+
+Methods:
+
+
+**generateTicket()**
+
+
+### G. Parking Lot Class
+
+
+This acts as the central manager.
+
+
+Responsibilities:
+
+
+**Manage floors**
+
+
+**Manage spot allocation**
+
+
+**Generate tickets**
+
+
+**Track occupancy**
+
+
+### H. Relationship Between Classes
+
+
+Parking Lot contains multiple Parking Floors.
+
+
+Parking Floors contain multiple Parking Spots.
+
+
+Parking Spots can contain Vehicles.
+
+
+Tickets are associated with Vehicles.
+
+
+<div align="center">
+  <img
+    src="https://raw.githubusercontent.com/Anii1010/LGP_Photos/refs/heads/main/parking-lot-class-diagram.png"
+    alt="uml-class-diagram-example"
+    width="65%"
+  />
+</div>
+
+
+
+
+### I. Design Thinking
+
+
+A common beginner mistake is putting all functionality into one class.
+
+
+Good LLD separates responsibilities:
+
+
+**Vehicle stores vehicle information**
+
+
+**Parking Spot manages parking**
+
+
+**Ticket manages entry information**
+
+
+**Parking Lot manages overall operations**
+
+
+This follows the Single Responsibility Principle.
+
+
+## Library Management System
+
+
+A Library Management System is one of the easiest systems to understand and is often used to introduce Low Level Design concepts.
+
+
+### A. Requirements
+
+
+The system should:
+
+
+**Store books**
+
+
+**Register members**
+
+
+**Issue books**
+
+
+**Return books**
+
+
+**Track borrowed books**
+
+
+### B. Identifying Entities
+
+
+Important entities include:
+
+
+**Book**
+
+
+**Member**
+
+
+**Librarian**
+
+
+**IssueRecord**
+
+
+### C. Book Class
+
+
+Represents a book in the library.
+
+
+Attributes:
+
+
+**bookId**
+
+
+**title**
+
+
+**author**
+
+
+**category**
+
+
+**availabilityStatus**
+
+
+Methods:
+
+
+**displayBookDetails()**
+
+
+**updateAvailability()**
+
+
+### D. Member Class
+
+
+Represents a library member.
+
+
+Attributes:
+
+
+**memberId**
+
+
+**memberName**
+
+
+**email**
+
+
+Methods:
+
+
+**borrowBook()**
+
+
+**returnBook()**
+
+
+### E. Librarian Class
+
+
+Responsible for managing library operations.
+
+
+Methods:
+
+
+**addBook()**
+
+
+**removeBook()**
+
+
+**updateBook()**
+
+
+### F. IssueRecord Class
+
+
+Tracks borrowing history.
+
+
+Attributes:
+
+
+**issueId**
+
+
+**issueDate**
+
+
+**returnDate**
+
+
+Methods:
+
+
+**createIssueRecord()**
+
+
+### G. Relationships
+
+
+A Member borrows a Book.
+
+
+The IssueRecord maintains the relationship between the two.
+
+
+This allows the system to track:
+
+
+**Who borrowed the book**
+
+
+**When it was borrowed**
+
+
+**When it was returned**
+
+
+<div align="center">
+  <img
+    src="https://raw.githubusercontent.com/Anii1010/LGP_Photos/refs/heads/main/library-management-class-.png"
+    alt="uml-class-diagram-example"
+    width="65%"
+  />
+</div>
+
+
+
+
+### H. Design Thinking
+
+
+Notice how each class has a clear responsibility.
+
+
+Book does not manage members.
+
+
+Member does not manage inventory.
+
+
+IssueRecord acts as a bridge between books and members.
+
+
+This separation makes the system easier to maintain and extend.
+
+
+## Further Design Problems
+
+
+The following design problems are commonly used in Low Level Design interviews and are excellent exercises for strengthening object-oriented design skills.
+
+
+Students are encouraged to attempt these problems independently after completing the concepts covered in this module.
+
+
+### A. Movie Ticket Booking System
+
+
+Typical Requirements:
+
+
+**Browse Movies**
+
+
+**View Theaters**
+
+
+**View Shows**
+
+
+**Select Seats**
+
+
+**Book Tickets**
+
+
+**Cancel Bookings**
+
+
+Important Entities:
+
+
+**User**
+
+
+**Movie**
+
+
+**Theater**
+
+
+**Show**
+
+
+**Seat**
+
+
+**Booking**
+
+
+**Payment**
+
+
+Reference:
+
+
+```text
+https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/movie-ticket-booking-system.md
+```
+
+
+### B. Chat Application Design
+
+
+Typical Requirements:
+
+
+**Send Messages**
+
+
+**Create Groups**
+
+
+**Manage Contacts**
+
+
+**View Chat History**
+
+
+**Support Group Conversations**
+
+
+Important Entities:
+
+
+**User**
+
+
+**Chat**
+
+
+**Message**
+
+
+**Group**
+
+
+**Notification**
+
+
+Reference:
+
+
+```text
+https://www.lldcoding.com/design-lld-a-real-time-chat-system-with-support-for-millions-of-concurrent-users-machine-coding
+```
+
+
+## Conclusion
+
+
+Low Level Design focuses on designing the internal structure of software systems before implementation begins.
+
+
+Unlike High Level Design, which focuses on the overall architecture, Low Level Design focuses on classes, objects, relationships, responsibilities, and interactions within the system.
+
+
+A good Low Level Design should be:
+
+
+**Easy to Understand**
+
+
+**Easy to Maintain**
+
+
+**Easy to Extend**
+
+
+**Reusable**
+
+
+**Scalable**
+
+
+The primary goal of LLD is not to create a large number of classes. Instead, the goal is to identify the right classes, assign them clear responsibilities, and design clean interactions between them.
+
+
+As systems grow in complexity, strong Low Level Design skills help developers build software that remains organized, maintainable, and adaptable to future requirements.
+
+
+The concepts covered in this module form the foundation for more advanced Low Level Design topics such as additional SOLID principles, advanced Design Patterns, and real-world system design problems.
+
+
