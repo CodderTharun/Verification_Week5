@@ -1,0 +1,371 @@
+---
+title: GD&T
+description: Industry 4.0 and future manufacturing
+---
+
+## Types of Lines
+
+### A. Continuous Thick Line (Visible Object Line)
+- **Use:** Represents visible edges and outlines of objects
+- **Appearance:** Solid, thick line
+- **Example:** External edges of a solid block
+
+### B. Continuous Thin Line
+- **Use:** Dimension lines, extension lines, leader lines, hatching
+- **Appearance:** Solid, thin line
+- **Example:** Size indicators, hatching for section views
+
+### C. Dashed Thin Line (Hidden Line)
+- **Use:** Represents hidden edges not visible in the current view
+- **Appearance:** Thin, short dashes
+- **Example:** Hole or feature on the back side of an object
+
+### D. Chain Thin Line (Center Line)
+- **Use:** Represents center axis of symmetrical objects (holes, cylinders)
+- **Appearance:** Alternating long and short dashes
+- **Example:** Axis of a shaft or bolt hole
+
+### E. Chain Thick Line (Cutting Plane Line)
+- **Use:** Indicates cutting plane in section views
+- **Appearance:** Thick line with long dash–short dash pattern
+- **Example:** Section A–A or B–B
+
+### F. Continuous Thin Freehand Line
+- **Use:** Short break lines
+- **Appearance:** Thin, wavy freehand line
+- **Example:** Break in a shaft or pipe to show detail
+
+### G. Continuous Thin Zigzag Line
+- **Use:** Long break lines
+- **Appearance:** Thin zigzag line
+- **Example:** Break in a long component like a beam
+
+### H. Chain Thin Line with Thick Ends
+- **Use:** Indicates special features like surfaces to be machined
+- **Appearance:** Thin line with thick ends or dashes
+- **Example:** Specific surface treatments
+
+---
+
+## Dimensions
+
+Dimensioning is the process of annotating a drawing with measurements to define the size, location, and features of an object.
+
+### A. Types of Dimensions
+
+#### 1. Linear Dimensions
+Measure lengths, widths, and heights (straight-line distances).
+
+##### a. Horizontal Dimensions
+- Measure horizontal distances
+
+##### b. Vertical Dimensions
+- Measure vertical distances
+
+##### c. Aligned Dimensions
+- Measured along inclined surfaces
+
+#### 2. Angular Dimensions
+- Measure angles between two lines or surfaces
+- Shown using an arc with degree value (°)
+
+#### 3. Radial Dimensions
+Used to dimension circles and arcs.
+
+##### a. Radius (R)
+##### b. Diameter (⌀)
+
+---
+
+## Types of Planes
+
+### A. Principal Planes
+
+#### 1. Horizontal Plane (HP)
+- A plane that lies flat like the top of a table
+- Used to represent the Top View (TV) of an object
+
+#### 2. Vertical Plane (VP)
+- A standing plane like a wall
+- Used to show the Front View (FV) of an object
+
+#### 3. Profile Plane (PP) / Side Plane
+- Perpendicular to both HP and VP
+- Used to show the Side View (SV), usually the right side
+
+### B. Auxiliary Planes
+- Used when an object is inclined to the principal planes
+- Helps in showing true shape and size
+
+### C. Inclined Planes
+- Planes inclined to either HP or VP
+- Do not show true shape in standard views
+
+### D. Oblique Planes
+- Inclined to both HP and VP
+- Complex projection; used in advanced drawings
+
+### E. View Representation from Planes
+
+| Plane | View | Placement |
+|---|---|---|
+| HP | Top View (TV) | Below XY |
+| VP | Front View (FV) | Above XY |
+| PP | Side View (SV) | Right/Left of FV |
+
+---
+
+## Introduction to Projection
+
+- Projecting the image of an object to the plane of projection is known as projection. The object may be a point, line, plane, solid, machine component, or a building.
+- **Vertical Plane (VP):** Assumed to be placed vertically; the front view of the object is projected onto this plane.
+- **Horizontal Plane (HP):** Assumed to be placed horizontally; the top view of the object is projected onto this plane.
+- When an object is assumed to be placed in the first quadrant, the projection method followed is called **first angle projection**, where the object is placed between the observer and the plane of projection.
+
+### A. First Angle Method
+
+1. The object lies between the observer and the plane of projection; the plane of projection is always behind the object.
+2. The object is assumed to be placed in the first quadrant.
+3. The front view (elevation) is always above the top view (plan).
+4. The right-hand end view is drawn to the left; the left-hand end view is drawn to the right.
+5. The plane of projection may or may not be transparent.
+
+### B. Third Angle Method
+
+1. Between the observer and the object are transparent planes of projection; the plane of projection is always in front of the object.
+2. The projections are drawn assuming the object is situated in the third quadrant.
+3. The front view is always below the top view.
+4. The right-hand end view is drawn to the right; the left-hand end view is drawn to the left.
+5. The plane of projection is always transparent.
+
+---
+
+## Geometric Dimensioning and Tolerancing (GD&T)
+
+GD&T is a compilation of symbols and rules that efficiently describe and control dimensioning and tolerancing for all types of drawings, such as those for castings and machined components.
+
+- **ASME Y14.5M** — Contains the symbols, rules, and simple examples
+- **ASME Y14.8** — Provides guidance specifically for casting and forging drawings
+
+### A. Why Should GD&T Be Used?
+
+#### 1. Efficient Communication
+- Simple and efficient method for describing the tolerancing mandated by the designer of the part
+
+#### 2. Eliminates Ambiguities
+- Clarifies which datum features are to be contacted
+- Clarifies how datum planes or axes are to be used for locating other features
+- Ensures all inspections produce the same conclusion — whether a dimension is within or out of tolerance
+
+#### 3. Simplifies Inspection
+- Hard gauges can often be used
+- Inspection fixtures are often mandated, which simplifies inspection for production quantities
+
+#### 4. Enhances Design Consideration
+Forces the designer to fully consider function, manufacturing processes, and inspection methods, resulting in:
+- Larger tolerances that still guarantee function
+- Reduced manufacturing and inspection costs
+- Bonus or extra tolerance under certain conditions, leading to significant cost savings
+- Faster analysis when determining whether a missed dimension is acceptable
+
+---
+
+### B. Datum Reference Frame (DRF)
+
+The DRF establishes three mutually perpendicular planes (X, Y, and Z axes) used to manufacture and inspect parts consistently. These planes act like a Cartesian coordinate system and are formed using **Datum Simulators** — tools like surface plates, chucks, or gage pins.
+
+- Simulators interact with imperfect **Datum Features** on the part to provide consistent, accurate measurements
+- Aligning manufacturing and inspection setups to the same DRF eliminates layout steps and improves process reliability
+
+#### 1. Primary, Secondary, and Tertiary Datums
+- **Primary Datum** — First feature contacted (at least 3 points)
+- **Secondary Datum** — Second feature contacted (at least 2 points)
+- **Tertiary Datum** — Third feature contacted (at least 1 point)
+
+Together they define the DRF by forming three perpendicular datum planes. For cylindrical features, a datum axis is formed and additional planes fix orientation.
+
+**Feature Control Frames (FCF)** specify datum precedence left to right:
+- First letter = Primary
+- Second letter = Secondary
+- Third letter = Tertiary
+
+#### 2. Datum Feature vs Datum Plane
+
+##### a. Datum Features
+- Actual surfaces on a part contacted by datum simulators during inspection or manufacturing
+- Represented by a capital letter in a box (e.g., A, B, C); letters I, O, and Q are avoided
+- Selection depends on function, accessibility, clarity, and adequate size
+
+##### b. Datum Planes
+- Theoretical planes established by datum simulators like a surface plate
+- Provide the reference for measurements and align the part in space
+
+#### 3. Datum Plane vs Datum Axis
+- A **Datum Plane** is formed by flat surfaces of simulators like a surface plate
+- A **Datum Axis** is formed by cylindrical simulators like a 3-jaw chuck or expandable collet
+- Only one set of mutually perpendicular planes is needed to define the DRF and stabilize the part, ensuring consistent inspection results across different setups
+
+---
+
+### C. Material Conditions
+
+Features of size have size tolerances, meaning the material condition — or amount of metal — can vary between MMC, LMC, and RFS. A modifying symbol can be applied in the FCF; if no symbol is specified, the default is **RFS**.
+
+#### 1. Maximum Material Condition (MMC)
+- State of a feature containing the **most material**
+  - *Largest size* for external features (e.g., shafts)
+  - *Smallest size* for internal features (e.g., holes)
+- **Symbol:** Ⓜ
+
+##### a. Key Points
+- Specified tolerance in the FCF applies only at MMC size
+- If the actual feature deviates from MMC, **bonus tolerance** is allowed
+- Virtual Condition = MMC size ± geometric tolerance
+  - External features: MMC size *plus* tolerance
+  - Internal features: MMC size *minus* tolerance
+- Ensures assemblability
+- Enables use of hard gauges (e.g., "Go" gauges) for quick inspection
+
+#### 2. Regardless of Feature Size (RFS)
+- Applies when neither MMC nor LMC is specified
+- Geometric tolerance applies regardless of the feature's actual size
+- **Symbol:** None in ASME Y14.5 (1994); previously Ⓢ in the 1982 standard
+
+##### a. Key Points
+- Tolerance is limited strictly to the value specified in the FCF
+- Always used for runout, concentricity, and symmetry
+- Helps control wall thickness variation between internal and external features
+- Hard gauges cannot be used, as no additional tolerance is available
+
+---
+
+### D. Position, Concentricity, and Symmetry Tolerances
+
+These tolerances control the **location** and **alignment** of features relative to datums.
+
+#### 1. Position Tolerance
+The most widely used geometric control in GD&T.
+
+##### a. Applications
+- Locates features of size (e.g., holes, slots) from datum planes or axes
+- Controls coaxiality of features (e.g., shafts to bores)
+- Controls center distances between features and groups
+
+##### b. Key Concepts
+- Defines a tolerance zone where the axis or center plane of a feature may vary
+- Based on **true position** — the ideal, perfect location of the feature
+- Defined using basic dimensions (enclosed in a rectangular box) referenced from datum features
+
+#### 2. Concentricity and Symmetry Tolerances
+Control the median points of a feature of size:
+- **Concentricity (ⓒ)** — Applied to circular features; tolerance zone is cylindrical
+- **Symmetry (Ⓢ)** — Applied to non-circular features; tolerance zone is two parallel planes
+
+Both zones are equally disposed about the datum axis (concentricity) or datum plane (symmetry).
+
+##### a. Usage Notes
+- Not often used because establishing median points is difficult due to form irregularities
+- Mainly used to control out-of-balance conditions when the mass center is not close to the axis of rotation or center plane
+
+---
+
+### E. Run Out Tolerances
+
+Control the relationship of a feature relative to a **datum axis** established from one or two axially separated diameters.
+
+- Material condition applied to both feature and datum is always **RFS**, because inspection requires full 360° rotation
+
+#### 1. Circular Run Out (⦿)
+- Controls cumulative variation of circularity (roundness) and coaxiality of features around a datum axis
+- Controls circular elements of surfaces angled to the datum axis (wobble)
+- Measured as **Full Indicator Movement (FIM)** for each circular element independently as the part rotates 360°
+- The dial indicator is reset after each full rotation to a new location
+
+#### 2. Total Run Out (⊕)
+- Controls the **entire surface simultaneously**
+- Controls cumulative variations in circularity, coaxiality, straightness, taper, angularity, and profile
+- The dial indicator remains in contact during continuous 360° rotation
+- For angled surfaces, controls angular variation (wobble) and flatness (concavity or convexity)
+
+---
+
+### F. Orientation Tolerances
+
+Three separate orientation tolerances exist; two are specific cases of angularity.
+
+#### 1. Angularity (∠)
+- Controls a surface, center plane, or axis at a specified angle relative to a datum
+- Tolerance zone: two parallel planes at the specified basic angle from a datum plane or axis, or a cylindrical zone for axes
+- Material condition modifiers Ⓜ (MMC) or Ⓛ (LMC) may be specified; if neither, RFS applies
+
+#### 2. Perpendicularity (⊥)
+- Specific case of angularity at 90° to a datum
+
+#### 3. Parallelism (∥)
+- Specific case of angularity at 180° to a datum
+
+---
+
+### G. Form Tolerances
+
+#### 1. Straightness (⎯)
+Two kinds of straightness controls:
+
+##### a. Line Elements of Surfaces
+- FCF is attached to the surface
+- Applies only to line elements in the view where the FCF is attached
+
+##### b. Axis or Median Plane of Features of Size
+- FCF is attached to the size tolerance
+- Relaxes form control provided by Rule #1 if the Ⓜ symbol is specified, allowing violation of a perfect form boundary at MMC
+
+#### 2. Flatness (⏤)
+- Controls the distance between the high and low points of a surface
+- Tolerance zone: two parallel planes with no specific orientation
+- All elements of the entire surface must lie between these planes
+- Differs from straightness: flatness controls the **entire surface** (all views); straightness controls only **line elements** in the view where it applies
+
+#### 3. Circularity / Roundness (○)
+- Controls each circular element of a cylinder independently
+- Circular elements in a plane perpendicular to the axis must lie between two concentric circles whose radii differ by the specified tolerance
+
+#### 4. Cylindricity
+- Controls the **entire surface** of a cylinder
+- Tolerance zone: two concentric cylinders parallel to the axis of the actual mating envelope, with radii differing by the specified tolerance
+- Composite tolerance controlling circularity, straightness, and taper
+
+---
+
+### H. Conversion of Position Tolerance Zone to/from Coordinate Tolerance Zone
+
+#### 1. Reading the Conversion Chart (Fig. 5-34)
+- Coordinate tolerance zones are listed across the top of the grid, increasing left to right
+- On the right side, coordinate tolerance zones increase bottom to top
+- Position tolerances are listed on the left side and increase bottom to top, following an arced line across the grid
+
+#### 2. Calculating Coordinate Tolerance Diameter
+The diameter of a coordinate tolerance is given by the diagonal line using the Pythagorean theorem:
+
+- **A² + B² = C²**
+  - A = total length of the horizontal line connected to the circle, squared
+  - B = total length of the vertical line connected to the circle, squared
+  - C = the diameter
+
+#### 3. Example: Position → Coordinate
+To convert a 0.010 diameter position tolerance to coordinate tolerance:
+1. Locate 0.010 on the left side of the chart
+2. Follow the arced line until it crosses the diagonal line
+3. Follow the horizontal line to the right side of the chart
+4. Read the **bilateral coordinate tolerance** ≈ **±0.0035**
+
+##### a. Quick Verification
+- Multiply coordinate tolerance by **0.7** to get total coordinate tolerance
+- Divide by **2** to obtain the bilateral coordinate tolerance
+
+#### 4. Example: Coordinate → Position
+To convert a coordinate tolerance of 0.007 to a position tolerance:
+1. Convert to bilateral: 0.007 ÷ 2 = **±0.0035**
+2. Locate 0.0035 on the right side of the chart
+3. Follow horizontally left to intersect the diagonal line
+4. Follow the arced line to the left side of the chart
+5. Read the position tolerance = **0.010**
