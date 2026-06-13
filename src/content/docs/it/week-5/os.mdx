@@ -17,7 +17,7 @@ A disk drive is attached to a computer by a set of wires called an **I/O bus**. 
 
 The data transfers on a bus are carried out by special electronic processors called **controllers**. The **host controller** is the controller at the computer end of the bus. A **disk controller** is built into each disk drive. To perform disk I/O operations, the computer places a command into the host controller using memory-mapped I/O ports.
 
-<div style={{ textAlign: "center" }}><img src="Os5.1.png" alt="Magnetic Disk Structure" /></div>
+<div style={{ textAlign: "center" }}><img src="public\IT\os5.1.png" alt="Magnetic Disk Structure" /></div>
 
 ---
 
@@ -58,7 +58,7 @@ For the queue **98, 183, 37, 122, 14, 124, 65, 67** with head position = **53**.
 
 Consider requests **98, 183, 37, 122, 14, 124, 65 and 67**, head position = **53**. For this algorithm we need to know the direction of head movement. If the disk arm is moving towards 0, the head will service 37 and then 14. At cylinder 0, the arm will reverse and move towards the other end servicing the requests at 65, 67, 98, 122, 124 and 183 as shown in below figure. This method results in a **total head movement of only 208 cylinders**.
 
-<div style={{ textAlign: "center" }}><img src="Os5.4.png" alt="SCAN Scheduling Diagram" /></div>
+<div style={{ textAlign: "center" }}><img src="/IT/Os5.4.png" alt="SCAN Scheduling Diagram" /></div>
 
 ### D. C-SCAN Scheduling *(end points are considered)*
 
