@@ -378,6 +378,15 @@ items: [
       //{ label: "Week 5", link: "/ece/week-1/networkanalysis" },
     ],
   },
+  {
+    label: "System Architecture",
+    collapsed: true,
+    items: [
+      { label: "Week 5", link: "/eee/week-5/system-architecture" },
+      //{ label: "Week 1", link: "/ece/week-1/cprogramming" },
+      //{ label: "Week 1", link: "/ece/week-1/cprogramming" },
+    ],
+  },
  // {
   //  label: "Power Electronics ",
    // collapsed: true,

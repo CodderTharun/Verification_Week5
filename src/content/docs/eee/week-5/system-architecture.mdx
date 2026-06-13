@@ -1,0 +1,357 @@
+---
+title: System Architecture
+description: Future energy systems and sustainability
+---
+
+## Electrical & Electronics Project Architectures
+
+---
+
+### A. Smart Energy Meter System
+
+#### 1. Architecture
+
+Voltage & Current Sensors → Microcontroller (ESP32/STM32) → Wi-Fi/GSM Module → Cloud Server → Mobile App/Web Dashboard
+
+#### 2. Explanation
+
+The voltage and current sensors measure electricity usage. The microcontroller calculates power and energy consumption. The data is sent to the cloud through Wi-Fi or GSM, where users can monitor their electricity usage in real time using a mobile app or dashboard.
+
+---
+
+### B. Electric Vehicle Battery Management System (BMS)
+
+#### 1. Architecture
+
+Battery Cells → Voltage & Temperature Sensors → BMS Controller → Protection Circuit & Cell Balancing → CAN Communication → Vehicle Controller
+
+#### 2. Explanation
+
+The BMS continuously monitors battery voltage, current, and temperature. It protects the battery from overcharging, deep discharge, overheating, and overcurrent conditions. It also balances the cells to improve battery life and communicates battery status to the vehicle.
+
+---
+
+### C. Solar Power Monitoring System
+
+#### 1. Architecture
+
+Solar Panel → Voltage & Current Sensors → Microcontroller → IoT Communication Module → Cloud Dashboard
+
+#### 2. Explanation
+
+The system monitors solar panel performance by measuring voltage, current, and power generation. The collected data is sent to a cloud platform where users can track energy production and system health remotely.
+
+---
+
+### D. Smart Grid System
+
+#### 1. Architecture
+
+Power Generation → Transmission Network → Smart Substation → Distribution Network → Smart Meter → Control Center
+
+#### 2. Explanation
+
+A smart grid uses digital communication and automation technologies to monitor and manage electricity flow. It improves efficiency, reduces power losses, and enables real-time monitoring of power generation and consumption.
+
+---
+
+### E. IoT Based Transformer Monitoring System
+
+#### 1. Architecture
+
+Transformer → Temperature/Oil Level Sensors → Microcontroller → IoT Gateway → Cloud Dashboard
+
+#### 2. Explanation
+
+Sensors continuously monitor transformer parameters such as oil temperature, oil level, and load current. The information is transmitted to a cloud platform, enabling predictive maintenance and fault detection.
+
+---
+
+### F. Industrial Motor Protection System
+
+#### 1. Architecture
+
+Motor → Current & Temperature Sensors → Protection Relay/Microcontroller → Circuit Breaker/Contactor → Monitoring System
+
+#### 2. Explanation
+
+The system monitors motor current and temperature. If abnormal conditions such as overload, overheating, or short circuits occur, the protection relay disconnects the motor to prevent damage.
+
+---
+
+### G. EV Charging Station Design
+
+#### 1. Architecture
+
+AC Power Supply → AC-DC Converter → Charge Controller → Communication Module → EV Battery
+
+#### 2. Explanation
+
+The charging station converts AC power from the grid into controlled DC power suitable for charging electric vehicle batteries safely and efficiently.
+
+---
+
+### H. Home Automation System
+
+#### 1. Architecture
+
+Sensors (Motion, Light, Temperature) → Controller (ESP32/Raspberry Pi) → Relay Module → Home Appliances → Mobile App
+
+#### 2. Explanation
+
+The system automates household devices based on sensor inputs or user commands. Users can remotely control lights, fans, and appliances through a mobile application.
+
+---
+
+### I. Solar MPPT Charge Controller
+
+#### 1. Architecture
+
+Solar Panel → Voltage & Current Sensors → MPPT Controller → DC-DC Converter → Battery
+
+#### 2. Explanation
+
+The MPPT controller continuously adjusts operating conditions to extract maximum power from the solar panel and efficiently charge the battery.
+
+---
+
+### J. Pure Sine Wave Inverter
+
+#### 1. Architecture
+
+Battery → PWM Controller → Gate Driver → MOSFET Inverter Circuit → Filter → AC Load
+
+#### 2. Explanation
+
+The inverter converts DC power from a battery into pure sine wave AC power suitable for running household and industrial electrical devices.
+
+---
+
+### K. DC-DC Converter (Buck/Boost/Buck-Boost)
+
+#### 1. Architecture
+
+DC Input → Switching Circuit → Inductor & Capacitor Network → Controller → Regulated DC Output
+
+#### 2. Explanation
+
+The converter changes one DC voltage level into another.
+- Buck converters reduce voltage
+- Boost converters increase voltage
+- Buck-boost converters can do both
+
+---
+
+### L. Wireless Power Transfer System
+
+#### 1. Architecture
+
+DC Source → High Frequency Inverter → Transmitter Coil → Receiver Coil → Rectifier → Load
+
+#### 2. Explanation
+
+Power is transferred wirelessly using magnetic induction between two coils. It is commonly used in wireless charging applications.
+
+---
+
+### M. PID Temperature Control System
+
+#### 1. Architecture
+
+Temperature Sensor → PID Controller → Power Driver → Heater/Cooler → Feedback Sensor
+
+#### 2. Explanation
+
+The PID controller continuously adjusts heating or cooling power to maintain the desired temperature accurately.
+
+---
+
+### N. Automatic Water Level Controller
+
+#### 1. Architecture
+
+Water Level Sensors → Microcontroller → Relay → Water Pump → Storage Tank
+
+#### 2. Explanation
+
+The system automatically turns the water pump ON or OFF depending on the water level in the tank, preventing overflow and dry running.
+
+---
+
+### O. BLDC Motor Drive System
+
+#### 1. Architecture
+
+DC Supply → Motor Controller → Gate Driver → Three-Phase Inverter → BLDC Motor → Hall Sensors
+
+#### 2. Explanation
+
+The controller uses Hall sensor feedback to determine rotor position and control the inverter for efficient motor operation.
+
+---
+
+### P. Fault Detection in Transmission Lines
+
+#### 1. Architecture
+
+Transmission Line → CT/PT Sensors → Protection Relay → Circuit Breaker → SCADA System
+
+#### 2. Explanation
+
+The system detects faults such as short circuits and overloads. The relay isolates the faulty section by operating the circuit breaker.
+
+---
+
+### Q. Power Quality Monitoring System
+
+#### 1. Architecture
+
+Power Line → Voltage & Current Sensors → DSP/Microcontroller → Data Analysis → Dashboard
+
+#### 2. Explanation
+
+The system measures voltage, current, harmonics, power factor, and frequency to evaluate the quality of electrical power supplied.
+
+---
+
+### R. SCADA Based Monitoring System
+
+#### 1. Architecture
+
+Sensors → PLC/RTU → Communication Network → SCADA Server → Operator Interface
+
+#### 2. Explanation
+
+SCADA enables centralized monitoring and control of industrial processes using real-time data collection and visualization.
+
+---
+
+### S. PLC Based Industrial Automation
+
+#### 1. Architecture
+
+Input Sensors → PLC → Output Modules → Motors/Actuators → Industrial Process
+
+#### 2. Explanation
+
+The PLC processes sensor inputs and controls industrial equipment according to programmed logic.
+
+---
+
+### T. FPGA Based Digital System Design
+
+#### 1. Architecture
+
+Input Devices → FPGA → Digital Logic Processing → Output Devices
+
+#### 2. Explanation
+
+FPGA devices allow custom hardware implementation of digital circuits with high speed and flexibility.
+
+---
+
+### U. RFID Based Access Control System
+
+#### 1. Architecture
+
+RFID Card → RFID Reader → Microcontroller → Database Verification → Door Lock
+
+#### 2. Explanation
+
+The RFID reader scans the card information and grants access only if the user is authorized.
+
+---
+
+### V. Automatic Power Factor Correction System
+
+#### 1. Architecture
+
+Electrical Load → Power Analyzer → Controller → Capacitor Bank → Corrected Load
+
+#### 2. Explanation
+
+The controller automatically switches capacitor banks to improve power factor and reduce reactive power losses.
+
+---
+
+### W. Solar Tracking System
+
+#### 1. Architecture
+
+LDR Sensors → Microcontroller → Motor Driver → Tracking Motor → Solar Panel
+
+#### 2. Explanation
+
+The solar panel automatically follows the sun's movement to maximize energy generation throughout the day.
+
+---
+
+### X. AI Based Load Prediction System
+
+#### 1. Architecture
+
+Historical Load Data → AI Model → Load Forecast → Grid Management System
+
+#### 2. Explanation
+
+The AI model predicts future electricity demand, helping utilities optimize power generation and distribution.
+
+---
+
+### Y. Predictive Maintenance System for Motors
+
+#### 1. Architecture
+
+Motor → Vibration & Temperature Sensors → IoT Gateway → AI Analytics → Maintenance Alerts
+
+#### 2. Explanation
+
+The system analyzes motor health data and predicts failures before they occur, reducing downtime and maintenance costs.
+
+---
+
+### Z. Smart Healthcare Monitoring System
+
+#### 1. Architecture
+
+Health Sensors → Microcontroller → Cloud Server → Doctor/Patient Dashboard
+
+#### 2. Explanation
+
+The system continuously monitors patient health parameters such as heart rate, SpO₂, and body temperature and sends data to healthcare providers.
+
+---
+
+### AA. Renewable Energy Hybrid System
+
+#### 1. Architecture
+
+Solar Panel + Wind Turbine → Charge Controller → Battery Storage → Inverter → Load
+
+#### 2. Explanation
+
+The system combines multiple renewable energy sources to provide a more reliable and continuous power supply.
+
+---
+
+### AB. AI Based Fault Diagnosis in Power Systems
+
+#### 1. Architecture
+
+Power System Sensors → Data Acquisition Unit → AI Model → Fault Classification → Protection System
+
+#### 2. Explanation
+
+The AI model analyzes system parameters and identifies faults quickly, improving system reliability and reducing outage time.
+
+---
+
+### AC. Embedded Real-Time Monitoring System
+
+#### 1. Architecture
+
+Sensors → Embedded Controller → Communication Module → Cloud Dashboard
+
+#### 2. Explanation
+
+The system continuously monitors physical parameters and provides real-time data visualization and alerts for quick decision-making.
