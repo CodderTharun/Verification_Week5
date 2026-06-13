@@ -1,75 +1,1776 @@
 ---
-title: DBMS - Week 5
+title: DBMS
 description: Query Optimization and Advanced SQL
 ---
 
 
-## Query Optimization
+---
 
-Optimizing queries for better performance.
+## ACID Properties
 
-### Query Analyzer
+ACID is a set of four fundamental properties that ensure reliable, consistent, and safe database transactions, especially in systems like banking, e-commerce, and enterprise applications.
 
-- **Query Plan** - Steps to execute query
-- **Cost Estimation** - CPU, disk I/O cost
-- **Index Usage** - Using indexes efficiently
 
-### Optimization Techniques
 
-1. **Indexing** - B-trees, Hash indexes
-2. **Query Rewriting** - Restructure query
-3. **Partitioning** - Divide large tables
-4. **Materialized Views** - Pre-computed results
+<img
+  src="https://github.com/varshini158/LGP-pics/blob/main/Screenshot%202026-06-13%20123903.png?raw=true"
+  alt="Diagram"
+  style={{
+    width: "60%",
+    display: "block",
+    margin: "auto"
+  }}
+/>
 
-### Execution Plans
+## Atomicity
 
-- Sequential scan
-- Index scan
-- Nested loop join
-- Hash join
-- Sort-merge join
+Atomicity means a transaction is all-or-nothing either all its operations succeed, or none are applied. If any part fails, the entire transaction is rolled back to keep the database consistent.
 
-## Advanced SQL
+#### 1. Commit
+If the transaction is successful, the changes are permanently applied.
 
-### Stored Procedures
+#### 2. Abort/Rollback
+If the transaction fails, any changes made during the transaction are discarded.
+
+**Example:** Consider the following transaction T consisting of T1 and T2 : Transfer of $100 from account X to account Y.
+
+
+<img
+  src="https://github.com/varshini158/LGP-pics/blob/main/Screenshot%202026-06-13%20123912.png?raw=true"
+  alt="Diagram"
+  style={{
+    width: "60%",
+    display: "block",
+    margin: "auto"
+  }}
+/>
+
+If the transaction fails after completion of T1 but before completion of T2, the database would be left in an inconsistent state. With Atomicity, if any part of the transaction fails, the entire process is rolled back to its original state, and no partial changes are made.
+
+---
+
+## Consistency
+
+Consistency ensures that a database always remains in a valid state before and after a transaction.
+
+- Consistency in transactions means that the database must remain in a valid state before and after a transaction.
+- A valid state follows all defined rules, constraints, and relationships (like primary keys, foreign keys, etc.).
+- If a transaction violates any of these rules, it is rolled back to prevent corrupt or invalid data.
+- If a transaction deducts money from one account but doesn't add it to another (in a transfer), it violates consistency.
+
+---
+
+## Isolation
+
+Isolation ensures that transactions run independently without affecting each other. Changes made by one transaction are not visible to others until they are committed.
+
+It ensures that the result of concurrent transactions is the same as if they were run one after another, preventing issues like:
+
+#### 1. Dirty reads
+Reading uncommitted data.
+
+#### 2. Non-repeatable reads
+Data changes between two reads.
+
+#### 3. Phantom reads
+New rows appear during a transaction.
+
+**Example:** Consider two transactions T and T''.
+
+
+<img
+  src="https://github.com/varshini158/LGP-pics/blob/main/Screenshot%202026-06-13%20123920.png?raw=true"
+  alt="Diagram"
+  style={{
+    width: "60%",
+    display: "block",
+    margin: "auto"
+  }}
+/>
+
+$$
+X = 500,\quad Y = 500
+$$
+
+##### a. Transaction T
+
+T wants to transfer $50 from X to Y.
+
+$$
+\text{T reads } Y = 500,\quad X_{\text{new}} = 450,\quad Y_{\text{new}} = 550
+$$
+
+##### b. Transaction T''
+
+T'' starts and reads X (500) and Y (500).
+
+$$
+\text{Sum calculated by T''} = 500 + 500 = 1000
+$$
+
+Meanwhile, values of X and Y change:
+
+$$
+\text{Correct sum} = 450 + 550 = 1000
+$$
+
+Isolation ensures that T'' does not read outdated values while another transaction (T) is still in progress. Transactions should be independent, and T'' should access the final values only after T commits. This avoids inconsistent results, like the incorrect sum calculated by T''.
+
+---
+
+## Durability
+
+Durability ensures that once a transaction is committed, its changes are permanently saved, even if the system fails. The data is stored in non-volatile memory, so the database can recover to its last committed state without losing data.
+
+**Example:** After successfully transferring money from Account A to Account B, the changes are stored on disk. Even if there is a crash immediately after the commit, the transfer details will still be intact when the system recovers, ensuring durability.
+
+---
+
+## ACID Properties and Their Impact on DBMS Design and Operation
+
+### A. Overview
+
+ACID properties are fundamental principles that ensure the reliability, accuracy, and consistency of transactions in a Database Management System (DBMS).
+
+A transaction is treated as a single logical unit of work that:
+
+- Executes completely or not at all
+- Maintains database consistency
+- Operates independently of other transactions
+- Ensures permanent storage of results
+
+### B. Data Integrity and Consistency
+
+ACID properties play a crucial role in maintaining data integrity within a database.
+
+#### 1. Key Points
+
+- Transactions must either complete fully or leave no effect (Atomicity).
+- Prevents partial updates that could corrupt data.
+- Ensures the database transitions only between valid states.
+- Enforces rules such as:
+  - Primary key constraints
+  - Foreign key relationships
+  - Domain constraints
+
+#### 2. Example
+
+If money is transferred between two accounts:
+
+- Both debit and credit operations must succeed
+- Otherwise, the transaction is rolled back
+
+### C. Concurrency Control
+
+ACID properties enable safe handling of multiple transactions executing simultaneously.
+
+#### 1. Role of Isolation
+
+Ensures transactions do not interfere with each other and maintains correctness in concurrent environments.
+
+#### 2. Prevented Anomalies
+
+- **Lost Updates** → One transaction overwrites another
+- **Dirty Reads** → Reading uncommitted data
+- **Temporary Inconsistency** → Intermediate incorrect states
+
+#### 3. Outcome
+
+Each transaction behaves as if it is executed independently.
+
+### D. Recovery and Fault Tolerance
+
+ACID properties ensure that the database can recover from failures or crashes.
+
+#### 1. Role of Atomicity and Durability
+
+- If a transaction fails midway → changes are rolled back
+- If a transaction completes → changes are permanently stored
+
+#### 2. Benefits
+
+Protects against:
+
+- System crashes
+- Power failures
+- Hardware/software faults
+
+Guarantees database returns to a consistent state.
+
+### E. Responsibility Table
+
+| Property    | Responsibility for maintaining properties |
+|-------------|-------------------------------------------|
+| Atomicity   | Transaction Manager                       |
+| Consistency | Application programmer                    |
+| Isolation   | Concurrency Control Manager               |
+| Durability  | Recovery                                  |
+
+---
+
+## Transaction Control Commands (TCL) in DBMS
+
+### A. Overview
+
+Transaction Control Commands (TCL) are used to control and manage transactions in a Database Management System (DBMS).
+
+A transaction is a group of SQL operations executed as a single unit, ensuring:
+
+- Data integrity
+- Consistency
+- Controlled execution
+
+TCL commands help decide whether changes should be saved permanently or undone.
+
+---
+
+## COMMIT
+
+### A. Definition
+
+The COMMIT command is used to permanently save all changes made during a transaction.
+
+### B. Key Features
+
+- Ends the current transaction
+- Saves all updates to the database
+- Cannot be reversed after execution
+
+### C. Syntax
 
 ```sql
-CREATE PROCEDURE GetStudentsByAge @age INT
-AS
-BEGIN
-    SELECT * FROM Students WHERE age > @age
-END
+COMMIT;
 ```
 
-### Triggers
-
-Automatic execution on specific events.
+### D. Example
 
 ```sql
-CREATE TRIGGER UpdateTimestamp
-AFTER INSERT ON Students
-BEGIN
-    UPDATE Students SET modified_date = NOW()
-END
+UPDATE Students SET marks = marks + 5 WHERE id = 101;
+COMMIT;
 ```
 
-### Views
+**Explanation:**
 
-Virtual tables for data abstraction.
+- Changes are stored permanently
+- Database reflects updated values
 
-### This Week
+---
 
-- Query optimization strategies
-- Execution plan analysis
-- Index design
-- Stored procedures and triggers
-- Views and materialized views
-- Database performance tuning
-- Load testing and monitoring
+## ROLLBACK
 
-### Practice
+### A. Definition
 
-- Analyze query plans
-- Create indexes
-- Write stored procedures
-- Design efficient schemas
+The ROLLBACK command is used to undo all changes made in the current transaction.
+
+### B. Key Features
+
+- Restores the database to the last committed state
+- Used when errors occur
+- Ensures Atomicity (all or nothing)
+
+### C. Syntax
+
+```sql
+ROLLBACK;
+```
+
+### D. Example
+
+```sql
+UPDATE Students SET marks = marks + 5 WHERE id = 101;
+ROLLBACK;
+```
+
+**Explanation:**
+
+- Changes are discarded
+- Database remains unchanged
+
+---
+
+## SAVEPOINT
+
+### A. Definition
+
+A SAVEPOINT creates a checkpoint within a transaction.
+
+### B. Key Features
+
+- Allows partial rollback
+- Useful in large or complex transactions
+- Multiple savepoints can be created
+
+### C. Syntax
+
+```sql
+SAVEPOINT savepoint_name;
+```
+
+### D. Example
+
+```sql
+UPDATE Students SET marks = marks + 5 WHERE id = 101;
+SAVEPOINT sp1;
+
+UPDATE Students SET marks = marks + 10 WHERE id = 102;
+```
+
+---
+
+## ROLLBACK TO SAVEPOINT
+
+### A. Definition
+
+Used to undo changes up to a specific savepoint, instead of cancelling the entire transaction.
+
+### B. Syntax
+
+```sql
+ROLLBACK TO savepoint_name;
+```
+
+### C. Example
+
+```sql
+UPDATE Students SET marks = marks + 5 WHERE id = 101;
+SAVEPOINT sp1;
+UPDATE Students SET marks = marks + 10 WHERE id = 102;
+ROLLBACK TO sp1;
+```
+
+**Explanation:**
+
+- Second update is undone
+- First update remains
+
+---
+
+## SET TRANSACTION
+
+### A. Definition
+
+The SET TRANSACTION command is used to define transaction behavior, especially isolation level.
+
+### B. Key Features
+
+- Controls interaction between concurrent transactions
+- Helps avoid anomalies
+
+### C. Syntax
+
+```sql
+SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
+```
+
+### D. Isolation Levels
+
+| Level            | Description                      |
+|------------------|----------------------------------|
+| READ UNCOMMITTED | Allows dirty reads               |
+| READ COMMITTED   | Prevents dirty reads             |
+| REPEATABLE READ  | Prevents non-repeatable reads    |
+| SERIALIZABLE     | Highest isolation, no anomalies  |
+
+---
+
+## Summary Table
+
+| Command               | Purpose           | Result                  |
+|-----------------------|-------------------|-------------------------|
+| COMMIT                | Save changes      | Permanent update        |
+| ROLLBACK              | Undo changes      | Reverts to last commit  |
+| SAVEPOINT             | Create checkpoint | Enables partial undo    |
+| ROLLBACK TO SAVEPOINT | Undo to checkpoint| Partial rollback        |
+| SET TRANSACTION       | Set rules         | Controls concurrency    |
+---
+## Concurrency Control and Isolation Levels in DBMS
+
+### A. Overview
+
+In a Database Management System (DBMS), multiple transactions often execute simultaneously. Concurrency Control ensures that these transactions are executed in a way that maintains data consistency and integrity.
+
+#### 1. Goals of Concurrency Control
+
+- Prevent data inconsistency
+- Ensure isolation between transactions
+- Maintain database correctness
+- Maximize system performance
+
+---
+
+## What is Concurrency Control?
+
+Concurrency Control is a mechanism that ensures simultaneous execution of transactions without violating the consistency of the database.
+
+**Key Idea:** Even when multiple users access the database at the same time, the final result should be equivalent to some serial (one-by-one) execution.
+
+---
+
+## Common Concurrency Problems (Anomalies)
+
+When concurrency is not properly controlled, several problems can occur:
+
+### A. Lost Update
+
+- One transaction overwrites the changes made by another
+- Final result loses one update
+
+### B. Dirty Read (Uncommitted Data)
+
+- A transaction reads data that has not yet been committed
+- If the other transaction rolls back → incorrect data is used
+
+### C. Non-Repeatable Read
+
+- Same query gives different results within the same transaction
+- Data is modified by another transaction
+
+### D. Phantom Read
+
+- New rows are added or removed by another transaction
+- Same query returns different number of rows
+
+---
+
+## Techniques of Concurrency Control
+
+### A. Lock-Based Protocols
+
+Uses locks to control access to data.
+
+#### 1. Types of Locks
+
+- **Shared Lock (Read)**
+- **Exclusive Lock (Write)**
+
+### B. Timestamp-Based Protocols
+
+- Assigns a unique timestamp to each transaction
+- Ensures transactions execute in timestamp order
+
+### C. Multiversion Concurrency Control (MVCC)
+
+- Maintains multiple versions of data
+- Readers access older versions without blocking writers
+
+---
+
+## Isolation Levels
+
+Isolation levels define the degree of visibility of changes made by one transaction to others.
+
+### A. READ UNCOMMITTED
+
+#### 1. Description
+
+- Lowest isolation level
+- Transactions can read uncommitted data
+
+#### 2. Problems
+
+- Dirty Reads
+- Non-repeatable Reads
+- Phantom Reads
+
+### B. READ COMMITTED
+
+#### 1. Description
+
+Only committed data can be read.
+
+#### 2. Prevents
+
+- Dirty Reads
+
+#### 3. Still Allows
+
+- Non-repeatable Reads
+- Phantom Reads
+
+### C. REPEATABLE READ
+
+#### 1. Description
+
+Ensures rows read cannot be changed by other transactions.
+
+#### 2. Prevents
+
+- Dirty Reads
+- Non-repeatable Reads
+
+#### 3. Still Allows
+
+- Phantom Reads
+
+### D. SERIALIZABLE
+
+#### 1. Description
+
+- Highest isolation level
+- Transactions are executed as if they are serial
+
+#### 2. Prevents
+
+- Dirty Reads
+- Non-repeatable Reads
+- Phantom Reads
+
+#### 3. Drawback
+Lower performance due to strict control.
+
+---
+
+## Lock-Based Protocols in DBMS
+
+### A. Overview
+
+Lock-based protocols are a fundamental technique used in DBMS to control concurrent access to data.
+
+They ensure that:
+
+- Multiple transactions do not interfere with each other
+- Data consistency and integrity are maintained
+- Conflicts between transactions are avoided
+
+<img
+  src="https://github.com/varshini158/LGP-pics/blob/main/Screenshot%202026-06-13%20124004.png?raw=true"
+  alt="Diagram"
+  style={{
+    width: "60%",
+    display: "block",
+    margin: "auto"
+  }}
+/>
+
+**In the above image, we can see that:**
+
+- T1 locks Resource "Student" and needs Resource "Grade"
+- T2 locks Resource "Grade" and needs Resource "Student"
+- T1 waits for T2, T2 waits for T1, hence resulting in a deadlock
+
+---
+
+## Deadlock Avoidance
+
+Plan transactions in a way that prevents deadlock from occurring.
+
+### A. Methods
+
+- Access resources in the same order. For e.g., always access Students first, then Grades
+- Use row-level locking and READ COMMITTED isolation level. It reduces chances, but doesn't eliminate deadlocks completely
+
+---
+
+## DeadLock-Based Protocols in DBMS
+ Detection
+
+If a transaction waits too long, the DBMS checks if it's part of a deadlock.
+
+### A. Method: Wait-For Graph
+
+- **Nodes:** Transactions
+- **Edges:** Waiting relationships
+
+If there's a cycle, a deadlock exists. It's mostly suitable for small to medium databases.
+
+<img
+  src="https://github.com/varshini158/LGP-pics/blob/main/Screenshot%202026-06-13%20124038.png?raw=true"
+  alt="Diagram"
+  style={{
+    width: "60%",
+    display: "block",
+    margin: "auto"
+  }}
+/>
+---
+
+## Deadlock Prevention
+
+For a large database, the deadlock prevention method is suitable. A deadlock can be prevented if the resources are allocated in such a way that a deadlock never occurs. The DBMS analyzes the operations whether they can create a deadlock situation or not, if they do, that transaction is never allowed to be executed.
+
+Deadlock prevention mechanism proposes two schemes:
+
+### A. Wait-Die Scheme (Non-preemptive)
+
+- Older transactions are allowed to wait.
+- Younger transactions are killed (aborted and restarted) if they request a resource held by an older one.
+
+**Example:** Consider two transactions — T1 = 10 and T2 = 20
+
+- If T1 (older) wants a resource held by T2 → T1 waits
+- If T2 (younger) wants a resource held by T1 → T2 dies and restarts
+
+Prevents deadlock by not allowing a younger transaction to wait and form a wait cycle.
+
+### B. Wound-Wait Scheme (Preemptive)
+
+- Older transactions are aggressive (preemptive) and can force younger ones to abort.
+- Younger transactions must wait if they want a resource held by an older one.
+
+
+<img
+  src="https://github.com/varshini158/LGP-pics/blob/main/Screenshot%202026-06-13%20124038.png?raw=true"
+  alt="Diagram"
+  style={{
+    width: "60%",
+    display: "block",
+    margin: "auto"
+  }}
+/>
+
+**Example:** Consider two transactions — T1 = 10 and T2 = 20
+
+- If T1 (older) wants a resource held by T2 → T2 is killed, T1 proceeds
+- If T2 (younger) wants a resource held by T1 → T2 waits
+
+Prevents deadlock by not allowing younger transactions to block older ones.
+
+### C. Comparison: Wait-Die vs Wound-Wait
+
+| Wait-Die | Wound-Wait |
+|----------|------------|
+| Based on a non-preemptive technique | Based on a preemptive technique |
+| Older transactions must wait for the younger one to release its data items | Older transactions never wait for younger transactions |
+| The number of aborts and rollbacks is higher | The number of aborts and rollbacks is lesser |
+
+---
+
+## Applications Affected by Deadlock
+
+- **Delayed Transactions:** blocked indefinitely
+- **Lost Transactions:** may get aborted or rolled back
+- **Reduced Concurrency:** fewer simultaneous operations
+- **Increased Resource Usage:** idle but locked resources
+- **Poor User Experience:** slow response or system freeze
+
+---
+
+## Advantages of Lock-Based Protocols
+
+- Ensures data consistency
+- Prevents concurrent conflicts
+- Supports serializable execution
+
+### A. Disadvantages
+
+- May lead to deadlocks
+- Can reduce system performance due to waiting
+- Requires careful lock management
+
+---
+
+## Implementation of Undo and Redo Operations Using Stack
+
+### A. Introduction
+
+Undo and Redo operations are fundamental features in many software applications such as text editors, code editors, and design tools. These operations allow users to reverse or reapply changes, thereby improving usability and error handling.
+
+- **Undo** reverses the most recent operation performed on the document.
+- **Redo** restores the most recently undone operation.
+
+To implement these operations efficiently, a stack-based approach is widely used due to its Last-In-First-Out (LIFO) property.
+
+---
+
+## Core Concept
+
+The implementation is based on maintaining two main components:
+
+### A. Document Storage
+
+- The document is maintained as a dynamic sequence of characters.
+- It represents the current state of the system after every operation.
+
+### B. Redo Stack
+
+- A stack data structure is used to store characters removed during undo operations.
+- The stack ensures that the most recently undone operation is restored first.
+
+---
+
+## Working Principle
+
+### A. Append Operation
+
+- The append operation is used to insert a character into the document.
+- The character is added to the end of the document.
+- After appending, the redo stack is cleared.
+- This is because any new operation invalidates the previously undone operations.
+
+**Important Insight:** Once a new change is made, it is not logically correct to redo older undone operations.
+
+### B. Undo Operation
+
+- The undo operation removes the most recently added character.
+- The last character of the document is removed.
+- This removed character is pushed onto the redo stack.
+- This allows the system to restore it later if required.
+
+**Conceptual Understanding:** Undo stores the "history of removed elements" so they can be reused.
+
+### C. Redo Operation
+
+- The redo operation restores the most recently undone character.
+- The top element of the redo stack is popped.
+- This character is appended back to the document.
+
+**Key Idea:** Redo replays the last undone action using stored data in the stack.
+
+### D. Read Operation
+
+- Returns the current content of the document.
+- Does not modify any data structure.
+
+---
+
+## Step-by-Step Execution Example
+
+### A. Input Operations
+
+```
+append('A'), append('B'), append('C'), undo(), read(), redo(), read()
+```
+
+### B. Execution Flow
+
+#### 1. Append 'A'
+Document becomes `"A"`
+
+#### 2. Append 'B'
+Document becomes `"AB"`
+
+#### 3. Append 'C'
+Document becomes `"ABC"`
+
+#### 4. Undo
+Remove 'C', push to stack → Document = `"AB"`
+
+#### 5. Read
+Output: `"AB"`
+
+#### 6. Redo
+Pop 'C' from stack, append → Document = `"ABC"`
+
+#### 7. Read
+Output: `"ABC"`
+
+---
+
+## Pseudocode Implementation
+
+### A. Initialize
+
+```
+document ← empty string
+redoStack ← empty stack
+```
+
+### B. Append Operation
+
+```
+FUNCTION append(character X):
+    add X to document
+    clear redoStack
+END FUNCTION
+```
+
+### C. Undo Operation
+
+```
+FUNCTION undo():
+    IF document is not empty THEN
+        lastChar ← last character of document
+        remove lastChar from document
+        push lastChar into redoStack
+    END IF
+END FUNCTION
+```
+
+### D. Redo Operation
+
+```
+FUNCTION redo():
+    IF redoStack is not empty THEN
+        char ← pop from redoStack
+        append char to document
+    END IF
+END FUNCTION
+```
+
+### E. Read Operation
+
+```
+FUNCTION read():
+    RETURN document
+END FUNCTION
+```
+
+---
+
+## Complexity Analysis
+
+### A. Time Complexity
+
+| Operation | Complexity |
+|-----------|------------|
+| Append    | $O(1)$     |
+| Undo      | $O(1)$     |
+| Redo      | $O(1)$     |
+| Read      | $O(n)$     |
+
+### B. Space Complexity
+
+$$
+O(n), \text{ where } n \text{ is the number of characters stored}
+$$
+
+---
+
+## Important Observations
+
+- The stack ensures that operations follow LIFO order.
+- Redo operations are only possible after undo operations.
+- Any new append operation clears the redo history.
+- The system maintains consistency between operations and stored states.
+
+---
+
+## Real-World Applications
+
+This approach is widely used in:
+
+- Text editors (e.g., Notepad, MS Word)
+- Code editors (e.g., VS Code, IntelliJ IDEA)
+- Graphics software (e.g., Photoshop)
+
+---
+
+## Data Integrity
+
+Data integrity is a concept and process that ensures the accuracy, completeness, consistency, and validity of an organization's data. By following the process, organizations not only ensure the integrity of the data but guarantee they have accurate and correct data in their database.
+
+The importance of data integrity increases as data volumes continue to increase exponentially. Major organizations are becoming more reliant on data integration and the ability to accurately interpret information to predict consumer behavior, assess market activity, and mitigate potential data security risks. This is crucial to data mining, so data scientists can work with the right information.
+
+---
+
+## Types of Data Integrity
+
+Organizations can maintain data integrity through integrity constraints, which define the rules and procedures around actions like deletion, insertion, and update of information. The definition of data integrity can be enforced in both hierarchical and relational databases, such as enterprise resource planning (ERP), customer relationship management (CRM), and supply chain management systems.
+
+Organizations can achieve data integrity through the following:
+
+### A. Physical Integrity
+
+Physical integrity means protecting the accuracy, correctness, and wholeness of data when it is stored and retrieved. This is typically compromised by issues like power outages, storage erosion, hackers targeting database functions, and natural disasters, which prevent accurate data storage and retrieval.
+
+### B. Logical Integrity
+
+Logical integrity ensures that data remains unchanged while being used in different ways through relational databases. This approach also aims to protect data from hacking or human error issues but does so differently than physical integrity.
+
+Logical integrity comes in four different formats:
+
+#### 1. Entity Integrity
+
+Entity integrity is a feature of relation systems that store data within tables, which can be used and linked in various ways. It relies on primary keys and unique values being created to identify a piece of data. This ensures data cannot be listed multiple times, and fields in a table cannot be null.
+
+#### 2. Referential Integrity
+
+Referential integrity is a series of processes that ensure data remains stored and used in a uniform manner. Database structures are embedded with rules that define how foreign keys are used, which ensures only appropriate data deletion, changes, and amendments can be made. This can prevent data duplication and guarantee data accuracy.
+
+#### 3. Domain Integrity
+
+Domain integrity is a series of processes that guarantee the accuracy of pieces of data within a domain. A domain is classified by a set of values that a table's columns are allowed to contain, along with constraints and measures that limit the amount, format, and type of data that can be entered.
+
+#### 4. User-Defined Integrity
+
+User-defined integrity means that rules and constraints around data are created by users to align with their specific requirements. This is usually used when other integrity processes will not safeguard an organization's data, allowing for the creation of rules that incorporate an organization's data integrity measures.
+
+---
+
+## DBMS Integrity Constraints
+
+Integrity constraints are a set of rules used in DBMS to ensure that the data in a database is accurate, consistent and reliable. These rules help in maintaining the quality of data by ensuring that the processes like adding, updating or deleting information do not harm the integrity of the database. Integrity constraints also define how different parts of the database are connected and ensure that these relationships remain valid. They play an essential role in making sure the data is meaningful and follows the logical structure of the database.
+
+---
+
+
+<img
+  src="https://github.com/varshini158/LGP-pics/blob/main/Screenshot%202026-06-13%20124128.png?raw=true"
+  alt="Diagram"
+  style={{
+    width: "60%",
+    display: "block",
+    margin: "auto"
+  }}
+/>
+
+
+## Types of Integrity Constraints
+
+
+### A. Domain Constraints
+
+Domain constraints are a type of integrity constraint that ensure the values stored in a column (or attribute) of a database are valid and within a specific range or domain. In simple terms, they define what type of data is allowed in a column and restrict invalid data entry. The data type of domain include string, char, time, integer, date, currency etc. The value of the attribute must be available in comparable domains.
+
+**Example:**
+
+| Student_Id | Name             | Semester | Age |
+|------------|------------------|----------|-----|
+| 21CSE100   | Aniket Kumar     | 6th      | 20  |
+| 21CSE101   | Shashwat Dubey   | 7th      | 21  |
+| 21CSE102   | Manvendra Sharma | 8th      | 22  |
+| 21CSE103   | Ashmit Dubey     | 5th      | 20  |
+
+- **Student_Id:** Must be unique and follow a specific format like `21CSE###`. No duplicates or invalid formats allowed.
+- **Name:** Accepts only valid text (no numbers) and cannot be left empty (NOT NULL constraint).
+- **Semester:** Allows specific values like 5th, 6th, etc., and ensures valid input (e.g., no 10th if not permitted).
+- **Age:** Must be an integer within a reasonable range (e.g., 18–30) and cannot contain invalid data like negative numbers or text.
+
+#### 1. Types of Domain Constraints
+
+##### a. NOT NULL Constraint
+Ensures no records can have NULL value.
+
+##### b. CHECK Constraint
+Checks for any specified condition over any attribute.
+
+#### 2. Why Domain Constraints Are Important
+
+- They prevent invalid or inconsistent data from entering the database.
+- They ensure the database is reliable and follows predefined business rules.
+- They make the database easier to manage and maintain by reducing errors.
+
+**Example:** Let the NOT NULL constraint be specified on the "Semester" attribute. The data entry of the 4th tuple below will violate this integrity constraint because the "Semester" attribute contains a null value.
+
+| Student_id | Name         | Semester | Age |
+|------------|--------------|----------|-----|
+| 21CSE1001  | Sonali Rao   | 5th      | 20  |
+| 21CSE1012  | Anjali Gupta | 5th      | 21  |
+| 21CSE1023  | Aastha Singh | 5th      | 22  |
+| 21CSE1034  | Ayushi Singh | NULL     | 20  |
+
+### B. Entity Integrity Constraints
+
+Entity integrity constraints state that primary key can never contain null value because primary key is used to determine individual rows in a relation uniquely. If primary key contains null value then we cannot identify those rows. A table can contain null value in it except primary key field.
+
+#### 1. Key Features of Entity Integrity Constraints
+
+- **Uniqueness:** The primary key value must be unique for each row in the table. No duplicate entries are allowed in the primary key column.
+- **NOT NULL:** The primary key column cannot contain NULL values, as every row must have a valid identifier.
+- **Essential for Table Design:** Ensures that every record in the table can be uniquely identified, preventing ambiguity.
+
+**Example:** The following is not allowed because it contains primary key (Student_id) as NULL value.
+
+| Student_id | Name    | Semester | Age |
+|------------|---------|----------|-----|
+| 21CSE101   | Ramesh  | 5th      | 20  |
+| 21CSE102   | Kamlesh | 5th      | 21  |
+| 21CSE103   | Aakash  | 5th      | 22  |
+| NULL       | Mukesh  | 5th      | 20  |
+
+### C. Key Constraints
+
+Key constraints ensure that certain columns or combinations of columns in a table uniquely identify each row. These rules are essential for maintaining data integrity and preventing duplicate or ambiguous records.
+
+#### 1. Why Key Constraints Are Important
+
+- **Prevent Duplicates:** Ensure unique identification of rows.
+- **Maintain Relationships:** Enable proper linking between tables (via foreign keys).
+- **Enforce Data Integrity:** Prevent invalid or inconsistent data.
+
+**Example:** The following is not acceptable because Student_id `21CSE102` appears twice.
+
+| Student_id | Name    | Semester | Age |
+|------------|---------|----------|-----|
+| 21CSE101   | Ramesh  | 5th      | 20  |
+| 21CSE102   | Kamlesh | 5th      | 21  |
+| 21CSE103   | Aakash  | 5th      | 22  |
+| 21CSE102   | Mukesh  | 5th      | 20  |
+
+#### 2. Primary Key Constraints
+
+It states that the primary key attributes are required to be unique and not null. Primary key attributes of a relation must not have null values and primary key attributes of two tuples must never be the same.
+
+**Example:**
+
+| Student_id | Name    | Semester | Age |
+|------------|---------|----------|-----|
+| 101        | Ramesh  | 5th      | 20  |
+| 102        | Kamlesh | 5th      | 21  |
+| 103        | Akash   | 5th      | 22  |
+
+- **Unique Values:** Each `student_id` must be unique. 101, 102, 103 are valid. Inserting 101 again would result in an error.
+- **Not NULL:** `student_id` cannot be NULL. A row with NULL for `student_id` will be rejected.
+
+#### 3. Unique Key Constraints
+
+The Unique key constraint in DBMS ensures that all values in a specified column (or group of columns) are distinct across the table. It prevents duplicate entries, maintaining data integrity, but unlike the primary key, it allows one NULL value.
+
+**Example:**
+
+| Employee_ID | Email                  | Name             |
+|-------------|------------------------|------------------|
+| 1           | aniket@example.com     | Aniket Kumar     |
+| 2           | NULL                   | Shashwat Dubey   |
+| 3           | shashwat@example.com   | Manvendra Sharma |
+
+- **Unique Values:** The email column must contain unique values. Adding another row with `aniket@example.com` would result in an error.
+- **Allows One NULL:** The email column can contain one NULL value. Adding another row with NULL in email will be rejected.
+
+### D. Referential Integrity Constraints
+
+Referential integrity constraints are rules that ensure relationships between tables remain consistent. They enforce that a foreign key in one table must either match a value in the referenced primary key of another table or be NULL. This guarantees the logical connection between related tables in a relational database.
+
+#### 1. Why Referential Integrity Constraints Are Important
+
+- **Maintains Consistency:** Ensures relationships between tables are valid.
+- **Prevents Orphan Records:** Avoids cases where a record in a child table references a non-existent parent record.
+- **Enforces Logical Relationships:** Strengthens the logical structure of a relational database.
+
+**Example:** The Block_No `22` entry is not allowed because it is not present in the second table.
+
+| Student_id | Name    | Semester | Block_No |
+|------------|---------|----------|----------|
+| 22CSE101   | Ramesh  | 5th      | 20       |
+| 21CSE105   | Kamlesh | 6th      | 21       |
+| 22CSE102   | Aakash  | 5th      | 20       |
+| 23CSE106   | Mukesh  | 2nd      | 22       |
+
+| Block_No | Block Location |
+|----------|----------------|
+| 20       | Chandigarh     |
+| 21       | Punjab         |
+| 25       | Delhi          |
+
+### E. Assertion
+
+An assertion is a declarative mechanism in a database that ensures a specific condition or rule is always satisfied across the entire database. It is a global integrity constraint, meaning it applies to multiple tables or the entire database rather than being limited to a single table or column.
+
+An assertion in SQL-92 takes the form:
+
+```sql
+CREATE ASSERTION <assertion-name> CHECK <predicate>;
+```
+
+When an assertion is made, the system tests it for validity. This testing may introduce a significant amount of overhead; hence assertions should be used with great care.
+
+**Example:**
+
+```sql
+CREATE ASSERTION sum_constraint
+CHECK (
+  NOT EXISTS (
+    SELECT *
+    FROM branch
+    WHERE (
+      SELECT SUM(amount)
+      FROM loan
+      WHERE loan.branch_name = branch.branch_name
+    ) >= (
+      SELECT SUM(amount)
+      FROM account
+      WHERE account.branch_name = branch.branch_name
+    )
+  )
+);
+```
+
+**Explanation:**
+
+- **Purpose:** The sum of all loan amounts for a branch must always be less than the sum of all account balances in the same branch. This prevents branches from issuing loans beyond their financial capacity.
+- **Subqueries:** The first subquery calculates the total loan amount for each branch. The second subquery calculates the total balance of accounts for the same branch.
+- **Condition:** The `NOT EXISTS` clause ensures there is no branch where the loan amount is greater than or equal to the account balance.
+- **Behavior:** If a transaction violates this rule, the operation will be rejected by the database.
+
+### F. Triggers
+
+A trigger is a procedural statement in a database that is automatically executed in response to certain events such as INSERT, UPDATE, or DELETE. Triggers are often used to enforce complex integrity constraints or implement business rules that cannot be captured using standard constraints like primary keys or foreign keys.
+
+**Example SQL Trigger:**
+
+```sql
+CREATE TRIGGER handle_overdraft
+AFTER UPDATE ON account
+FOR EACH ROW
+BEGIN
+    -- Check if the balance has become negative after the update
+    IF NEW.balance < 0 THEN
+        -- Set the account balance to zero
+        UPDATE account
+        SET balance = 0
+        WHERE account_number = NEW.account_number;
+
+        -- Create a loan record with the same account number as the loan number
+        INSERT INTO loan (loan_number, loan_amount)
+        VALUES (NEW.account_number, ABS(NEW.balance));
+    END IF;
+END;
+```
+
+**Explanation:**
+
+- **Trigger Type:** The trigger runs after an update on the account table.
+- **Condition:** It checks if the account balance is negative after the update.
+- **Actions:**
+  - If the balance is negative, the account balance is reset to zero.
+  - A loan is created with the same account number as the loan number, and the loan amount is the absolute value of the negative balance.
+  - The `ABS()` function ensures the loan amount is positive.
+---
+
+## Database Security
+
+Database security refers to the collective measures used to protect a database management system from malicious threats and unauthorized access. In simple terms, it's making sure that only the right people can get to your data, and that the data stays accurate and available. This includes:
+
+- Use strong passwords and enforce rotation/MFA.
+- Control user permissions with least privilege (grant only what's needed).
+- Encrypt sensitive data at rest and in transit.
+- Keep regular backups and test restores.
+- Aim for CIA: confidentiality (no leaks), integrity (no tampering), availability (no downtime).
+
+**Example:** Your databases hold the crown jewels — customer records, finances, credentials. If attackers slip in, you're staring at data theft, privacy breaches, and brand damage. The diagram shows those risks (SQL injection, vuln exploits, privilege abuse, data exfiltration) hitting the app server.
+
+To avoid a repeat of "exposed DB" wipe-and-ransom incidents, all traffic is funneled through a DB firewall that inspects and blocks suspicious queries and enforces policy, while a remote log server captures tamper-resistant audit trails for investigation. Clean traffic proceeds to the databases.
+
+---
+
+## Common Database Attack Methods
+
+Below are some of the most common database attack methods (from basic to advanced) and what they mean:
+
+### A. SQL Injection (SQLi)
+
+This is the number one threat to web databases. It happens when an attacker "injects" malicious SQL code into a query (usually via a web form input) to manipulate the database. For example, they might trick your database into giving away all user data by always making a condition true. SQL injection can allow attackers to bypass logins, steal or delete data, or even take over the entire database.
+
+### B. Weak Authentication & Brute-Force
+
+If your database accounts use default or weak passwords, attackers can simply guess or brute-force their way in. Brute-force attacks involve trying many passwords until one works. Not having account lockouts or using common passwords makes this easy for hackers.
+
+<img
+  src="https://github.com/varshini158/LGP-pics/blob/main/Screenshot%202026-06-13%20124302.png?raw=true"
+  alt="Diagram"
+  style={{
+    width: "60%",
+    display: "block",
+    margin: "auto"
+  }}
+/>
+
+### C. Privilege Abuse (Insider Threat)
+
+Sometimes the danger comes from legitimate users abusing their access. If a user's account has more privileges than necessary, they might misuse data. For example, a salesperson allowed to view individual customer records might run a query to export all customer data and sell it to a competitor.
+
+### D. Database Misconfiguration
+
+An unsecured configuration can be an open door. For instance, installing a database and leaving it with default settings (default user accounts, no encryption, open network ports) is dangerous. Many cloud databases by default listen on all network interfaces and may be open to the internet if not locked down.
+
+---
+
+## Example: How SQL Injection Works
+
+<img
+  src="https://github.com/varshini158/LGP-pics/blob/main/Screenshot%202026-06-13%20124336.png?raw=true"
+  alt="Diagram"
+  style={{
+    width: "60%",
+    display: "block",
+    margin: "auto"
+  }}
+/>
+
+Suppose your application checks a username and password like this (in pseudocode SQL):
+
+```sql
+-- Insecure example of a login query (vulnerable to SQLi)
+SELECT * FROM users
+WHERE username = 'admin' AND password = 'password';
+```
+
+The above query is fine if the inputs are legitimate. But if the application directly inserts whatever the user types (without validation or parameterization), an attacker can input special SQL code to change the query. For instance, a hacker could enter the following as the username:
+
+```
+' OR '1'='1
+```
+
+And leave the password blank. The application might then construct a query like:
+
+```sql
+-- Malicious input modifies the query logic
+SELECT * FROM users
+WHERE username = '' OR '1'='1' --' AND password = '';
+```
+
+### A. How the Attack Works
+
+#### 1. Attacker Input
+```
+'' OR '1'='1' --
+```
+
+#### 2. Original Intent
+```sql
+SELECT * FROM users WHERE username='<input>' AND password='<input>';
+```
+
+#### 3. Injected Query (effectively)
+```sql
+... WHERE username='' OR '1'='1' -- AND password='...'
+```
+
+#### 4. Comment Effect
+Everything after `--` is ignored — the password check is skipped.
+
+#### 5. Condition Evaluated
+
+$$
+\text{username} = \text{''} \;\text{OR}\; \text{'1'} = \text{'1'} \rightarrow \text{always true}
+$$
+
+#### 6. Result
+The WHERE clause always matches — authentication is bypassed.
+
+---
+
+## Control Methods of Database Security
+
+Database security control methods include strong authentication, role-based authorization (least privilege), encryption at rest/in transit, auditing/logging, network access controls (firewalls/VPC), and backups with tested restores.
+
+- Use Strong Authentication and Access Control
+- Principle of Least Privilege (LoP)
+- Secure Configuration and Hardening
+- Keep Your Database Software Up-to-Date
+- Enable Encryption for Data in Transit and at Rest
+- Backup Your Database Regularly (and Secure the Backups)
+
+**Example:** Imagine an attacker somehow obtains a read-only account's password. If you followed least privilege, that account can't modify or dump all data. If you have monitoring, you might catch the unusual activity. If encryption is enabled, the stolen data might be useless without keys. If you have backups, even a ransomware attack that wipes your database can be recovered. It's all about stacking the odds in your favor.
+
+---
+
+## Cloud Database Security in DBMS
+
+Cloud database security (DBMS) relies on a shared-responsibility model using IAM-based access, network isolation (VPC/private endpoints), encryption at rest/in transit (KMS/CMKs), auditing/monitoring, automated backups/DR, and compliance controls. It provides:
+
+- **Shared responsibility:** Provider secures infra; you secure data, identities, configs.
+- **Strong IAM:** Least-privilege roles, MFA, short-lived creds; rotate keys/secrets.
+- **Network isolation:** VPC/private subnets, SGs/NACLs, private endpoints (no public IPs).
+- **Encryption:** At rest (KMS/CMKs) and in transit (TLS); manage key rotation.
+- **Secrets management:** Store DB creds in a vault (Secrets Manager/HashiCorp).
+- **Backups & DR:** Automated backups, PITR, cross-region replicas; test restores.
+- **Patching & hardening:** Managed services auto-patch; disable unused features/ports.
+- **Audit & monitoring:** DB logs, CloudTrail/CloudWatch alerts, anomaly detection, SIEM.
+
+---
+
+## Control Methods of Database Security (Detailed)
+
+Database Security means keeping sensitive information safe and preventing the loss of data. Security of a database is controlled by the Database Administrator (DBA).
+
+The following are the main control measures used to provide security of data in databases:
+
+### A. Authentication
+
+Authentication is the process of confirmation that whether the user logs in only according to the rights provided to him to perform the activities of the database. A particular user can login only up to his privilege but he can't access other sensitive data. The privilege of accessing sensitive data is restricted by using Authentication.
+
+By using authentication tools for biometrics such as retina and fingerprints, the database can be protected from unauthorized/malicious users.
+
+### B. Access Control
+
+The security mechanism of DBMS must include some provisions for restricting access to the database by unauthorized users. Access control is done by creating user accounts and controlling the login process by the DBMS, so that database access of sensitive data is possible only to those people who are allowed to access such data and to restrict access to unauthorized persons.
+
+The database system must also keep track of all operations performed by a certain user throughout the entire login time.
+
+### C. Inference Control
+
+This method is known as the countermeasure to the statistical database security problem. It is used to prevent the user from completing any inference channel. This method protects sensitive information from indirect disclosure.
+
+Inferences are of two types: **identity disclosure** or **attribute disclosure**.
+
+### D. Flow Control
+
+This prevents information from flowing in a way that it reaches unauthorized users. Channels that are pathways for information to flow implicitly in ways that violate the privacy policy of a company are called covert channels.
+
+### E. Database Security Applying Statistical Method
+
+Statistical database security focuses on the protection of confidential individual values stored in and used for statistical purposes and used to retrieve the summaries of values based on categories. They do not permit retrieval of individual information.
+
+This allows access to the database to get statistical information about the number of employees in the company but not to access the detailed confidential/personal information about a specific individual employee.
+
+### F. Encryption
+
+This method is mainly used to protect sensitive data (such as credit card numbers, OTP numbers) and other sensitive data. The data is encoded using some encoding algorithm.
+
+An unauthorized user who tries to access this encoded data will face difficulty in decoding it, but authorized users are given decoding keys to decode data.
+
+---
+
+## Privilege and Roles in DBMS
+
+In Database Management Systems (DBMS), security plays an important role in ensuring that data is confidential, accurate and available only to authorized users. This is often summarized by the CIA triad. Authorization is the allowance to the user or process to access a set of objects. The type of access granted can be any like, read-only, read and write. Privilege means different Data Manipulation Language (DML) operations which can be performed by the user on data like INSERT, UPDATE, SELECT and DELETE, etc.
+
+—
+
+<img
+  src="https://github.com/varshini158/LGP-pics/blob/main/Screenshot%202026-06-13%20124542.png?raw=true"
+  alt="Diagram"
+  style={{
+    width: "60%",
+    display: "block",
+    margin: "auto"
+  }}
+/>
+
+## What is Authorization?
+
+Authorization refers to the process of granting permission to users or processes to access specific database objects in a controlled manner. The type of access can vary:
+
+- Read-only
+- Read and write
+- Execute
+
+Authorization ensures that only eligible users can perform allowed operations, which are managed using privileges and roles.
+
+---
+
+## Privileges
+
+The authority or permission to access a named object in an advised manner, for example, permission to access a table. Privileges can allow permitting a particular user to connect to the database. In other words, privileges are the allowance to the database by the database object.
+
+<img
+  src="https://github.com/varshini158/LGP-pics/blob/main/Screenshot%202026-06-13%20124608.png?raw=true"
+  alt="Diagram"
+  style={{
+    width: "60%",
+    display: "block",
+    margin: "auto"
+  }}
+/>
+
+### A. Database Privileges
+
+A privilege is permission to execute one particular type of SQL statement or access another person's object. Database privilege controls the use of computing resources. Database privilege does not apply to the Database Administrator of the database.
+
+### B. System Privileges
+
+A system privilege is the right to perform an activity on a specific type of object. For example, the privilege to delete rows of any table in a database is a system privilege. There are a total of 60 different system privileges. System privileges allow users to CREATE, ALTER or DROP database objects.
+
+### C. Object Privileges
+
+An object privilege is a privilege to perform a specific action on a particular table, function or package. For example, the right to delete rows from a table is an object privilege. Object privilege allows the user to INSERT, DELETE, UPDATE or SELECT data in the database object.
+
+**Example:** Consider a row of table GEEKSFORGEEKS that contains the name of an employee who is no longer part of the organization — deleting that row is considered an object privilege.
+
+### D. Differences: System Privileges vs Object Privileges
+
+| System Privileges | Object Privileges |
+|---|---|
+| Normally granted by a Database Administrator to users | Granted by the owner of the object |
+| Apply to the entire system (e.g., CREATE, ALTER, DROP) | Apply to specific objects (e.g., DELETE, SELECT, UPDATE) |
+| Used to prevent or permit DDL statements | Used to prevent or permit DML statements |
+| Allow users to manage database and servers | Allow users to perform certain actions upon database objects |
+
+---
+
+## Syntax for Privileges
+
+### A. Granting System Privilege
+
+```sql
+GRANT CREATE SESSION TO user1;
+```
+
+### B. Granting Object Privilege
+
+```sql
+GRANT SELECT, INSERT ON employees TO user1;
+---
+
+## Roles
+
+A role is a mechanism that can be used to allow authorization. A person or a group of people can be allowed a role or group of roles. By using many roles, the head can manage access privileges very easily. The roles are provided by the database management system for easy and managed or controlled privilege management.
+
+### A. Purpose of Roles
+
+- Group and manage multiple privileges collectively.
+- Assign the same set of privileges to multiple users efficiently.
+- Simplify administrative overhead and privilege updates.
+
+### B. Properties
+
+The following are the properties of the roles which allow easy privilege management inside a database:
+
+#### 1. Reduced Privilege Administration
+The user can grant the privilege for a group of users who are related instead of granting the same set of privileges to the users explicitly.
+
+#### 2. Dynamic Privilege Management
+If the privilege of the group changes then only the right of the role needs to be changed.
+
+#### 3. Application-Specific Security
+The user can also protect the use of a role by using a password. Applications can be created to allow a role when entering the correct password. Users are not allowed the role if they do not know the password.
+
+#### 4. Role Hierarchies (in some DBMS)
+Some systems allow roles to inherit privileges from other roles, creating a hierarchy or dependency.
+
+### C. Syntax for Roles
+
+#### 1. Create a Role
+
+```sql
+CREATE ROLE director_role;
+```
+
+#### 2. Grant Privileges to a Role
+
+```sql
+GRANT SELECT, INSERT ON employees TO intern_role;
+```
+
+#### 3. Assign Role to a User
+
+```sql
+GRANT director_role TO user1;
+```
+
+---
+
+## Difference Between XSS and SQL Injection
+
+Cyber security has become an essential part of the digital world due to the rise in malicious attackers. Cyber security ensures the protection of data and systems from cyber attacks like Denial of Service attacks, Ransomware attacks, Virus attacks, etc. These attacks are possible by finding vulnerabilities in the system, network, or any software. We will compare the two most common vulnerabilities — XSS and SQL Injection — to understand the problem and their mitigation.
+
+### A. What is Cross-Site Scripting (XSS)?
+
+XSS (Cross-site scripting) can be understood as a web vulnerability that allows attackers to insert malicious JavaScript code into webpages of a vulnerable website. Once the client-side scripts are injected, the attacker can do many unethical tasks like stealing cookies, changing default settings, showing different types of popups, etc. With an XSS attack, an attacker can change the content of the website to defame it or redirect users to other websites.
+
+#### 1. Mitigation Techniques
+
+- Each and every developer must be aware of XSS attacks and proper training should be given before doing development work.
+- Only allow trusted users' input and set permissions for any external input through HTML.
+- Use escaping libraries for using user's input like CSS escape, URL escape, HTML escape, etc.
+- To prevent cookie stealing, set the `HttpOnly` flag.
+- Use a security scanner on a regular basis for checking any new vulnerabilities.
+
+### B. What is SQL Injection?
+
+SQL Injection can be understood as an attacking technique that uses SQL statements to interact with the database and make it behave abnormally. SQL statements can be injected using various fields like URLs, HTML form fields, cookies, etc. An attacker can insert malicious statements into input fields of a login form to query a database. If injected successfully, it can result in the compromise of the complete database with all sensitive information like usernames, passwords, etc.
+
+#### 1. Mitigation Techniques
+
+- Sanitize user input using an extra layer and check against common SQL syntax.
+- Instead of raw data input, use dropdowns or checklists for input and set input character limits.
+- Try to use parameterized statements and stored procedures whenever possible.
+- Scan and update applications at regular intervals.
+- Always use a firewall, especially a web application firewall, to make websites and web applications less vulnerable.
+
+### C. XSS vs SQL Injection: Comparison Table
+
+| Category               | XSS                                                                                              | SQL Injection                                                                                               |
+|------------------------|--------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------|
+| Definition             | A technique of injecting client-side scripts using JavaScript on users' browsers to compromise the website | A code injection technique that uses SQL statements to query a database in an abnormal manner to get stored information |
+| Vulnerability %        | Around 65% of websites are vulnerable to XSS attacks (OWASP)                                    | Around 32% of government websites are vulnerable to SQL Injection (Invicti Security)                       |
+| Practice Websites      | Google XSS Game, alert(1) to win, prompt(1) to win                                              | hacksplaining.com, portswigger.net, acunetix                                                                |
+| Vulnerable Object      | All input fields and URLs                                                                        | URLs interacting with the database, cookies storing data, input fields                                      |
+| Language Used          | JavaScript                                                                                       | Structured Query Language (SQL)                                                                             |
+| First Attack           | 1999 — attackers maliciously injected image tags                                                | 1998 — first documented SQL Injection attack                                                                |
+| Rating                 | Third most dangerous vulnerability                                                               | Second most powerful vulnerability                                                                          |
+
+### D. Conclusion
+
+Both vulnerabilities are of high risk if found in any website or web application. They can lead to the compromise of users' data along with sensitive information like bank accounts or health information. Hence developers must have knowledge of these vulnerabilities and implement techniques to mitigate the attacks.
+
+---
+
+## Database Recovery Techniques in DBMS
+
+Database Systems, like any other computer system, are subject to failures. Whether it's a sudden power outage, a software bug, or a hardware crash, a DBMS needs a way to get back up and running without losing data or leaving it in a corrupted state. This process of restoring the database to a correct and consistent state is called **recovery**.
+
+### A. Types of Recovery Techniques
+
+The main aim of recovery is to maintain **Atomicity** and **Durability**, which are two important parts of the ACID properties:
+
+- **Atomicity:** A transaction should either complete fully or not at all.
+- **Durability:** Once a transaction is committed, its changes must stay in the database even if a failure occurs afterward.
+
+---
+
+## Log-Based Recovery
+
+One of the most common recovery methods in modern databases. The system keeps a log file (or journal) on stable storage that records every change — insert, update, or delete — before it is applied to the database.
+
+If a failure occurs, the DBMS reads the log to decide what to do:
+
+- **Undo:** Reverse changes from transactions that didn't finish (ensuring atomicity).
+- **Redo:** Reapply changes from committed transactions (ensuring durability).
+
+Log-based recovery is mainly implemented in one of the following two ways:
+
+### A. Immediate Update (Undo/Redo)
+
+The database may be updated before a transaction commits. On failure, the system undoes uncommitted changes and redoes committed ones.
+
+### B. Deferred Update (No-Undo/Redo)
+
+Updates are applied only after commit. On failure, nothing needs to be undone; only redo is performed for committed transactions.
+
+---
+
+## Shadow Paging
+
+Shadow Paging is an alternative recovery technique that avoids the need for a log. It works by keeping two versions of the database pages during a transaction: a **current page table** and a **shadow page table**.
+
+### A. How It Works
+
+#### 1. Shadow Page Table
+Points to the original, unmodified database pages from before the transaction began. It's a "shadow" of the consistent database state.
+
+#### 2. During a Transaction
+When a transaction starts modifying data, new copies of the modified pages are created. The current page table is updated to point to these new pages while the shadow page table remains unchanged.
+
+#### 3. On Commit or Failure
+- If the transaction **commits** → the current page table becomes the new shadow.
+- If it **fails** → the system discards the modified pages and reverts to the shadow — no undo/redo needed.
+
+**Note:** While simple in concept, shadow paging can lead to storage fragmentation and be harder to manage.
+
+---
+
+## Checkpointing: Making Recovery Faster
+
+Checkpointing is not a standalone recovery technique but a crucial optimization that works with Log-Based Recovery. Without it, recovering from a crash would require the DBMS to process the entire log file, which could take a very long time. A checkpoint is like a bookmark in the log.
+
+### A. What Checkpointing Does
+
+Periodically, the system performs a checkpoint operation, which:
+
+#### 1. Forces all log records from memory to stable storage.
+#### 2. Forces all modified database pages from memory to stable storage.
+#### 3. Writes a special checkpoint record into the log file.
+
+### B. Recovery Using Checkpoints
+
+When recovery is needed, the DBMS finds the last checkpoint. It knows that any transaction that committed before the checkpoint is already permanently saved. Therefore, it only needs to scan the log from the checkpoint onward to figure out which transactions to undo or redo, drastically speeding up recovery time.
+
+---
+
+## Backup and Restore
+
+This serves as the last safeguard against severe failures, such as a complete disk crash, by keeping backup copies of the database files.
+
+### A. Types of Backups
+
+#### 1. Full Backup
+A complete copy of the entire database.
+
+#### 2. Differential Backup
+A copy of only the data that has changed since the last full backup.
+
+#### 3. Transaction Log Backup
+A copy of the transaction log. This is crucial because it allows the database to be restored to a specific point in time.
+
+**Example:** You could restore a full backup from Sunday night and then apply the transaction logs to recover the database right up to the moment before it failed on Tuesday morning.
+
+---
+
+## SQL Data Encryption
+
+SQL Data Encryption is used to protect sensitive database information from unauthorized access by converting it into an unreadable format. It helps in:
+
+- Securing personal and confidential data stored in databases.
+- Protecting data at rest and in transit using cryptographic algorithms.
+- Ensuring only authorized users with decryption keys can access the original data.
+- Preventing data misuse even if a security breach occurs.
+
+Modern SQL databases support various encryption techniques, each catering to specific use cases and different levels of protection.
+
+---
+
+## Types of SQL Data Encryption
+
+### A. Transparent Data Encryption (TDE)
+
+Transparent Data Encryption (TDE) encrypts the entire database, including the data and log files stored at rest. This process runs seamlessly in the background without affecting user applications.
+
+- Provides a transparent layer of security over the database with no significant changes required to the database schema.
+- Operates at the file level, encrypting the database files stored on disk.
+- Encryption and decryption occur automatically when data is read from or written to the database.
+- TDE uses a **symmetric key** to secure the database.
+
+#### 1. Demo Table Setup
+
+```sql
+CREATE TABLE Student (
+   StudentID INT PRIMARY KEY,
+   StudentName VARCHAR(30) NOT NULL,
+   RollNumber VARCHAR(10) NOT NULL
+);
+
+INSERT INTO Student VALUES
+(1, 'John', '1234'),
+(2, 'Michael', '4321'),
+(3, 'Emily', '4554'),
+(4, 'Sophia', '7896');
+
+<img
+  src="https://github.com/varshini158/LGP-pics/blob/main/Screenshot%202026-06-13%20131216.png?raw=true"
+  alt="Diagram"
+  style={{
+    width: "60%",
+    display: "block",
+    margin: "auto"
+  }}
+/>
+```
+
+
+
+#### 2. Step-by-Step Implementation
+
+##### a. Create a Database Master Key
+
+The master key secures the encryption hierarchy:
+
+```sql
+USE dba;
+GO
+CREATE MASTER KEY ENCRYPTION BY PASSWORD = 'ABC@123';
+GO
+```
+
+##### b. Create a Certificate
+
+A certificate is used to protect the encryption keys:
+
+```sql
+USE dba;
+GO
+CREATE CERTIFICATE TDE_Certificate
+     WITH SUBJECT = 'Certificate for TDE';
+GO
+```
+
+##### c. Create an Encryption Key
+
+Define the database encryption key using a specific algorithm:
+
+```sql
+USE dba;
+GO
+CREATE DATABASE ENCRYPTION KEY
+WITH ALGORITHM = AES_256
+ENCRYPTION BY SERVER CERTIFICATE TDE_Certificate;
+```
+
+##### d. Enable Encryption
+
+Configure the database to enable encryption:
+
+```sql
+ALTER DATABASE dba
+SET ENCRYPTION ON;
+```
+<img
+
+src="https://github.com/varshini158/LGP-pics/blob/main/Screenshot%202026-06-13%20131224.png?raw=true"
+  alt="Diagram"
+  style={{
+    width: "60%",
+    display: "block",
+    margin: "auto"
+  }}
+/>
+
+
+### B. Column-Level Encryption (CLE)
+
+This method involves encrypting specific columns within a table rather than the whole table or the database. This method allows organizations to selectively secure their data.
+
+- Useful while dealing with databases that store a combination of both sensitive and non-sensitive data.
+- Also operates at the file level, encrypting the database files on disk.
+- Uses an **asymmetric key** for data encryption.
+
+#### 1. Demo Table Setup
+
+```sql
+CREATE TABLE Student (
+   StudentID INT PRIMARY KEY,
+   StudentName VARCHAR(30) NOT NULL,
+   RollNumber VARCHAR(10) NOT NULL
+);
+
+INSERT INTO Student VALUES
+(10, 'James', '1234'),
+(20, 'Olivia', '4321'),
+(30, 'William', '4554'),
+(40, 'Emma', '7896');
+```
+
+<img
+
+src="https://github.com/varshini158/LGP-pics/blob/main/Screenshot%202026-06-13%20131233.png?raw=true"
+  alt="Diagram"
+  style={{
+    width: "60%",
+    display: "block",
+    margin: "auto"
+  }}
+/>
+
+
+#### 2. Step-by-Step Implementation
+
+##### a. Create a Database Master Key
+
+```sql
+USE Student;
+GO
+CREATE MASTER KEY ENCRYPTION BY PASSWORD = '123@4321';
+```
+
+##### b. Create a Self-Signed Certificate
+
+```sql
+USE Student;
+GO
+CREATE CERTIFICATE Certificate_test WITH SUBJECT = 'Protect my data';
+GO
+```
+
+##### c. Configure a Symmetric Key
+
+```sql
+CREATE SYMMETRIC KEY SymKey_test
+WITH ALGORITHM = AES_256
+ENCRYPTION BY CERTIFICATE Certificate_test;
+```
+
+##### d. Encrypt Specific Columns
+
+```sql
+ALTER TABLE Student
+ADD RollNumber_encrypt varbinary(MAX);
+```
+
+The `RollNumber_Encrypted` column will now contain encrypted values, rendering them unreadable to unauthorized users.
+
+—
+
+<img
+
+src="https://github.com/varshini158/LGP-pics/blob/main/Screenshot%202026-06-13%20131241.png?raw=true"
+  alt="Diagram"
+  style={{
+    width: "60%",
+    display: "block",
+    margin: "auto"
+  }}
+/>
+
+
+
+## Benefits of SQL Data Encryption
+
+- **Data Protection:** Ensures sensitive data remains secure from unauthorized access.
+- **Enhanced Security:** Reduces the risk of data breaches and leaks.
+- **Data Integrity:** Maintains the accuracy and consistency of sensitive data.
+- **Selective Encryption:** Allows encrypting only critical data, optimizing performance.
+- **Compliance:** Meets regulatory requirements for data protection, such as GDPR or HIPAA.
+```
+
+

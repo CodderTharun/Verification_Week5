@@ -446,7 +446,7 @@ items: [
       { label: "Week 2", link: "/it/week-2/dbms" },
       { label: "Week 3", link: "/it/week-3/dbms" },
       { label: "Week 4", link: "/it/week-4/dbms" },
-      //{ label: "Week 5", link: "/it/week-1/dbms" },
+      { label: "Week 5", link: "/it/week-5/dbms" },
     ],
   },  
    {
