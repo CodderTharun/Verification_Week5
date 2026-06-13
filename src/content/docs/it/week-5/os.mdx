@@ -1,66 +1,177 @@
 ---
-title: OS - Week 5
-description: Security and Advanced Topics
+title: OS 
+---
+# Secondary Storage Management
+
+## Magnetic Disks
+
+Each disk platter has a flat circular shape like a CD as shown in the figure below. The two surfaces of a platter are covered with a magnetic material. We store information by recording it magnetically on the platters. A Read-write head flies just above each surface of every platter. The heads are attached to a disk arm that moves all the heads as a unit. The surface of a platter is logically divided into circular tracks which are subdivided into sectors. When the disk is in use, a drive motor spins it at high speed. Most drivers rotate 60 to 200 times per second.
+
+Disk speed has two parts:
+- **Transfer rate** is the rate at which data flow between the drive and the computer.
+- **Positioning time (random-access time)** consists of the time necessary to move the disk arm to the desired cylinder, called the **seek time** and the time necessary for the desired sector to rotate and come under read-write head is called the **rotational latency**.
+
+A disk can be removable, allowing different disks to be mounted as needed. **Ex: floppy disks.**
+
+A disk drive is attached to a computer by a set of wires called an **I/O bus**. Several kinds of buses are available, including **Enhanced Integrated Drive Electronics (EIDE)**, **Advanced Technology Attachment (ATA)**, **Serial ATA (SATA)**, **Universal serial Bus (USB)**, **Fiber Channel (FC)** and **Small Computer System Interface (SCSI)** buses.
+
+The data transfers on a bus are carried out by special electronic processors called **controllers**. The **host controller** is the controller at the computer end of the bus. A **disk controller** is built into each disk drive. To perform disk I/O operations, the computer places a command into the host controller using memory-mapped I/O ports.
+
+<div style={{ textAlign: "center" }}><img src="Os5.1.png" alt="Magnetic Disk Structure" /></div>
+
 ---
 
+## Disk Scheduling
 
+Disk access time has two major components:
 
-## Security
+- **Seek Time:** It is the time taken by the disk arm to move the read-write head to the required cylinder that contains the desired sector.
+- **Rotational Latency:** It is the additional time for the disk to rotate the desired sector to the disk head.
+- **Disk Bandwidth:** It is the total number of bytes transferred, divided by the total time between the first request for service and the completion of last Transfer.
 
-OS provides security mechanisms to protect resources.
+Whenever a process needs I/O from the disk, it issues a system call to the operating system. If the desired disk drives are available, the request can be serviced immediately. If the driver is busy, requests will be placed in the queue. When one request is completed, the OS chooses another pending request to service next. Several disk scheduling are used for this purpose.
 
-### Access Control
+### A. FCFS Scheduling
 
-- **Authentication** - Verify user identity
-- **Authorization** - Determine permissions
-- **Encryption** - Protect sensitive data
-- **Audit Trails** - Track access and changes
+- Simplest form of disk scheduling.
+- Generally doesn't provide fastest service.
 
-### User and Group Management
+**For example:** A disk queue with requests for I/O to blocks on cylinders **98, 183, 37, 122, 14, 124, 65, 67** and disk head is initially at cylinder **53**. It will first move from 53 to 98, then to 183, 37, 122, 14, 124, 65 and 67 as shown in below figure for a **total head movement of 640 cylinders**.
 
-- **Users** - Individual accounts
-- **Groups** - Collection of users
-- **Permissions** - Read, Write, Execute
+<div style={{ textAlign: "center" }}><img src="Os5.2.png" alt="FCFS Scheduling Diagram" /></div>
 
-### Process Security
+### B. SSTF Scheduling (Short-Seek-Time-First)
 
-- **Privilege Separation** - Minimum privilege principle
-- **Sandboxing** - Isolated execution environment
-- **Stack Overflow Protection** - Prevent buffer overflows
+- SSTF assumes that it is better to service all the requests close to the current head position before moving the head away to service other requests.
+- SSTF chooses the pending request closest to the current head position.
 
-## Advanced Topics
+For the queue **98, 183, 37, 122, 14, 124, 65, 67** with head position = **53**. Closest request to the initial head position is **65**. Once we are at cylinder 65 the next request served is 67, next is 37 and so on as shown in below figure. This scheduling results in a **total head movement of only 236 cylinders**.
 
-### Virtualization
+**SSTF may cause starvation of some processes.**
 
-- Virtual Machines
-- Containers
-- Hypervisors
+<div style={{ textAlign: "center" }}><img src="Os5.3.png" alt="SSTF Scheduling Diagram" /></div>
 
-### Cloud Computing
+### C. SCAN Scheduling (Elevator algorithm) *(end points are not considered)*
 
-- Infrastructure as a Service (IaaS)
-- Platform as a Service (PaaS)
-- Software as a Service (SaaS)
+- In SCAN algorithm, the disk arm starts at one end of the disk and moves toward the other end, servicing requests as it reaches each cylinder, until it gets to other end of the disk. At the other end, the direction of head movement is reversed and servicing continues.
+- Head continuously scans back and forth across the disk.
 
-### Real-Time Systems
+Consider requests **98, 183, 37, 122, 14, 124, 65 and 67**, head position = **53**. For this algorithm we need to know the direction of head movement. If the disk arm is moving towards 0, the head will service 37 and then 14. At cylinder 0, the arm will reverse and move towards the other end servicing the requests at 65, 67, 98, 122, 124 and 183 as shown in below figure. This method results in a **total head movement of only 208 cylinders**.
 
-- Time-critical operations
-- Hard and soft deadlines
-- Real-time scheduling
+<div style={{ textAlign: "center" }}><img src="Os5.4.png" alt="SCAN Scheduling Diagram" /></div>
 
-### This Week
+### D. C-SCAN Scheduling *(end points are considered)*
 
-- OS security mechanisms
-- Permission models
-- Malware and protection
-- System hardening
-- Monitoring and logging
-- Performance optimization
-- Future OS trends
+**Circular SCAN (C-SCAN) Scheduling** is a variant of SCAN designed to provide a more uniform wait time.
 
-### Practice
+- C-SCAN moves the head from one end of the disk to the other, servicing requests along the way. When the head reaches the other end, it immediately returns to the beginning of the disk, without servicing any requests on the return trip as shown in below figure.
+- The C-SCAN scheduling algorithm essentially treats the cylinders as a circular list that wraps around from the final cylinder to the first one.
 
-- Configure security settings
-- Manage permissions
-- Set up access controls
-- Monitor system activity
+This scheduling method results in a **total head movement of only 382 cylinders**.
+
+<div style={{ textAlign: "center" }}><img src="os5.5.png" alt="C-SCAN Scheduling Diagram" /></div>
+
+### E. LOOK Scheduling
+
+- In this disk arm does not move across the full width of the disk.
+- The arm goes only as far as the final request in each direction. Then it reverses direction immediately, without going all the way to the end of the disk.
+- Version of SCAN and C-SCAN that follows this pattern are called **LOOK** and **C-LOOK Scheduling** because they look for a request before continuing to move in a given direction as shown in below figure.
+
+This scheduling method results in a **total head movement of only 299 cylinders**.
+
+<div style={{ textAlign: "center" }}><img src="Os5.6.png" alt="LOOK Scheduling Diagram" /></div>
+
+### F. C-LOOK Scheduling *(without servicing while returning)*
+
+- Version of C-SCAN.
+- Arm only goes as far as the last request in each direction, then reverses direction immediately, without first going all the way to the end of the disk.
+
+This scheduling method results in a **total head movement of only 322 cylinders**.
+
+<div style={{ textAlign: "center" }}><img src="Os5.7.png" alt="C-LOOK Scheduling Diagram" /></div>
+
+---
+
+## Disk Management
+
+### A. Disk Formatting
+
+A new magnetic disc is a blank slate, before a disk can store data, it must be divided into sectors that the disk controllers can read and write. This process is called **Low level formatting** or **Physical formatting**.
+
+Low–level formatting fills the disk with a special data structure for each sector. It consists of a **header**, **data area** and a **trailer**. The header and trailer contain information used by the disk controller, such as a sector number and an **error correcting code (ECC)**.
+
+To use a disk to hold files, the OS needs to record its own data structures on the disk. Two steps involved in this process are:
+
+#### 1. Partition
+
+The disks are partitioned into one or more groups of cylinders.
+
+#### 2. Logical Formatting
+
+In this step, the OS stores the initial file-system data structure onto the disk.
+
+To increase efficiency, most file systems group the blocks together into larger chunks called **clusters**.
+
+### B. Boot Block
+
+- Initial bootstrap program is required for a computer to start running. It initializes the system and then starts the OS.
+- Bootstrap program finds the OS kernel on disk, loads that kernel into memory and jumps to an initial address to begin the OS execution.
+- It is stored in **Read Only Memory (ROM)** but the problem is that changing this bootstrap code requires changing the ROM hardware chips. So most systems store a tiny bootstrap loader program in the boot ROM whose job is to bring in a full bootstrap program from disk.
+- The full bootstrap program is stored in the **boot blocks** at a fixed location on the disk. A disk that has a boot partition is called a **Boot disk** or **System disk**.
+
+**For example:** The boot process in Windows 2000 system places its boot code in the first sector on the hard disk and it is termed as **master boot record (MBR)**. Windows 2000 allows a hard disk to be divided into one or more partitions; one partition is the **boot partition** and it contains the operating system and device drivers. The other partition contains a table listing the partitions for the hard disk and a flag indicating which partition the system is to be booted from. Once the system identifies the boot partition, it reads the first sector from that partition which is called the **boot sector** and continues with the remainder of the boot process, which includes loading the various subsystems and system services.
+
+### C. Bad Blocks
+
+Because disks have moving parts and small tolerances, they are prone to failures. Failure may affect a complete disk or it may affect one or two sectors. Most disks even come from factories with bad blocks.
+
+On simple disks, such as some disks with IDE controllers, bad blocks are handled manually. For instance, the MS-DOS **format** command performs logical formatting and, as a part of the process, scans the disk to find bad blocks. If format finds a bad block, it writes a special value into the corresponding FAT entry to tell the allocation routines not to use that block. If blocks go bad during normal operation, a special program such as **chkdsk** must be run manually to search for the bad blocks and to lock them away as before. Data that resided on the bad blocks usually are lost.
+
+More sophisticated disks, such as the SCSI disks used in high-end PCs and most workstations and servers, are smarter about bad-block recovery. The controller maintains a list of bad blocks on the disk. The list is initialized during the low-level formatting at the factory and is updated over the life of the disk. The controller can be told to replace each bad sector logically with one of the spare sectors. This scheme is known as **Sector sparing** or **Forwarding**.
+
+As an alternative to sector sparing, some controllers can be instructed to replace a bad block by **sector slipping**. For example, Suppose that logical block 17 becomes defective and the first available spare follows sector 202. Then, sector slipping remaps all the sectors from 17 to 202, moving them all down one spot. That is, sector 202 is copied into the spare, then sector 201 into 202, and then 200 into 201, and so on, until sector 18 is copied into sector 19. Slipping the sectors in this way frees up the space of sector 18, so sector 17 can be mapped to it.
+
+---
+
+## System Protection
+
+The processes in an operating system must be protected from one another's activities. To provide such protection, we can use various mechanisms to ensure that only processes that have gained proper authorization from the operating system can operate on the files, memory segments, CPU, and other resources of a system.
+
+**Protection** refers to a mechanism for controlling the access of programs, processes, or users to the resources defined by a computer system.
+
+### A. Goals of Protection
+
+- Prevention of mischievous, intentional violation of an access restriction by a user.
+- Ensures that each program component in a system uses system resources according to stated policies.
+- Protection can improve reliability by detecting latent errors at the interfaces between component subsystems.
+- A protection-oriented system provides means to distinguish between authorized and unauthorized usage.
+- The role of protection in a computer system is to provide a mechanism for the enforcement of the policies governing resource use.
+- **Mechanisms** determine how something will be done and **policies** decide what will be done.
+
+### B. Principles of Protection
+
+- The guiding principle for protection is the **Principle of Least Privilege**. It dictates that programs, users and even system be given just enough privileges to perform their tasks.
+- Principle of least privilege implements programs, system calls in such a way that failure of a component does the minimum damage.
+- It provides mechanisms to enable privileges when they are needed and to disable them when they are not needed.
+- Managing users with the principle of least privilege entails creating a separate account for each user, with just the privileges that the user needs. An operator who needs to mount tapes and backup files on the system has access to just those commands and files needed to accomplish the job. Some systems implement **role-based access control (RBAC)** to provide this functionality.
+
+### C. Domain of Protection
+
+- A computer system is a collection of processes and objects such as **hardware objects** like CPU, memory segments, printers, disks, and tape drives and **software objects** like files, programs, and semaphores.
+- The operations that are possible may depend on the object. A process should be allowed to access only those resources for which it has authorization.
+- At any time, a process should be able to access only those resources that it currently requires to complete its task. This is referred to as the **Need-to-Know principle**. It limits the amount of damage caused by faulty processes.
+
+### D. Access Matrix
+
+- The model of protection can be viewed abstractly as a matrix, called an **access matrix**.
+- The rows of the access matrix represent **domains**, and the columns represent **objects**. Each entry in the matrix consists of a set of access rights.
+- The entry **access(i,j)** defines the set of operations that a process executing in domain **Di** can invoke on object **Oj**.
+
+**For Example**, consider the access matrix shown in below figure. The access matrix consists of four domains, four objects, three files and one printer. The summary of access matrix is as follows:
+
+- Process in domain **D1** can read file F1 and file F3.
+- Process in domain **D2** can only use printer.
+- Process in domain **D3** can read file F2 and execute file F3.
+- Process in domain **D4** can read and write file F1 and file F3.
+
+<div style={{ textAlign: "center" }}><img src="os5.8.png" alt="Access Matrix Diagram" /></div>
