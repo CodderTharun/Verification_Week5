@@ -1,112 +1,804 @@
 ---
-title: IT Department - Week 4 Answer Keys
+title: IT Answer Keys
 description: Solutions and answer keys for IT Department Week 4 problems
 ---
 
-# IT Department - Week 4 Answer Keys
+### Question 1
 
-## Data Structures and Algorithms (DSA)
+**The dimensions of a lawn are in the ratio 4:1 and its area is 1/4 hectare. What is the length of the lawn?**
 
-### Problem Set 1: Graph Algorithms
-**Q1: Bellman-Ford Algorithm**
-```
-Answer: Finds shortest path with negative edges
-- Relaxes all edges V-1 times
-- Detects negative cycles
-- Time: O(VE)
-```
+- A) 25 m
+- B) 50 m
+- C) 100 m
+- D) 200 m
 
-**Q2: Floyd-Warshall Algorithm**
-```
-For k=1 to n:
-  For i=1 to n:
-    For j=1 to n:
-      dist[i][j] = min(dist[i][j], dist[i][k] + dist[k][j])
-```
+**Correct Answer:** C) 100 m
 
-## Computer Networks (CN)
+**Explanation:**  
+Let the length be 4x and breadth be x. Area = Length × Breadth = 4x × x = 4x².
 
-### Problem Set 1: Security Protocols
-**Q1: SSL/TLS Handshake**
-```
-Answer: 4-step process
-1. ClientHello
-2. ServerHello, Certificate, ServerKeyExchange
-3. ClientKeyExchange
-4. ChangeCipherSpec
+1 hectare = 10,000 m². Given area = 1/4 hectare = (1/4) × 10,000 = 2,500 m².
+
+```text
+4x² = 2,500
+x² = 625
+x = 25
 ```
 
-**Q2: Public Key Cryptography**
-```
-Answer: RSA encryption
-- Public key: (n, e)
-- Private key: (n, d)
-- Ciphertext = plaintext^e mod n
+Length = 4x = 4 × 25 = 100 m. Therefore, the length of the lawn is 100 m.
+
+---
+
+### Question 2
+
+**What is the area of the triangle whose sides are 84 m, 80 m and 52 m?**
+
+- A) 1620 sq.m
+- B) 2016 sq.m
+- C) 1818 sq.m
+- D) None of these
+
+**Correct Answer:** B) 2016 sq.m
+
+**Explanation:**  
+Using Heron's Formula:
+
+```text
+s = (a + b + c)/2 = (84 + 80 + 52)/2 = 108 m
+Area = √[s(s−a)(s−b)(s−c)] = √[108 × 24 × 28 × 56] = √4064256 = 2016 sq.m
 ```
 
-## Object-Oriented Programming (OOPS)
+Therefore, the area of the triangle is 2016 sq.m.
 
-### Problem Set 1: Advanced OOP
-**Q1: Factory Pattern**
-```
-Answer: Create objects without specifying exact classes
-- Factory method creates appropriate subclass
-- Loose coupling achieved
-```
+---
 
-**Q2: Strategy Pattern**
-```
-Answer: Define family of algorithms
-- Encapsulate each algorithm
-- Make them interchangeable
-```
+### Question 3
 
-## Operating Systems (OS)
+**Two poles 15 m and 30 m high stand upright in a playground. If their feet are 36 m apart, find the distance between their tops.**
 
-### Problem Set 1: File Systems
-**Q1: Inode Structure**
-```
-Inode contains:
-- File permissions
-- Owner information
-- Size and timestamps
-- Direct and indirect block pointers
-```
+- A) 41 m
+- B) 36 m
+- C) 39 m
+- D) None of these
 
-**Q2: File Allocation Methods**
-- Contiguous: Sequential blocks
-- Linked: Blocks linked with pointers
-- Indexed: Index block contains addresses
+**Correct Answer:** C) 39 m
 
-## Database Management Systems (DBMS)
+**Explanation:**  
+Height difference between the poles = 30 − 15 = 15 m. Distance between feet of poles = 36 m.
 
-### Problem Set 1: Query Optimization
-**Q1: Query Execution Plan**
-```
-Answer: Optimizer determines cost estimation
-- Considers different join orders
-- Estimates I/O operations
-- Chooses minimum cost plan
-```
+Using Pythagoras Theorem:
 
-**Q2: Index Selection**
-```
-Answer: Create indexes on:
-- Foreign keys
-- WHERE clause columns
-- JOIN columns
+```text
+Distance between tops = √(36² + 15²) = √(1296 + 225) = √1521 = 39 m
 ```
 
 ---
 
-## Advanced Concepts
+### Question 4
 
-| Topic | Key Points |
-|-------|-----------|
-| Graph Search | DFS for cycles, BFS for shortest path (unweighted) |
-| Encryption | RSA for key exchange, AES for data |
-| File I/O | Buffering reduces system calls |
-| Joins | Nested loop, sort-merge, hash join |
-| Query Plan | Cost-based optimization |
+**It takes 13.5 mL to paint the surface of a circular sheet of radius 17 cm. How much paint is required to paint a similar circular sheet with double the radius?**
 
-**Target:** Understand implementation details deeply
+- A) 27 mL
+- B) 40.5 mL
+- C) 54 mL
+- D) 108 mL
+
+**Correct Answer:** C) 54 mL
+
+**Explanation:**  
+Radius ratio = 1 : 2. Area of a circle is proportional to the square of its radius. Therefore, area ratio = 1² : 2² = 1 : 4. Hence, the larger circular sheet has 4 times the area of the smaller sheet.
+
+```text
+Paint required = 4 × 13.5 = 54 mL
+```
+
+---
+
+### Question 5
+
+**What is the radius of a circle whose area is equal to the sum of the areas of two circles whose radii are 20 cm and 21 cm?**
+
+- A) 29 cm
+- B) 41 cm
+- C) 30 cm
+- D) 35 cm
+
+**Correct Answer:** A) 29 cm
+
+**Explanation:**  
+Let the required radius be R.
+
+```text
+πR² = π(20²) + π(21²)
+πR² = π(400 + 441)
+R² = 841
+R = √841 = 29 cm
+```
+
+---
+
+### Question 6
+
+**The surface area of a cube is 864 cm². Find its volume.**
+
+- A) 1728 cm³
+- B) 144 cm³
+- C) 864 cm³
+- D) 1296 cm³
+
+**Correct Answer:** A) 1728 cm³
+
+**Explanation:**  
+
+```text
+Surface area of a cube = 6a²
+6a² = 864
+a² = 144
+a = 12 cm
+Volume = a³ = 12³ = 1728 cm³
+```
+
+---
+
+### Question 7
+
+**Find the length of the longest pole that can be placed in a room 30 m long, 24 m broad and 18 m high.**
+
+- A) 30√2 m
+- B) 36 m
+- C) 42 m
+- D) 48 m
+
+**Correct Answer:** A) 30√2 m
+
+**Explanation:**  
+The longest pole is the space diagonal of the room.
+
+```text
+d = √(l² + b² + h²) = √(30² + 24² + 18²) = √(900 + 576 + 324) = √1800 = 30√2 m
+```
+
+---
+
+### Question 8
+
+**A brick measures 20 cm × 10 cm × 7.5 cm. How many bricks will be required for a wall 20 m × 2 m × 0.75 m?**
+
+- A) 10000
+- B) 15000
+- C) 20000
+- D) 25000
+
+**Correct Answer:** C) 20000
+
+**Explanation:**  
+
+```text
+Volume of wall = 20 × 2 × 0.75 = 30 m³ = 30,000,000 cm³
+Volume of one brick = 20 × 10 × 7.5 = 1500 cm³
+Number of bricks = 30,000,000 / 1500 = 20,000
+```
+
+---
+
+### Question 9
+
+**A solid metallic cylinder of base radius 3 cm and height 5 cm is melted to make n solid cones of height 1 cm and base radius 1 mm. Find the value of n.**
+
+- A) 1350
+- B) 13500
+- C) 13050
+- D) 15000
+
+**Correct Answer:** B) 13500
+
+**Explanation:**  
+
+```text
+Volume of cylinder = πr²h = π × 3² × 5 = 45π cm³
+Radius of cone = 1 mm = 0.1 cm
+Volume of one cone = (1/3)πr²h = (1/3)π × (0.1)² × 1 = (1/300)π cm³
+n = 45π / (1/300)π = 45 × 300 = 13,500
+```
+
+---
+
+### Question 10
+
+**The radius of an iron rod is decreased to one-fourth. If its volume remains constant, the length will become:**
+
+- A) 2 times
+- B) 8 times
+- C) 4 times
+- D) 16 times
+
+**Correct Answer:** D) 16 times
+
+**Explanation:**  
+An iron rod is cylindrical. Volume of cylinder = πr²h. Let the original radius = r and length = h. New radius = r/4 and new length = H.
+
+```text
+πr²h = π(r/4)²H
+r²h = (r²/16)H
+H = 16h
+```
+
+Therefore, the length becomes 16 times the original length.
+
+---
+
+### Question 11
+
+**Which statement correctly explains why JWT is preferred over Sessions in modern REST APIs?**
+
+- A) JWT requires server-side session storage for every user
+- B) JWT stores user state on the server, reducing network traffic
+- C) JWT supports stateless authentication and scales easily across multiple servers
+- D) JWT consumes less bandwidth than Session IDs
+
+**Correct Answer:** C) JWT supports stateless authentication and scales easily across multiple servers
+
+**Explanation:**  
+REST APIs are stateless by nature. JWT stores authentication information on the client side, eliminating the need for server-side session storage and improving scalability.
+
+---
+
+### Question 12
+
+**A client sends the following request without authentication credentials: GET /api/students/101. Which status code should the server return if authentication is required?**
+
+- A) 400 Bad Request
+- B) 401 Unauthorized
+- C) 403 Forbidden
+- D) 404 Not Found
+
+**Correct Answer:** B) 401 Unauthorized
+
+**Explanation:**  
+401 Unauthorized indicates that the request lacks valid authentication credentials.
+
+---
+
+### Question 13
+
+**Which HTTP method should be used to update an existing Todo item in a REST API?**
+
+- A) POST
+- B) GET
+- C) PUT
+- D) PATCH
+
+**Correct Answer:** C) PUT
+
+**Explanation:**  
+PUT is commonly used to update or replace an existing resource. In the syllabus, updating a Todo uses `PUT /api/todos/{id}`.
+
+---
+
+### Question 14
+
+**Which component of an HTTP request specifies the format of data being sent to the server?**
+
+- A) Authorization
+- B) Accept
+- C) URL
+- D) Content-Type
+
+**Correct Answer:** D) Content-Type
+
+**Explanation:**  
+The Content-Type header tells the server the format of the request body, such as application/json.
+
+---
+
+### Question 15
+
+**Which sequence correctly represents the JWT Authentication Flow?**
+
+- A) Login → Session Creation → Database Access → JWT Generation
+- B) Login → JWT Generation → Client Stores JWT → Client Sends JWT in Future Requests → Server Validates JWT
+- C) Login → Database Access → Session ID Generation → JWT Validation
+- D) Login → Authorization → Token Deletion → Response
+
+**Correct Answer:** B) Login → JWT Generation → Client Stores JWT → Client Sends JWT in Future Requests → Server Validates JWT
+
+**Explanation:**  
+This is the standard JWT authentication process used in modern web applications.
+
+---
+
+### Question 16
+
+**Which of the following HTTP status codes indicates that the client is authenticated but does not have permission to access the requested resource?**
+
+- A) 401 Unauthorized
+- B) 403 Forbidden
+- C) 404 Not Found
+- D) 500 Internal Server Error
+
+**Correct Answer:** B) 403 Forbidden
+
+**Explanation:**  
+403 Forbidden means the user is authenticated but lacks sufficient permissions to access the resource.
+
+---
+
+### Question 17
+
+**Consider the following CRUD operations. Which mapping is CORRECT according to REST API conventions?**
+
+- A) Create → GET, Read → POST, Update → DELETE, Delete → PUT
+- B) Create → POST, Read → GET, Update → PUT, Delete → DELETE
+- C) Create → PUT, Read → POST, Update → GET, Delete → DELETE
+- D) Create → POST, Read → DELETE, Update → GET, Delete → PUT
+
+**Correct Answer:** B) Create → POST, Read → GET, Update → PUT, Delete → DELETE
+
+**Explanation:**  
+This is the standard CRUD-to-HTTP-method mapping followed by REST APIs and commonly asked in interviews.
+
+---
+
+### Question 18
+
+**In Scikit-Learn, what is the purpose of the random_state parameter in train_test_split()?**
+
+- A) Improves model accuracy
+- B) Ensures reproducible dataset splitting
+- C) Reduces overfitting
+- D) Performs feature scaling
+
+**Correct Answer:** B) Ensures reproducible dataset splitting
+
+**Explanation:**  
+random_state fixes the random seed so the train-test split remains the same every time the code is executed.
+
+---
+
+### Question 19
+
+**Which encoding method is generally preferred for categorical variables with no natural ordering?**
+
+- A) Label Encoding
+- B) Ordinal Encoding
+- C) One-Hot Encoding
+- D) Binary Encoding
+
+**Correct Answer:** C) One-Hot Encoding
+
+**Explanation:**  
+One-Hot Encoding creates separate binary columns for each category and avoids introducing false ordinal relationships.
+
+---
+
+### Question 20
+
+**Which Scikit-Learn method is responsible for training a Logistic Regression model?**
+
+- A) predict()
+- B) score()
+- C) fit()
+- D) transform()
+
+**Correct Answer:** C) fit()
+
+**Explanation:**  
+The fit() method trains the model by learning patterns from the training data.
+
+---
+
+### Question 21
+
+**What will be the shape of the output in the following PyTorch code?**
+
+```python
+a = torch.tensor([[1,2,3], [4,5,6]])
+result = torch.matmul(a, a.T)
+```
+
+- A) (2,3)
+- B) (3,2)
+- C) (2,2)
+- D) (3,3)
+
+**Correct Answer:** C) (2,2)
+
+**Explanation:**  
+Matrix multiplication of a tensor with shape (2,3) and its transpose with shape (3,2) produces an output of shape (2,2).
+
+---
+
+### Question 22
+
+**Which PyTorch feature automatically computes gradients during backpropagation?**
+
+- A) Dataset
+- B) CUDA
+- C) Autograd
+- D) DataLoader
+
+**Correct Answer:** C) Autograd
+
+**Explanation:**  
+Autograd automatically calculates gradients required for training neural networks using backpropagation.
+
+---
+
+### Question 23
+
+**In TensorFlow/Keras, which activation function is typically used in the output layer of a multi-class classification problem?**
+
+- A) ReLU
+- B) Sigmoid
+- C) Softmax
+- D) Tanh
+
+**Correct Answer:** C) Softmax
+
+**Explanation:**  
+Softmax converts output values into probabilities whose sum equals 1, making it suitable for multi-class classification.
+
+---
+
+### Question 24
+
+**Which statement is TRUE regarding Scikit-Learn and PyTorch?**
+
+- A) Scikit-Learn provides better GPU support than PyTorch
+- B) PyTorch is mainly designed for traditional regression tasks
+- C) PyTorch supports automatic differentiation through Autograd
+- D) Scikit-Learn is primarily used for deep CNNs and Transformers
+
+**Correct Answer:** C) PyTorch supports automatic differentiation through Autograd
+
+**Explanation:**  
+Autograd is a core PyTorch feature that automatically computes gradients and simplifies neural network training.
+
+---
+
+### Question 25
+
+**What does the UNION operator do in SQL?**
+
+- A) Deletes duplicate rows from a table
+- B) Combines results of multiple SELECT queries and removes duplicates
+- C) Updates records in a table
+- D) Sorts data in ascending order
+
+**Correct Answer:** B) Combines results of multiple SELECT queries and removes duplicates
+
+**Explanation:**  
+UNION combines the results of multiple SELECT queries and keeps only unique rows by removing duplicate records from the final result set.
+
+---
+
+### Question 26
+
+**Which operator keeps duplicate rows in the result?**
+
+- A) UNION
+- B) DISTINCT
+- C) UNION ALL
+- D) GROUP BY
+
+**Correct Answer:** C) UNION ALL
+
+**Explanation:**  
+UNION ALL includes all rows from the combined queries, including duplicate records. Unlike UNION, it does not remove duplicates.
+
+---
+
+### Question 27
+
+**Why is UNION ALL faster than UNION?**
+
+- A) It uses indexing
+- B) It skips duplicate removal
+- C) It sorts data automatically
+- D) It joins tables
+
+**Correct Answer:** B) It skips duplicate removal
+
+**Explanation:**  
+UNION ALL does not perform duplicate checking or removal. Since it avoids this extra processing, it generally executes faster than UNION.
+
+---
+
+### Question 28
+
+**What happens when duplicate rows are present in both queries using UNION?**
+
+- A) All duplicates are displayed
+- B) Only one copy of duplicate is shown
+- C) Duplicates are deleted from original tables
+- D) Query throws an error
+
+**Correct Answer:** B) Only one copy of duplicate is shown
+
+**Explanation:**  
+UNION returns only unique records. If the same row exists in both query results, it appears only once in the final output.
+
+---
+
+### Question 29
+
+**Which condition must be satisfied when using UNION or UNION ALL?**
+
+- A) Tables must have the same name
+- B) Columns must have the same number and compatible data types
+- C) Tables must have primary keys
+- D) Queries must use WHERE clause
+
+**Correct Answer:** B) Columns must have the same number and compatible data types
+
+**Explanation:**  
+For UNION or UNION ALL to work, both queries must return the same number of columns, and the corresponding columns must have compatible data types.
+
+---
+
+### Question 30
+
+**Consider the following queries:**
+
+```sql
+SELECT name FROM Students
+UNION
+SELECT name FROM Alumni;
+```
+
+**If both tables contain the name "Rahul" 3 times each, how many times will "Rahul" appear in the result?**
+
+- A) 6
+- B) 3
+- C) 1
+- D) 0
+
+**Correct Answer:** C) 1
+
+**Explanation:**  
+Since UNION removes duplicate values, the name "Rahul" will appear only once in the final result, regardless of how many times it appears in the source tables.
+
+---
+
+### Question 31
+
+**Which of the following scenarios best justifies using UNION instead of UNION ALL?**
+
+- A) When combining large datasets where duplicates are acceptable
+- B) When performance is the highest priority
+- C) When generating a report that must not contain duplicate records
+- D) When combining data from a single table
+
+**Correct Answer:** C) When generating a report that must not contain duplicate records
+
+**Explanation:**  
+UNION is preferred when the final result must contain only unique records, such as reports, dashboards, and analytical summaries where duplicates are undesirable.
+
+---
+
+### Question 32
+
+**Which file attribute uniquely identifies a file within the file system?**
+
+- A) Name
+- B) Type
+- C) Identifier
+- D) Size
+
+**Correct Answer:** C) Identifier
+
+**Explanation:**  
+The Identifier is a unique tag (usually a number) used by the operating system to identify a file internally. Unlike the file name, it is not human-readable.
+
+---
+
+### Question 33
+
+**Which file operation removes the contents of a file but keeps its attributes unchanged?**
+
+- A) Delete
+- B) Truncate
+- C) Read
+- D) Write
+
+**Correct Answer:** B) Truncate
+
+**Explanation:**  
+Truncating a file erases its contents while preserving attributes such as name, permissions, and location. Only the file length changes.
+
+---
+
+### Question 34
+
+**Which file access method allows records to be read or written in any order?**
+
+- A) Sequential Access
+- B) Indexed Access
+- C) Direct Access
+- D) Linked Access
+
+**Correct Answer:** C) Direct Access
+
+**Explanation:**  
+Direct access allows a program to access any block or record directly without reading preceding records, making it suitable for large databases and reservation systems.
+
+---
+
+### Question 35
+
+**What is the main disadvantage of a single-level directory structure?**
+
+- A) Supports file sharing
+- B) Requires unique file names for all users
+- C) Allows subdirectories
+- D) Uses path names
+
+**Correct Answer:** B) Requires unique file names for all users
+
+**Explanation:**  
+In a single-level directory, all files are stored in one directory. Therefore, every file must have a unique name, which becomes difficult when many users share the system.
+
+---
+
+### Question 36
+
+**Which protocol is primarily used in Linux/Unix systems for sharing files over a network?**
+
+- A) SMB
+- B) FTP
+- C) NFS
+- D) HTTP
+
+**Correct Answer:** C) NFS
+
+**Explanation:**  
+Network File System (NFS) is a distributed file-sharing protocol mainly used in Linux and Unix systems, allowing remote files to be accessed as if they were local.
+
+---
+
+### Question 37
+
+**In an acyclic graph directory structure, when can a shared file be safely deleted using reference counting?**
+
+- A) When any user deletes it
+- B) When the file size becomes zero
+- C) When the reference count becomes zero
+- D) When the directory is empty
+
+**Correct Answer:** C) When the reference count becomes zero
+
+**Explanation:**  
+In an acyclic graph directory, a file may have multiple references. The file can be safely deleted only when all references are removed and the reference count becomes zero, ensuring no dangling links remain.
+
+---
+
+### Question 38
+
+**Which file allocation method supports direct access and eliminates external fragmentation, but introduces additional pointer overhead through an index block?**
+
+- A) Contiguous Allocation
+- B) Linked Allocation
+- C) Indexed Allocation
+- D) Bitmap Allocation
+
+**Correct Answer:** C) Indexed Allocation
+
+**Explanation:**  
+Indexed Allocation uses a separate index block containing pointers to all file blocks. It supports direct access and avoids external fragmentation, but requires extra storage for the index block and pointers.
+
+---
+
+### Question 39
+
+**Session Layer: In the OSI model, the Session Layer uses a token mechanism for dialog management. Which communication mode specifically requires this token?**
+
+- A) Full-duplex
+- B) Half-duplex
+- C) Simplex
+- D) Multiplexed duplex
+
+**Correct Answer:** B) Half-duplex
+
+**Explanation:**  
+The token controls which side may transmit in half-duplex. Full-duplex allows simultaneous transmission and needs no token.
+
+---
+
+### Question 40
+
+**Session Layer Protocols: What is the critical security weakness of PAP (Password Authentication Protocol)?**
+
+- A) It requires a three-way handshake
+- B) It sends credentials in plaintext
+- C) It only supports IPv6
+- D) It cannot authenticate over PPP
+
+**Correct Answer:** B) It sends credentials in plaintext
+
+**Explanation:**  
+PAP transmits username/password as plaintext, making it trivially interceptable.
+
+---
+
+### Question 41
+
+**Presentation Layer: A file of 800 KB is compressed to 200 KB. What is the compression ratio?**
+
+- A) 0.25
+- B) 4
+- C) 200
+- D) 600
+
+**Correct Answer:** B) 4
+
+**Explanation:**  
+
+```text
+Ratio = 800 ÷ 200 = 4
+```
+
+The file is 4× smaller than the original.
+
+---
+
+### Question 42
+
+**HTTP Methods: DELETE /users/42 is called three times. The resource is deleted on the first call; the next two return 404. Which property does DELETE satisfy?**
+
+- A) Safe and idempotent
+- B) Safe only
+- C) Idempotent only
+- D) Neither
+
+**Correct Answer:** C) Idempotent only
+
+**Explanation:**  
+Idempotent because the end state is the same after one or many calls. Not safe because it does modify server state.
+
+---
+
+### Question 43
+
+**HTTPS / TLS: Why is a symmetric session key used for bulk data encryption instead of continuing with asymmetric encryption after the TLS handshake?**
+
+- A) Symmetric uses a public/private key pair which is more secure
+- B) Asymmetric encryption is computationally expensive; symmetric is much faster
+- C) The session key cannot be decrypted by the private key
+- D) Asymmetric only works for authentication
+
+**Correct Answer:** B) Asymmetric encryption is slow and impractical for large data volumes. It's used only to securely exchange the session key.
+
+**Explanation:**  
+Asymmetric encryption is slow and impractical for large data volumes. It's used only to securely exchange the session key.
+
+---
+
+### Question 44
+
+**FTP: Why does Active FTP cause firewall problems, and how does Passive FTP solve it?**
+
+- A) Active uses Port 21 for data; Passive uses Port 20
+- B) In Active FTP the server initiates the data channel back to the client, which client-side firewalls block; Passive FTP has the client initiate both channels
+- C) Active FTP requires a VPN
+- D) Active FTP encrypts the command channel
+
+**Correct Answer:** B) In Active FTP the server initiates the data channel back to the client, which client-side firewalls block; Passive FTP has the client initiate both channels.
+
+**Explanation:**  
+Firewalls block unsolicited inbound connections. Passive FTP sidesteps this by having the client initiate all connections outward.
+
+---
+
+### Question 45
+
+**DNS: A DNS resolver queries a Root Server for www.example.com and receives a referral to the .com TLD server. What type of query is this?**
+
+- A) Recursive query
+- B) Iterative query
+- C) Non-recursive query
+- D) Inverse query
+
+**Correct Answer:** B) Iterative query
+
+**Explanation:**  
+In an iterative query, each server returns the best referral it has. The resolver follows each referral itself until it reaches the authoritative nameserver.

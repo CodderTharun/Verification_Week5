@@ -1,108 +1,597 @@
 ---
-title: ECE Department - Week 4 Answer Keys
+title: ECE Answer Keys
 description: Solutions and answer keys for ECE Department Week 4 problems
 ---
 
-# ECE Department - Week 4 Answer Keys
+### Question 1
 
-## Digital Logic
+**The below signal is: x(t) = sin(20t) + cos(30t)**
 
-**Q1: Register File Design**
-```
-Address decoder selects register
-Data in/out multiplexing
-Control signals: Read Enable, Write Enable
-Timing: Address setup → data valid
-```
+- A) Periodic with T = π/10
+- B) Periodic with T = π/5
+- C) Periodic with T = 2π/5
+- D) Non-periodic
 
-**Q2: Memory Interfacing**
-```
-Address bus: Selects memory location
-Data bus: Transfers data
-Control signals: RD, WR, CS
-Wait states for slow memory
-```
+**Correct Answer:** B) Periodic with T = π/5
 
-## Microprocessors
+**Explanation:**  
 
-**Q1: Interrupt Service Routine**
-```
-1. Save registers (On stack)
-2. Address of ISR from vector table
-3. Execute ISR code
-4. Restore registers
-5. RET or RETI
-```
+```text
+x(t) = sin(20t) + cos(30t)
+T₁ = 2π/20 = π/10
+T₂ = 2π/30 = π/15
 
-**Q2: DMA Controller**
-```
-Direct Memory Access:
-- No CPU involvement for data transfer
-- Setup: Source, Destination, Count
-- Faster than CPU I/O
-```
-
-## Signals and Systems
-
-**Q1: Z-Transform**
-```
-Z{x[n]} = Σ x[n]·z^(-n)
-Inverse Z-transform via tables/residues
-ROC determines causality
-```
-
-**Q2: Stability Analysis**
-```
-Analog: Poles in left half-plane
-Digital: Poles inside unit circle
-Routh-Hurwitz criterion for stability
-```
-
-## Communications
-
-**Q1: Digital Modulation**
-```
-BASK: Amplitude shifts (0→Vs, 1→0)
-BFSK: Frequency shifts (f1, f2)
-BPSK: Phase shifts (0°, 180°)
-Symbol error rate analysis
-```
-
-**Q2: Error Detection/Correction**
-```
-Parity: Single bit error detection
-Hamming: Single bit error correction (SBEC)
-CRC: Block error detection
-Interleaving: Burst error handling
-```
-
-## Power Electronics
-
-**Q1: Chopper Operation**
-```
-Step-down (Buck): Vo < Vs
-Output voltage = D × Vs
-Ripple analysis: ΔI and ΔV
-Inductor/Capacitor sizing
-```
-
-**Q2: MOSFET Gate Drive**
-```
-Bootstrap circuit for high-side drive
-Gate resistor: Limits dI/dt
-Temperature compensation
-Protection: Under-voltage lockout
+Fundamental Period:
+T = LCM(π/10, π/15) = π/5
 ```
 
 ---
 
-## Expert Level
+### Question 2
 
-| Concept | Complexity |
-|---------|-----------|
-| State Space | Matrix form analysis |
-| Modulation | Symbol constellation diagrams |
-| Power Design | Thermal and EMI considerations |
-| Stability | Multiple analysis methods |
+**Double integration of a unit step function would lead to:**
 
-**Week 4 Mastery:** Expert-level problem solving achieved
+- A) an impulse
+- B) a doublet
+- C) a ramp
+- D) a parabola
+
+**Correct Answer:** D) A parabola
+
+**Explanation:**  
+First integration of a unit step function gives a ramp signal. Integrating the ramp signal again produces a parabolic signal. Therefore, the double integration of a unit step function results in a parabola.
+
+---
+
+### Question 3
+
+**A signal g(t) = A then g(t) is a:**
+
+- A) energy signal
+- B) power signal
+- C) neither energy nor power signal
+- D) insufficient data
+
+**Correct Answer:** B) power signal
+
+**Explanation:**  
+
+```text
+P = lim(T→∞) (1/T) ∫[-T/2 to +T/2] A²|σ(t)|² dt = Finite
+```
+
+---
+
+### Question 4
+
+**The Fourier series of an odd periodic function contains:**
+
+- A) odd harmonics only
+- B) even harmonics only
+- C) cosine harmonics only
+- D) sine harmonics only
+
+**Correct Answer:** D) sine harmonics only
+
+**Explanation:**  
+For an odd function f(−x) = −f(x). Hence, only sine terms exist.
+
+---
+
+### Question 5
+
+**An impulse function consists of:**
+
+- A) pure dc
+- B) pure ac
+- C) entire frequency range with constant phase
+- D) infinite bandwidth with linear phase variations
+
+**Correct Answer:** C) entire frequency range with constant phase
+
+**Explanation:**  
+The Fourier Transform of δ(t) = 1, and 1 is a constant function ranging from −∞ to +∞.
+
+---
+
+### Question 6
+
+**As per the time displacement theorem in Laplace transformation, displacement in the time domain by T becomes:**
+
+- A) division by s in the s domain
+- B) division by e⁻ˢᵀ in the s domain
+- C) multiplication by s in the s domain
+- D) multiplication by e⁻ˢᵀ in the s domain
+
+**Correct Answer:** D) multiplication by e⁻ˢᵀ in the s domain
+
+**Explanation:**  
+
+```text
+£{f(t - T)} = e^(-sT) F(s)
+```
+
+---
+
+### Question 7
+
+**The signal defined by the equations f(t) = 0 for t < 0, f(t) = E for 0 ≤ t ≤ a and f(t) = 0 for t > a is:**
+
+- A) a step function
+- B) a pulse function
+- C) a shifted step function originating at t = a
+- D) None of the above
+
+**Correct Answer:** B) a pulse function
+
+**Explanation:**  
+It is a pulse lasting for the duration t = a.
+
+---
+
+### Question 8
+
+**The analog signal m(t) = 3 sin 500πt + 2 sin 700πt is sampled by 600 samples per second. The folding frequency is:**
+
+- A) 500 Hz
+- B) 700 Hz
+- C) 300 Hz
+- D) 1400 Hz
+
+**Correct Answer:** C) 300 Hz
+
+**Explanation:**  
+
+```text
+Folding frequency (f_max) = f_sampling / 2
+                          = 600 / 2
+                          = 300 Hz
+```
+
+---
+
+### Question 9
+
+**For the matrix below, find det[A]:**
+
+```text
+        | 3  0  0 |
+[A] =   | 5  8  4 |
+        | 6  3  1 |
+```
+
+- A) −12
+- B) 12
+- C) 20
+- D) −20
+
+**Correct Answer:** A) −12
+
+**Explanation:**  
+
+```text
+det.|A| = 3(8 - 12) = -12
+```
+
+---
+
+### Question 10
+
+**For the discrete time system of the given figure (unit delay blocks with feedback gains 0.5 and 0.25):**
+
+- A) yk − 0.5 yk-1 − 0.25 yk-2 = uk
+- B) yk + 0.5 yk-1 − 0.25 yk-2 = uk
+- C) yk − 0.5 yk-1 + 0.25 yk-2 = uk
+- D) yk + 0.5 yk-1 + 0.25 yk-2 = uk
+
+**Correct Answer:** C) yk − 0.5 yk-1 + 0.25 yk-2 = uk
+
+**Explanation:**  
+From the block diagram:
+
+```text
+y(k) = u(k) + 0.5y(k-1) - 0.25y(k-2)
+```
+
+Rearranging:
+
+```text
+y(k) - 0.5y(k-1) + 0.25y(k-2) = u(k)
+```
+
+---
+
+### Question 11
+
+**The analog signal m(t) = 4 cos 100πt + 8 sin 200πt + cos 300πt. The Nyquist sampling rate will be:**
+
+- A) 1/100
+- B) 1/200
+- C) 1/300
+- D) 1/600
+
+**Correct Answer:** C) 1/300
+
+**Explanation:**  
+
+```text
+m(t) = 4 cos 100πt + 8 sin 200πt + cos 300πt
+```
+
+Nyquist sampling freq fs ≤ 2fm, where fm is the highest frequency component in the given signal, and the highest fm is in the 3rd term:
+
+```text
+2πfmt = 300πt
+fm = 150 Hz
+fs = 2 × 150 = 300 Hz
+
+Sampling rate = 1/fs = 1/300 sec
+```
+
+---
+
+### Question 12
+
+**The ROC of the sequence in the Z.T. of sequence x[n] = aⁿ u[n] is:**
+
+- A) z > a
+- B) z < a
+- C) |z| > a
+- D) |z| < a
+
+**Correct Answer:** C) |z| > a
+
+**Explanation:**  
+The simplest method to find the ROC is to put the denominator greater than zero.
+
+---
+
+### Question 13
+
+**In Laplace transform, multiplication by e⁻ᵃᵗ in the time domain becomes:**
+
+- A) translation by a in the s domain
+- B) translation by (−a) in the s domain
+- C) multiplication by e⁻ᵃˢ in the s domain
+- D) none of the above
+
+**Correct Answer:** A) translation by a in the s domain
+
+**Explanation:**  
+
+```text
+£{e^(-at) f(t)} = F(s + a)
+```
+
+---
+
+### Question 14
+
+**Let x(t) and y(t) with Fourier Transforms X(f) and Y(f) respectively be related as shown in the figure, where x(t) is a triangular pulse from −2 to +2 with peak 1 at t = 0, and y(t) is a related triangular pulse from −2 to 0 with a trough of −1 at t = −1. Find the relation between Y(f) and X(f).**
+
+- A) −(1/2) X(f/2) e^(−j2πf)
+- B) −(1/2) X(f/2) e^(j2πf)
+- C) −X(f/2) e^(j2πf)
+- D) −X(f/2) e^(−j2πf)
+
+**Correct Answer:** B) −(1/2) X(f/2) e^(j2πf)
+
+**Explanation:**  
+By applying the time shifting and scaling property.
+
+---
+
+### Question 15
+
+**Which one is a linear system?**
+
+- A) y[n] = x[n] × x[n − 1]
+- B) y[n] = x[n] + x[n − 10]
+- C) y[n] = x²[n]
+- D) (a) and (c)
+
+**Correct Answer:** B) y[n] = x[n] + x[n − 10]
+
+**Explanation:**  
+For linearity:
+
+```text
+y1[n] = x1[n] + x2[n-10]   ...(1)
+y2[n] = x2[n] + x2[n-10]   ...(2)
+y1[n] + y2[n] = x1[n] + x2[n] + x2[n-10] + x2[n-10]   ...(3)
+```
+
+This matches the response corresponding to x1[n] + x2[n], hence linear.
+
+For option (c), y[n] = x²[n]:
+
+```text
+y1[n] + y2[n] = x1²[n] + x2²[n]   ...(3')
+```
+
+But the response corresponding to x1[n] + x2[n] is:
+
+```text
+{x1[n] + x2[n]}² = x1²[n] + x2²[n] + 2x1[n]x2[n]   ...(4)
+```
+
+Equations (3') and (4) are not the same, hence not linear.
+
+---
+
+### Question 16
+
+**For the block diagram given in the figure (a summing junction feeding G1G2 with negative feedback, in series with G3 which also has negative feedback), the expression of C/R is:**
+
+- A) G1G2G3/(1−G2G1)
+- B) G1G2/(1−G1G2G3)
+- C) G1G2G3/(1−G1G2G3)
+- D) G1G2/[G3(1−G1G2)]
+
+**Correct Answer:** A) G1G2G3/(1−G2G1)
+
+**Explanation:**  
+Isolate the loop: the block G1G2 has a positive feedback loop with value 1, which simplifies to G1G2/(1 − G1G2).
+
+Multiply series blocks: this feedback loop is in series with block G3:
+
+```text
+C/R = [G1G2 / (1 - G1G2)] × G3 = G1G2G3 / (1 - G1G2)
+```
+
+---
+
+### Question 17
+
+**Within the context of Mason's gain formula, the term Δᵢ is defined as:**
+
+- A) The gain of the ith forward path
+- B) The overall transfer function of the system
+- C) The total sum of individual loop gains
+- D) The cofactor of the ith forward path, derived by eliminating loops that touch that path from Δ
+
+**Correct Answer:** D) The cofactor of the ith forward path, derived by eliminating loops that touch that path from Δ
+
+**Explanation:**  
+Δᵢ represents the cofactor linked to the ith forward path, computed by excluding every loop that shares a node or contact with that path. Loops that do not touch the path are included in Δᵢ, and this factor is essential for evaluating how the ith path influences the total system transfer function.
+
+---
+
+### Question 18
+
+**Use Mason's formula to determine the overall transfer function for the depicted system, where R feeds into a node with two parallel forward paths G1 and G2 to a second node, with a feedback path −H from the second node back into the path of G2:**
+
+- A) G1 + G2
+- B) G1 + G1/(1 − G1H + G2H)
+- C) (G1 + G2)/(1 + G2H)
+- D) G1 − G2
+
+**Correct Answer:** C) (G1 + G2)/(1 + G2H)
+
+**Explanation:**  
+Identify forward paths: P1 = G1 and P2 = G2.  
+Determine loop gains: there is one loop L1 = G2(−H) = −G2H.  
+Calculate Δ: Δ = 1 − L1 = 1 + G2H.  
+Path cofactors: since the feedback loop touches every forward path, Δ1 = 1 and Δ2 = 1.  
+Applying Mason's gain formula: T = (P1Δ1 + P2Δ2)/Δ = (G1 + G2)/(1 + G2H).
+
+---
+
+### Question 19
+
+**Determine the closed-loop transfer function of a system with positive feedback, forward gain G and feedback factor H:**
+
+- A) G/(1 + GH)
+- B) G/(1 − GH)
+- C) 1/(1 + GH)
+- D) G + H
+
+**Correct Answer:** B) G/(1 − GH)
+
+**Explanation:**  
+In a positive feedback configuration, the returning signal is summed with the primary input, elevating the overall system gain. The resulting transfer function is T = G/(1 − GH). The characteristic equation in the denominator features (1 − GH), contrasting with the (1 + GH) term found in negative feedback architectures.
+
+---
+
+### Question 20
+
+**If a Routh Array row contains only zero elements, what procedure is used to populate it?**
+
+- A) Substitute the zeros with the variable ϵ
+- B) Differentiate the auxiliary equation A(s) derived from the preceding row
+- C) Conclude the analysis and assume system stability
+- D) Perform multiplication of the previous row by s
+
+**Correct Answer:** B) Differentiate the auxiliary equation A(s) derived from the preceding row
+
+**Explanation:**  
+A complete row of zeros in the Routh Array signifies the existence of roots positioned symmetrically. To address this, an auxiliary polynomial A(s) is constructed using the coefficients found in the row directly above the null row. The derivative dA(s)/ds is then computed, and the resulting coefficients are substituted into the zero row, enabling continuation of the stability evaluation.
+
+---
+
+### Question 21
+
+**Use Mason's formula based signal flow graph analysis to determine the system transfer function for the illustration with forward path nodes x1→x2→x3→x4→x5→x6 via gains a, b, d, e, g, with loops L1 = bc (between x2 and x3) and L2 = ef (between x4 and x5):**
+
+- A) abd / [1 − (ac)]
+- B) abdeg / [1 − (bc + ef) + bcef]
+- C) abd / [1 − (bc + ef) + bcef]
+- D) adcdef / [1 − (bc + ef) + bcef]
+
+**Correct Answer:** B) abdeg / [1 − (bc + ef) + bcef]
+
+**Explanation:**  
+Identify forward path: P1 = a × b × d × e × g = abdeg.  
+Determine loop gains: there are two loops, L1 = bc and L2 = ef.  
+Non-touching loops: L1 and L2 share no common nodes, so L1L2 = bcef.  
+Calculate Δ: Δ = 1 − (ΣL) + (ΣL1L2) = 1 − (bc + ef) + bcef.  
+Path cofactors: every loop touches the forward path, so Δ1 = 1.  
+Applying Mason's gain formula: T = (P1Δ1)/Δ = abdeg / [1 − (bc + ef) + bcef].
+
+---
+
+### Question 22
+
+**For 'n' blocks arranged in a parallel configuration, the resulting total transfer function is:**
+
+- A) The product of their transfer functions
+- B) The algebraic sum of their transfer functions
+- C) The integral of their transfer functions
+- D) The derivative of their transfer functions
+
+**Correct Answer:** B) The algebraic sum of their transfer functions
+
+**Explanation:**  
+When components are linked in parallel, each unit receives the identical input signal. The individual outputs from these parallel paths are combined at a summation junction through algebraic addition. The overall system gain is the sum of every individual transfer function: Geq = G1 + G2 + ⋯ + Gn.
+
+---
+
+### Question 23
+
+**Identify the specific analytical methodology employed to ascertain the precise coordinate where the root locus trajectory intersects the imaginary axis:**
+
+- A) Nyquist technique
+- B) Routh-Hurwitz technique
+- C) Nichol's technique
+- D) Bode technique
+
+**Correct Answer:** B) Routh-Hurwitz technique
+
+---
+
+### Question 24
+
+**Identify the functional routine that serves as the designated entry point for architectural execution immediately following a system power-on or hardware reset:**
+
+- A) start()
+- B) init()
+- C) main()
+- D) loop()
+
+**Correct Answer:** C) main()
+
+**Explanation:**  
+The main() function serves as the foundational entry vector for an embedded software application. Once the microcontroller completes its power-up cycle or undergoes a reset, the system logic triggers execution starting at this primary function.
+
+---
+
+### Question 25
+
+**Describe the operational lifespan of automatic local variables following the termination of the parent function:**
+
+- A) Permanent retention within Flash memory
+- B) Automatic promotion to global scope
+- C) Termination and deallocation of the allocated memory region
+- D) Preservation of internal state for future invocations
+
+**Correct Answer:** C) They are destroyed and their associated memory space is deallocated
+
+**Explanation:**  
+Local variables exist solely within the execution context of their declaring function. Upon reaching the function's exit point, the system automatically reclaims the stack space utilized by these variables, making that memory available for other computational tasks.
+
+---
+
+### Question 26
+
+**Analyze the following logic for clearing a specific bit: PORTA = PORTA & 0xFE; What is the functional outcome of executing this instruction?**
+
+- A) Activation of bit 0
+- B) Deactivation of bit 0
+- C) Inversion of bit 0
+- D) Total erasure of PORTA content
+
+**Correct Answer:** B) Deactivation of bit 0
+
+**Explanation:**  
+0xFE translates to the binary sequence 11111110, where the least significant bit (bit 0) is the only zero. A bitwise AND ensures any bit combined with 0 is forced to 0, while bits paired with 1 preserve their state. Thus, PORTA = PORTA & 0xFE effectively deactivates bit 0 while maintaining all other bit positions.
+
+---
+
+### Question 27
+
+**Analyze the logic for examining the state of a specific bit:**
+
+```c
+PORTA = 0x81;
+if((PORTA & 0x01) == 0)
+  x = 0;
+else
+  x = 1;
+```
+
+**Determine the final value of variable x following execution:**
+
+- A) 0
+- B) 1
+- C) 0x81
+- D) Undefined
+
+**Correct Answer:** B) 1
+
+**Explanation:**  
+PORTA = 0x81 corresponds to binary 10000001. ANDing with mask 0x01 (00000001) isolates the least significant bit:
+
+```text
+10000001 (PORTA)
+&
+00000001 (Mask)
+=
+00000001
+```
+
+Since the result is non-zero, the condition (== 0) evaluates as FALSE, so the program executes the else branch, resulting in x = 1.
+
+---
+
+### Question 28
+
+**Identify the standardized 8-bit unsigned integer representation defined within the stdint.h library infrastructure:**
+
+- A) int8_t
+- B) uint8_t
+- C) uint16_t
+- D) char
+
+**Correct Answer:** B) uint8_t
+
+**Explanation:**  
+Within the stdint.h header, uint8_t specifies a standard 8-bit unsigned data type, enabling a numerical range from 0 to 255.
+
+---
+
+### Question 29
+
+**Analyze the computational logic for GPIO bit manipulation:**
+
+```c
+PORTA = 0xFF;
+PORTA = PORTA & 0xFE;
+```
+
+**Determine the final register value of PORTA following execution:**
+
+- A) 0xFF
+- B) 0xFE
+- C) 0xFD
+- D) 0x00
+
+**Correct Answer:** B) 0xFE
+
+**Explanation:**  
+The initial state of PORTA is 0xFF (binary 11111111). The mask 0xFE is 11111110, designating bit 0 as zero. Applying a bitwise AND with this mask deactivates bit 0 while preserving all other bits, resulting in PORTA = 0xFE.
+
+---
+
+### Question 30
+
+**Within an architectural framework for embedded systems, identify the specific hardware region where memory for automatic local variables is designated during the initiation of a procedure:**
+
+- A) Flash Memory
+- B) EEPROM
+- C) Global Data Segment
+- D) System Stack (or CPU Registers)
+
+**Correct Answer:** D) System Stack (or CPU Registers)
+
+**Explanation:**  
+Following the activation of a functional routine, the system typically assigns memory for local variables within the stack segment. For a restricted number of variables, the compiler may optimize by using internal CPU registers for data storage.

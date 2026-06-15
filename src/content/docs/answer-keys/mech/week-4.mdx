@@ -1,111 +1,746 @@
 ---
-title: Mechanical Engineering - Week 4 Answer Keys
-description: Solutions and answer keys for Mechanical Engineering Week 4 problems
+title: Mech Answer Keys
+description: Solutions and answer keys for Mechanical Department Week 4 problems
 ---
 
-# Mechanical Engineering - Week 4 Answer Keys
+### Question 1
 
-## Thermodynamics - Heat Transfer
+**What is the primary working principle of a belt drive?**
 
-**Q1: Conduction Analysis**
-```
-Fourier's law: q = -k × dT/dx
-Steady-state conduction: Temperature profile
-Thermal resistance: R = L/(kA)
-Series/Parallel combinations of resistances
-```
+- A) Positive mechanical engagement of teeth
+- B) Magnetic coupling between pulleys
+- C) Frictional grip between belt and pulley surfaces
+- D) Hydraulic pressure transmission
 
-**Q2: Convection and Radiation**
-```
-Convection: h = convection coefficient
-Radiation: q = ε × σ × (T⁴ - Tsur⁴)
-Combined heat transfer analysis
-Heat exchanger effectiveness
-```
+**Correct Answer:** C) Frictional grip between belt and pulley surfaces
 
-## Mechanics of Materials - FEA
-
-**Q1: Finite Element Method**
-```
-Discretization: Divide domain into elements
-Element equations: Stiffness matrix
-Assembly: Global system matrix
-Boundary conditions: Apply constraints
-Solution: Displacement, Stress, Strain
-```
-
-**Q2: Von Mises Analysis**
-```
-3D stress state: σx, σy, σz, τxy, τyz, τzx
-Principal stresses: σ1, σ2, σ3 from eigenvalues
-Von Mises: σe = √(0.5×[(σ1-σ2)² + (σ2-σ3)² + (σ3-σ1)²])
-Failure: σe > σyield
-```
-
-## Machine Design - Integration
-
-**Q1: Gearbox Design**
-```
-Gear ratio: i = N1/N2
-Torque: T2 = T1 × i × η
-Bending stress: σ = P/(b×m)
-Surface stress: Contact stress analysis
-Material selection: Cast iron, Steel
-```
-
-**Q2: Clutch Design**
-```
-Friction torque: T = μ × F × r
-Multiple plates for higher torque
-Cooling: Ventilation requirements
-Engagement: Smooth without shock
-```
-
-## Fluid Mechanics - Equipment
-
-**Q1: Fan and Compressor**
-```
-Affinity laws: Q ∝ N, P ∝ N², Power ∝ N³
-System curve: Intersection with fan curve
-Operating point determination
-Noise: Function of speed and design
-```
-
-**Q2: Heat Exchanger**
-```
-LMTD: Log mean temperature difference
-UA: Overall heat transfer coefficient × Area
-Effectiveness-NTU method
-Selection: Plate, Shell-tube, Compact types
-```
-
-## Manufacturing - Control
-
-**Q1: Quality Control**
-```
-SPC: Statistical Process Control
-Control limits: UCL, LCL (3σ from mean)
-Cpk: Process capability index
-Six Sigma: 3.4 defects per million
-```
-
-**Q2: CAM Integration**
-```
-CAD model → CAM software
-Tool path generation: Optimized path
-NC program: From CAM
-Post-processor: Machine-specific code
-```
+**Explanation:**  
+A belt drive relies on friction developed between the internal surface of the belt and the external peripheral surface of the pulleys. The difference in tensions (T₁ − T₂) produces the net driving force.
 
 ---
 
-## Design Integration
+### Question 2
 
-| Aspect | Approach |
-|--------|----------|
-| Analysis | FEA for complex geometry |
-| Optimization | Parametric studies |
-| Manufacturing | DFM considerations |
-| Cost | LCC (Life Cycle Cost) |
+**Which belt type completely eliminates slip and creep to maintain a precise velocity ratio?**
 
-**Week 4 Expert:** Integrated design and manufacturing expertise achieved
+- A) Flat belt
+- B) V-belt
+- C) Timing (synchronous) belt
+- D) Round belt
+
+**Correct Answer:** C) Timing (synchronous) belt
+
+**Explanation:**  
+Timing belts have transverse teeth that positively engage matching grooves on toothed pulleys, eliminating slip and creep entirely. This makes them ideal for engine camshaft drives and robotics where exact timing is required.
+
+---
+
+### Question 3
+
+**In an open belt drive, the wrap angle on the smaller pulley is:**
+
+- A) π + 2sin⁻¹((D−d)/2C)
+- B) π − 2sin⁻¹((D−d)/2C)
+- C) π + 2sin⁻¹((D+d)/2C)
+- D) π − 2sin⁻¹((D+d)/2C)
+
+**Correct Answer:** B) π − 2sin⁻¹((D−d)/2C)
+
+**Explanation:**  
+For an open belt drive, the wrap angle on the smaller pulley is θs = π − 2α, where α = sin⁻¹((D−d)/2C). The smaller pulley always has the smaller wrap angle in an open drive.
+
+---
+
+### Question 4
+
+**What is the fundamental law of gearing?**
+
+- A) The velocity ratio must always equal the tooth count ratio
+- B) The common normal to mating tooth profiles must always pass through the pitch point
+- C) Module of mating gears must be identical
+- D) Pressure angle must be 20°
+
+**Correct Answer:** B) The common normal to mating tooth profiles must always pass through the pitch point
+
+**Explanation:**  
+The fundamental law of gearing states that to maintain a constant angular velocity ratio, the common normal to the two tooth profiles at any point of contact must always pass through the fixed pitch point on the line of centers.
+
+---
+
+### Question 5
+
+**Which type of governor is gravity-dependent and becomes ineffective above approximately 80 rpm?**
+
+- A) Hartnell governor
+- B) Porter governor
+- C) Watt governor
+- D) Proell governor
+
+**Correct Answer:** C) Watt governor
+
+**Explanation:**  
+The Watt governor uses pendulum mechanics. Since h ∝ 1/N², the vertical displacement becomes extremely small at high speeds, making it insensitive to speed changes.
+
+---
+
+### Question 6
+
+**In a chain drive, the polygon effect is caused by:**
+
+- A) Lubricant viscosity variation
+- B) Chain links forming a polygon rather than a perfect circle around the sprocket
+- C) Thermal expansion of sprocket teeth
+- D) Centrifugal force lifting the chain
+
+**Correct Answer:** B) Chain links forming a polygon rather than a perfect circle around the sprocket
+
+**Explanation:**  
+Chain links are rigid and form straight chords around the sprocket instead of a smooth circle. This causes fluctuations in effective radius and speed.
+
+---
+
+### Question 7
+
+**The purpose of a flywheel in an engine is to:**
+
+- A) Regulate mean speed across varying load conditions
+- B) Minimize cyclic speed fluctuations within each stroke by storing kinetic energy
+- C) Increase the fuel supply when load rises
+- D) Change the gear ratio automatically
+
+**Correct Answer:** B) Minimize cyclic speed fluctuations within each stroke by storing kinetic energy
+
+**Explanation:**  
+A flywheel stores energy during power strokes and releases it during non-power strokes, reducing cyclic speed fluctuations.
+
+---
+
+### Question 8
+
+**For a V-belt drive, the effective coefficient of friction is amplified to μeff = μ/sinβ. If μ = 0.3 and β = 17°, which statement is true?**
+
+- A) μeff ≈ 0.30 (no amplification)
+- B) μeff ≈ 1.02 (significantly amplified)
+- C) μeff ≈ 0.15 (reduced by groove)
+- D) μeff ≈ 0.60 (doubled)
+
+**Correct Answer:** B) μeff ≈ 1.02 (significantly amplified)
+
+**Explanation:**  
+
+```text
+μeff = 0.3/sin(17°) ≈ 1.02
+```
+
+The V-groove wedging action significantly increases friction and torque transmission.
+
+---
+
+### Question 9
+
+**In a compound gear train where T₁ = 20, T₂ = 60, T₃ = 25, T₄ = 75, what is the velocity ratio?**
+
+- A) 3
+- B) 6
+- C) 9
+- D) 12
+
+**Correct Answer:** C) 9
+
+**Explanation:**  
+
+```text
+Velocity Ratio = (T₂ × T₄)/(T₁ × T₃) = (60 × 75)/(20 × 25) = 9
+```
+
+---
+
+### Question 10
+
+**The minimum number of teeth on a pinion with a 20° pressure angle to avoid interference is:**
+
+- A) 12 teeth
+- B) 18 teeth
+- C) 32 teeth
+- D) 24 teeth
+
+**Correct Answer:** B) 18 teeth
+
+**Explanation:**  
+The theoretical minimum is approximately 17.1 teeth, so the practical minimum is 18 teeth.
+
+---
+
+### Question 11
+
+**In a Porter governor, compared to a Watt governor at the same speed, the height is:**
+
+- A) Smaller
+- B) Larger
+- C) Identical
+- D) Unaffected by dead weight
+
+**Correct Answer:** B) Larger
+
+**Explanation:**  
+The dead weight increases governor height and sleeve movement, improving sensitivity at higher speeds.
+
+---
+
+### Question 12
+
+**For dynamic balance of a rotating shaft, which conditions must be satisfied?**
+
+- A) ΣF = 0 only
+- B) ΣM = 0 only
+- C) Both Σmᵢrᵢ = 0 and Σmᵢrᵢlᵢ = 0
+- D) Σmᵢrᵢ² = 0 and Σmᵢrᵢlᵢ² = 0
+
+**Correct Answer:** C) Both Σmᵢrᵢ = 0 and Σmᵢrᵢlᵢ = 0
+
+**Explanation:**  
+Dynamic balance requires both zero resultant force and zero resultant couple.
+
+---
+
+### Question 13
+
+**A belt drive transmits power with T₁ = 2000 N, T₂ = 800 N and v = 15 m/s. What is the power transmitted?**
+
+- A) 18 kW
+- B) 18.3 kW
+- C) 27 kW
+- D) 33 kW
+
+**Correct Answer:** A) 18 kW
+
+**Explanation:**  
+
+```text
+P = (T₁ − T₂)v = (2000 − 800) × 15 = 18,000 W = 18 kW
+```
+
+---
+
+### Question 14
+
+**A Watt governor runs at N = 120 rpm. Its vertical height is approximately:**
+
+- A) 62 mm
+- B) 45 mm
+- C) 248 mm
+- D) 182 mm
+
+**Correct Answer:** A) 62 mm
+
+**Explanation:**  
+
+```text
+h = 895/N² = 895/120² ≈ 62 mm
+```
+
+---
+
+### Question 15
+
+**A helical gear has normal module 3 mm, 40 teeth and helix angle 30°. The pitch circle diameter is:**
+
+- A) 120 mm
+- B) 138.6 mm
+- C) 103.9 mm
+- D) 160 mm
+
+**Correct Answer:** B) 138.6 mm
+
+**Explanation:**  
+
+```text
+d = T × mn / cosψ = 40 × 3 / cos30° ≈ 138.6 mm
+```
+
+---
+
+### Question 16
+
+**A pattern is always made larger than the desired casting to compensate for metal contraction. This extra size is called:**
+
+- A) Machining allowance
+- B) Draft allowance
+- C) Shrinkage allowance
+- D) Distortion allowance
+
+**Correct Answer:** C) Shrinkage allowance
+
+**Explanation:**  
+Shrinkage allowance compensates for metal contraction during cooling. The pattern is made larger so that the final casting attains the required dimensions.
+
+---
+
+### Question 17
+
+**Which moulding sand type is applied as a fine dusting to prevent the cope from bonding to the drag?**
+
+- A) Facing sand
+- B) Backing sand
+- C) Loam sand
+- D) Parting sand
+
+**Correct Answer:** D) Parting sand
+
+**Explanation:**  
+Parting sand is a fine, dry, clay-free sand used as a release agent between mould halves, preventing them from sticking together.
+
+---
+
+### Question 18
+
+**In Oxyacetylene welding, which flame type is used for mild steel and produces no chemical effect on the weld metal?**
+
+- A) Carburizing flame
+- B) Oxidizing flame
+- C) Neutral flame
+- D) Reducing flame
+
+**Correct Answer:** C) Neutral flame
+
+**Explanation:**  
+A neutral flame has an oxygen-to-acetylene ratio of approximately 1:1 and neither oxidizes nor carburizes the weld metal.
+
+---
+
+### Question 19
+
+**Which casting process produces hollow cylindrical parts like pipes and bushings by throwing molten metal against a rotating mould wall?**
+
+- A) Investment casting
+- B) Centrifugal casting
+- C) Gravity die casting
+- D) Shell moulding
+
+**Correct Answer:** B) Centrifugal casting
+
+**Explanation:**  
+In centrifugal casting, molten metal is forced against the mould wall by centrifugal force, producing hollow cylindrical components.
+
+---
+
+### Question 20
+
+**The eutectoid point in the Fe–Fe₃C diagram represents:**
+
+- A) 4.3% C at 1147°C — Liquid → Austenite + Cementite
+- B) 0.17% C at 1493°C — Liquid + δ-ferrite → Austenite
+- C) 0.77% C at 727°C — Austenite → Ferrite + Cementite (Pearlite)
+- D) 2.14% C at 1147°C — Maximum carbon solubility in Austenite
+
+**Correct Answer:** C) 0.77% C at 727°C — Austenite → Ferrite + Cementite (Pearlite)
+
+**Explanation:**  
+The eutectoid reaction occurs at 0.77% carbon and 727°C, where austenite transforms into pearlite.
+
+---
+
+### Question 21
+
+**In sheet metal operations, which die performs blanking and punching simultaneously in a single stroke at one stage?**
+
+- A) Simple die
+- B) Progressive die
+- C) Compound die
+- D) Transfer die
+
+**Correct Answer:** C) Compound die
+
+**Explanation:**  
+A compound die performs more than one cutting operation simultaneously in a single stroke at a single station.
+
+---
+
+### Question 22
+
+**Taylor's tool life equation VTⁿ = C for cemented carbide tools gives Taylor's exponent n in the range:**
+
+- A) 0.08 to 0.20
+- B) 0.20 to 0.50
+- C) 0.50 to 0.70
+- D) 0.70 to 1.00
+
+**Correct Answer:** B) 0.20 to 0.50
+
+**Explanation:**  
+For cemented carbide tools, the value of n typically lies between 0.20 and 0.50, indicating moderate sensitivity of tool life to cutting speed.
+
+---
+
+### Question 23
+
+**In the Merchant Circle Diagram, Merchant's shear angle equation is φ = 45° + α/2 − β/2. What happens to chip thickness when rake angle α increases?**
+
+- A) Chip becomes thicker as shear angle decreases
+- B) Chip becomes thinner as shear angle increases
+- C) Chip thickness is unaffected by rake angle
+- D) Chip thickness depends only on friction angle β
+
+**Correct Answer:** B) Chip becomes thinner as shear angle increases
+
+**Explanation:**  
+Increasing rake angle increases shear angle, resulting in thinner chips and lower cutting forces.
+
+---
+
+### Question 24
+
+**Which rolling defect occurs because work rolls deflect more at the centre, causing the centre to elongate more than the edges?**
+
+- A) Wavy edges
+- B) Centre buckle
+- C) Alligatoring
+- D) Edge cracks
+
+**Correct Answer:** B) Centre buckle
+
+**Explanation:**  
+Centre buckle occurs when the centre elongates more than the edges, placing the centre region in compression and causing buckling.
+
+---
+
+### Question 25
+
+**In the cupola furnace, which zone is at the maximum temperature where C + O₂ → CO₂ occurs?**
+
+- A) Reducing zone
+- B) Preheating zone
+- C) Combustion (oxidising) zone
+- D) Melting zone
+
+**Correct Answer:** C) Combustion (oxidising) zone
+
+**Explanation:**  
+The combustion zone near the tuyeres has the highest temperature because coke burns vigorously with oxygen.
+
+---
+
+### Question 26
+
+**In cold working vs hot working, which statement is correct about residual stresses?**
+
+- A) Hot working creates high residual stresses; cold working creates none
+- B) Cold working leaves residual stresses requiring stress relief; hot working produces none
+- C) Both processes produce identical residual stresses
+- D) Neither process produces residual stresses
+
+**Correct Answer:** B) Cold working leaves residual stresses requiring stress relief; hot working produces none
+
+**Explanation:**  
+Cold working introduces residual stresses due to plastic deformation, while hot working allows recrystallization that eliminates them.
+
+---
+
+### Question 27
+
+**In extrusion, which defect causes internal cracking along the centreline due to tensile stresses in outer deforming regions?**
+
+- A) Piping (tailpipe)
+- B) Surface cracking
+- C) Centre burst (chevron cracking)
+- D) Flash formation
+
+**Correct Answer:** C) Centre burst (chevron cracking)
+
+**Explanation:**  
+Centre burst is an internal defect caused by tensile stresses developing along the extrusion centreline.
+
+---
+
+### Question 28
+
+**In sheet metal punching, a hole of diameter 25 mm must be punched in 2 mm thick mild steel (Ac = 0.06). What are the correct punch and die sizes?**
+
+- A) Punch = 25 mm, Die = 25.24 mm
+- B) Punch = 24.76 mm, Die = 25 mm
+- C) Punch = 25 mm, Die = 25.12 mm
+- D) Punch = 24.88 mm, Die = 25 mm
+
+**Correct Answer:** A) Punch = 25 mm, Die = 25.24 mm
+
+**Explanation:**  
+Clearance = 0.06 × 2 = 0.12 mm per side. Therefore, Die size = 25 + 2(0.12) = 25.24 mm.
+
+---
+
+### Question 29
+
+**Using Taylor's equation VTⁿ = C, if V = 100 m/min gives T = 60 min and n = 0.25, what speed gives T = 15 min?**
+
+- A) 141 m/min
+- B) 119 m/min
+- C) 163 m/min
+- D) 200 m/min
+
+**Correct Answer:** A) 141 m/min
+
+**Explanation:**  
+
+```text
+Speed ratio = (T₁/T₂)ⁿ = (60/15)^0.25 = 4^0.25 = 1.414
+V₂ = 100 × 1.414 ≈ 141 m/min
+```
+
+---
+
+### Question 30
+
+**In rolling, the maximum draft that rolls can apply is Δtmax = μ²R. If μ = 0.3 and roll radius R = 300 mm, the maximum draft is:**
+
+- A) 27 mm
+- B) 9 mm
+- C) 90 mm
+- D) 2.7 mm
+
+**Correct Answer:** A) 27 mm
+
+**Explanation:**  
+
+```text
+Δtmax = μ²R = (0.3)² × 300 = 0.09 × 300 = 27 mm
+```
+
+---
+
+### Question 31
+
+**Fourier's law of conduction states that heat flux is:**
+
+- A) Proportional to temperature squared
+- B) Proportional to the temperature gradient
+- C) Inversely proportional to thermal conductivity
+- D) Independent of cross-sectional area
+
+**Correct Answer:** B) Proportional to the temperature gradient
+
+**Explanation:**  
+Fourier's law is q = −kA(dT/dx). Heat flux is directly proportional to the temperature gradient and thermal conductivity. The negative sign indicates heat flows from higher temperature to lower temperature.
+
+---
+
+### Question 32
+
+**Newton's law of cooling for convection is expressed as:**
+
+- A) q = εσTs⁴
+- B) q = hA(Ts − T∞)
+- C) q = kA(dT/dx)
+- D) q = ṁCpΔT
+
+**Correct Answer:** B) q = hA(Ts − T∞)
+
+**Explanation:**  
+Newton's law of cooling states that the heat transfer rate by convection is q = hA(Ts − T∞), where h is the convection coefficient.
+
+---
+
+### Question 33
+
+**Which boiling regime provides the highest heat transfer coefficients and is most desirable for industrial cooling applications?**
+
+- A) Free convection boiling
+- B) Film boiling
+- C) Nucleate boiling
+- D) Transition boiling
+
+**Correct Answer:** C) Nucleate boiling
+
+**Explanation:**  
+Nucleate boiling provides extremely high heat transfer coefficients due to rapid bubble formation and intense mixing near the heated surface.
+
+---
+
+### Question 34
+
+**The Stefan-Boltzmann law for a real surface is E = εσTs⁴. The emissivity ε of highly polished metals is typically:**
+
+- A) Close to 1.0 (near blackbody)
+- B) 0.5 to 0.8
+- C) 0.02 to 0.1 (very low)
+- D) Greater than 1.0
+
+**Correct Answer:** C) 0.02 to 0.1 (very low)
+
+**Explanation:**  
+Highly polished metals are poor emitters of thermal radiation and have very low emissivity values, typically between 0.02 and 0.1.
+
+---
+
+### Question 35
+
+**In the fin equation, the fin parameter m = √(hP/kAc). A fin made of copper (high k) compared to steel (low k) will have:**
+
+- A) Larger m, meaning faster temperature drop
+- B) Smaller m, meaning slower temperature drop along its length
+- C) The same m, since geometry is identical
+- D) Larger m only if cross-section is circular
+
+**Correct Answer:** B) Smaller m, meaning slower temperature drop along its length
+
+**Explanation:**  
+Since m ∝ 1/√k, a higher thermal conductivity gives a smaller value of m, causing temperature to decrease more slowly along the fin.
+
+---
+
+### Question 36
+
+**For a counterflow heat exchanger vs a parallel-flow heat exchanger with identical inlet/outlet temperatures:**
+
+- A) Parallel flow has larger LMTD and needs less area
+- B) Counterflow has larger LMTD and needs less area
+- C) Both have identical LMTD values
+- D) LMTD comparison depends only on fluid flow rates
+
+**Correct Answer:** B) Counterflow has larger LMTD and needs less area
+
+**Explanation:**  
+Counterflow heat exchangers have a larger logarithmic mean temperature difference (LMTD), resulting in smaller required heat transfer area.
+
+---
+
+### Question 37
+
+**The Grashof number (Gr) governs which mode of convection?**
+
+- A) Forced convection
+- B) Free (natural) convection
+- C) Radiation heat transfer
+- D) Conduction through solids
+
+**Correct Answer:** B) Free (natural) convection
+
+**Explanation:**  
+The Grashof number measures the ratio of buoyancy forces to viscous forces and is the primary parameter governing natural convection.
+
+---
+
+### Question 38
+
+**The thermal resistance for a cylindrical layer (inner radius r₁, outer radius r₂, length L) is:**
+
+- A) L/(kA)
+- B) ln(r₂/r₁)/(2πkL)
+- C) (r₁⁻¹−r₂⁻¹)/(4πk)
+- D) 1/(hA)
+
+**Correct Answer:** B) ln(r₂/r₁)/(2πkL)
+
+**Explanation:**  
+For cylindrical conduction, thermal resistance is R = ln(r₂/r₁)/(2πkL). The logarithmic term accounts for the changing area with radius.
+
+---
+
+### Question 39
+
+**In the ε-NTU method, when one fluid undergoes a phase change (e.g., steam condensation), the capacity ratio Cr becomes:**
+
+- A) Cr = 1
+- B) Cr → ∞
+- C) Cr = 0 and ε = 1 − exp(−NTU)
+- D) Cr = 0.5
+
+**Correct Answer:** C) Cr = 0 and ε = 1 − exp(−NTU)
+
+**Explanation:**  
+During phase change, temperature remains constant and heat capacity becomes effectively infinite, causing Cr → 0.
+
+---
+
+### Question 40
+
+**Fin effectiveness εf is defined as the ratio of fin heat transfer to heat transfer from the bare base area. Engineers justify adding fins when:**
+
+- A) εf ≥ 1
+- B) εf ≥ 0.5
+- C) εf ≥ 2
+- D) εf = 1 exactly
+
+**Correct Answer:** C) εf ≥ 2
+
+**Explanation:**  
+Fins are generally considered worthwhile when they at least double the heat transfer rate, i.e., εf ≥ 2.
+
+---
+
+### Question 41
+
+**For an infinitely long fin, the temperature distribution follows:**
+
+- A) Linear variation with distance
+- B) Parabolic variation with distance
+- C) Exponential decay with distance
+- D) Constant temperature throughout
+
+**Correct Answer:** C) Exponential decay with distance
+
+**Explanation:**  
+For an infinitely long fin, the temperature distribution is θ/θb = e⁻ᵐˣ, showing exponential decay.
+
+---
+
+### Question 42
+
+**The critical radius of insulation for a cylinder is given by:**
+
+- A) rc = k/h
+- B) rc = h/k
+- C) rc = √(k/h)
+- D) rc = 2k/h
+
+**Correct Answer:** A) rc = k/h
+
+**Explanation:**  
+For cylindrical insulation, the critical radius is rc = k/h. Below this radius, adding insulation can actually increase heat loss.
+
+---
+
+### Question 43
+
+**Which dimensionless number represents the ratio of momentum diffusivity to thermal diffusivity?**
+
+- A) Reynolds number
+- B) Nusselt number
+- C) Prandtl number
+- D) Biot number
+
+**Correct Answer:** C) Prandtl number
+
+**Explanation:**  
+The Prandtl number is defined as Pr = ν/α = μCp/k, representing the ratio of momentum diffusivity to thermal diffusivity.
+
+---
+
+### Question 44
+
+**The Biot number is defined as:**
+
+- A) Bi = hL/k
+- B) Bi = k/hL
+- C) Bi = h/kL
+- D) Bi = kL/h
+
+**Correct Answer:** A) Bi = hL/k
+
+**Explanation:**  
+The Biot number compares internal conduction resistance with external convection resistance.
+
+---
+
+### Question 45
+
+**In mass transfer, Fick's first law states that diffusion flux is:**
+
+- A) Proportional to concentration gradient
+- B) Inversely proportional to concentration gradient
+- C) Independent of concentration gradient
+- D) Proportional to pressure only
+
+**Correct Answer:** A) Proportional to concentration gradient
+
+**Explanation:**  
+Fick's first law is J = −D(dC/dx). The diffusion flux is directly proportional to the concentration gradient, and the negative sign indicates diffusion from higher concentration to lower concentration.

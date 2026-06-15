@@ -1,110 +1,527 @@
 ---
-title: EEE Department - Week 4 Answer Keys
+title: EEE Answer Keys
 description: Solutions and answer keys for EEE Department Week 4 problems
 ---
 
-# EEE Department - Week 4 Answer Keys
+### Question 1
 
-## Circuit Theory - Filter Design
+**In an Electric Vehicle, which component is primarily responsible for converting DC battery power into controlled AC supply for motor operation?**
 
-**Q1: Active Filter Design**
-```
-Butterworth: Maximally flat passband
-Chebyshev: Ripple in passband
-Bessel: Linear phase response
-Design: Choose topology → Calculate components
-```
+- A) Battery Management System
+- B) DC-DC Converter
+- C) Inverter
+- D) Vehicle Control Unit
 
-**Q2: Harmonic Analysis**
-```
-FFT of waveform
-THD = √(Σ Ih²) / I1
-Individual harmonic limits
-Harmonic filter design
-```
+**Correct Answer:** C) Inverter
 
-## Power Systems - HVDC
+**Explanation:**  
+The inverter converts DC power from the battery into AC power required by AC motors (like PMSM/Induction motors). It also controls motor speed and torque using switching techniques.
 
-**Q1: HVDC Transmission**
-```
-Rectifier: AC → DC at sending end
-Inverter: DC → AC at receiving end
-Advantages: Long distance, Power control
-Disadvantages: Cost, Harmonics
-```
+---
 
-**Q2: FACTS Devices**
-```
-SVC: Static Var Compensator
-STATCOM: Static Synchronous Compensator
-TCSC: Thyristor Controlled Series Capacitor
-Voltage regulation, Stability improvement
-```
+### Question 2
 
-## Electrical Machines - Modeling
+**During regenerative braking in an EV, which energy conversion takes place?**
 
-**Q1: Park's Transformation**
-```
-Converts 3-phase quantities to 2-phase (d-q)
-Reduces complexity in motor control
-Decoupling between d and q axes
-Speed estimation methods
-```
+- A) Electrical → Mechanical
+- B) Mechanical → Thermal
+- C) Mechanical → Electrical
+- D) Chemical → Electrical
 
-**Q2: Vector Control of Induction Motor**
-```
-Direct field orientation
-Torque and flux controlled independently
-PI regulators for d-q currents
-Speed loop feedback
-```
+**Correct Answer:** C) Mechanical → Electrical
 
-## Control Systems - Advanced
+**Explanation:**  
+In regenerative braking, the motor operates as a generator, converting kinetic (mechanical) energy into electrical energy, which is stored in the battery.
 
-**Q1: Fuzzy Logic Control**
-```
-Membership functions: Triangular, Trapezoidal
-Rule base: IF-THEN rules
-Defuzzification: Centroid method
-Applications: Motor speed control
-```
+---
 
-**Q2: Digital Control Design**
-```
-Discretization: Tustin, Zero-order hold
-Stability analysis: z-plane pole positions
-Lead-lag compensator design
-Sampling rate selection
-```
+### Question 3
 
-## Power Generation - Renewable
+**Which motor type is most suitable for high-performance electric cars due to smooth torque and high efficiency?**
 
-**Q1: Wind Power Generation**
-```
-Power = 0.5 × ρ × A × V³ × Cp
-Capacity factor: 25-35% typical
-Grid integration: Ramp rate limits
-Energy storage requirements
-```
+- A) DC Motor
+- B) Induction Motor
+- C) BLDC Motor
+- D) PMSM
 
-**Q2: Solar PV Systems**
-```
-Maximum Power Point Tracking (MPPT)
-Inverter: DC → AC conversion
-Grid synchronization
-Harmonic filter requirements
+**Correct Answer:** D) PMSM
+
+**Explanation:**  
+Permanent Magnet Synchronous Motors provide smooth torque (sinusoidal waveform), high efficiency, and high power density, making them ideal for modern EVs.
+
+---
+
+### Question 4
+
+**The State of Charge (SOC) of a battery is best defined as:**
+
+- A) Ratio of current to voltage
+- B) Ratio of available capacity to maximum capacity
+- C) Ratio of energy loss to input energy
+- D) Ratio of temperature to voltage
+
+**Correct Answer:** B) Ratio of available capacity to maximum capacity
+
+**Explanation:**  
+SOC indicates how much charge is remaining in the battery and is expressed as a percentage of total capacity.
+
+---
+
+### Question 5
+
+**Which force becomes dominant at high vehicle speeds in EV performance calculations?**
+
+- A) Rolling resistance
+- B) Gradient force
+- C) Aerodynamic drag
+- D) Acceleration force
+
+**Correct Answer:** C) Aerodynamic drag
+
+**Explanation:**  
+Aerodynamic drag is proportional to V², so it increases rapidly with speed and dominates at high velocities.
+
+---
+
+### Question 6
+
+**In a hybrid electric vehicle (HEV), which configuration allows both the engine and motor to independently drive the wheels?**
+
+- A) Series hybrid
+- B) Parallel hybrid
+- C) Mild hybrid
+- D) Fuel cell hybrid
+
+**Correct Answer:** B) Parallel hybrid
+
+**Explanation:**  
+In a parallel hybrid, both the IC engine and electric motor are mechanically connected to the drivetrain and can drive the wheels.
+
+---
+
+### Question 7
+
+**Which of the following is NOT a function of the Battery Management System (BMS)?**
+
+- A) Cell balancing
+- B) Voltage monitoring
+- C) Fuel injection control
+- D) Temperature monitoring
+
+**Correct Answer:** C) Fuel injection control
+
+**Explanation:**  
+Fuel injection is related to IC engines, not EVs. BMS handles battery-related parameters like voltage, current, temperature, and balancing.
+
+---
+
+### Question 8
+
+**What is the primary advantage of Silicon Carbide (SiC) MOSFETs in EV power electronics?**
+
+- A) Lower switching frequency
+- B) Higher losses
+- C) Higher efficiency and faster switching
+- D) Larger size
+
+**Correct Answer:** C) Higher efficiency and faster switching
+
+**Explanation:**  
+SiC MOSFETs offer high efficiency, high-temperature operation, and faster switching, making them ideal for EV inverters.
+
+---
+
+### Question 9
+
+**Which charging level is most suitable for highway fast charging of EVs?**
+
+- A) Level 1
+- B) Level 2
+- C) Level 3 (DC Fast Charging)
+- D) Wireless charging
+
+**Correct Answer:** C) Level 3 (DC Fast Charging)
+
+**Explanation:**  
+Level 3 charging supplies DC directly to the battery, enabling very fast charging, ideal for long-distance travel.
+
+---
+
+### Question 10
+
+**The total tractive effort required to move an EV is given by:**
+
+- A) Only rolling resistance
+- B) Only aerodynamic drag
+- C) Sum of multiple forces acting on the vehicle
+- D) Only acceleration force
+
+**Correct Answer:** C) Sum of multiple forces acting on the vehicle
+
+**Explanation:**  
+Total tractive effort includes rolling resistance, aerodynamic drag, gradient resistance, and acceleration force:
+
+```text
+Ft = Frr + Fad + Fg + Fa
 ```
 
 ---
 
-## Expert Design
+### Question 11
 
-| Application | Technology |
-|-------------|-----------|
-| Filters | Active components |
-| HVDC | VSC, LCC converters |
-| Motors | Vector control |
-| Power | Renewable integration |
-| Protection | Microprocessor relays |
+**In a medium transmission line model, which representation is most accurate for including shunt capacitance?**
 
-**Week 4 Expert Level:** Industrial system design competency achieved
+- A) Series impedance only
+- B) π-model
+- C) Single reactance model
+- D) Ideal transformer model
+
+**Correct Answer:** B) π-model
+
+**Explanation:**  
+Medium lines (80–250 km) consider capacitance. The π-model distributes capacitance equally at both ends, giving better accuracy than simple series models.
+
+---
+
+### Question 12
+
+**For a synchronous generator, the negative sequence impedance is:**
+
+- A) Zero
+- B) Infinite
+- C) Equal or approximately equal to positive sequence impedance
+- D) Much smaller than positive sequence impedance
+
+**Correct Answer:** C) Equal or approximately equal to positive sequence impedance
+
+**Explanation:**  
+Negative sequence currents produce reverse rotating fields and heating, but impedance is usually similar to positive sequence impedance.
+
+---
+
+### Question 13
+
+**In a transmission line, the zero-sequence impedance is generally:**
+
+- A) Equal to positive sequence impedance
+- B) Less than positive sequence impedance
+- C) Greater than positive sequence impedance
+- D) Zero
+
+**Correct Answer:** C) Greater than positive sequence impedance
+
+**Explanation:**  
+Zero-sequence current flows through the earth return path, which has higher resistance, making Z0 > Z1.
+
+---
+
+### Question 14
+
+**In a single line-to-ground (LG) fault, the sequence networks are connected as:**
+
+- A) All in parallel
+- B) Positive only
+- C) Positive and negative in parallel
+- D) Positive, negative, and zero in series
+
+**Correct Answer:** D) Positive, negative, and zero in series
+
+**Explanation:**  
+LG fault involves all three sequence components, and their networks are connected in series for analysis.
+
+---
+
+### Question 15
+
+**A solid (bolted) fault in a power system implies:**
+
+- A) Infinite fault impedance
+- B) Zero fault impedance
+- C) High resistance fault
+- D) Only reactive impedance present
+
+**Correct Answer:** B) Zero fault impedance
+
+**Explanation:**  
+In a solid fault, Zf = 0, leading to maximum possible fault current limited only by system impedance.
+
+---
+
+### Question 16
+
+**In Ybus formation using direct inspection method, the off-diagonal elements are:**
+
+- A) Sum of admittances at a bus
+- B) Negative of admittance between buses
+- C) Always zero
+- D) Equal to impedance
+
+**Correct Answer:** B) Negative of admittance between buses
+
+**Explanation:**  
+Off-diagonal elements represent mutual connection between buses and are negative of line admittance.
+
+---
+
+### Question 17
+
+**Which method is preferred for large power system load flow analysis due to fast convergence?**
+
+- A) Gauss-Seidel method
+- B) Newton-Raphson method
+- C) Direct method
+- D) Iterative substitution method
+
+**Correct Answer:** B) Newton-Raphson method
+
+**Explanation:**  
+Newton-Raphson has quadratic convergence, making it faster and more accurate for large systems compared to Gauss-Seidel.
+
+---
+
+### Question 18
+
+**According to Equal Area Criterion, the system remains stable if:**
+
+- A) Accelerating area > Decelerating area
+- B) Accelerating area < Decelerating area
+- C) Accelerating area = Decelerating area
+- D) Both areas are zero
+
+**Correct Answer:** C) Accelerating area = Decelerating area
+
+**Explanation:**  
+For stability, energy gained during acceleration must equal energy lost during deceleration, i.e., A1 = A2.
+
+---
+
+### Question 19
+
+**In a power system, which type of bus has specified real power (P) and voltage magnitude (V), while reactive power (Q) and voltage angle (δ) are unknown?**
+
+- A) Slack Bus
+- B) PQ Bus
+- C) PV Bus
+- D) Reference Bus
+
+**Correct Answer:** C) PV Bus
+
+**Explanation:**  
+In a PV (generator) bus, the known quantities are active power (P) and voltage magnitude (V), while the unknowns are reactive power (Q) and voltage angle (δ). This reduces the number of unknowns in load flow analysis.
+
+---
+
+### Question 20
+
+**In a line-to-line (LL) fault, which sequence components are present and how are their networks connected?**
+
+- A) Positive, negative, and zero sequence in series
+- B) Only positive sequence present
+- C) Positive and negative sequence in parallel, zero sequence absent
+- D) Positive sequence only in series with zero sequence
+
+**Correct Answer:** C) Positive and negative sequence in parallel, zero sequence absent
+
+**Explanation:**  
+In an LL fault, zero-sequence current is zero because there is no ground path, so only positive and negative sequence components exist. Their networks are connected in parallel to satisfy boundary conditions, which simplifies analysis compared to LG and LLG faults.
+
+---
+
+### Question 21
+
+**In a CMOS inverter, μn = 2.5μp, VDD = 5 V, Vtn = |Vtp| = 0.7 V. For a symmetric inverter (Vm = VDD/2), what should be the ratio (W/L)p/(W/L)n?**
+
+- A) 1.25
+- B) 2.5
+- C) 5
+- D) 6.25
+
+**Correct Answer:** B) 2.5
+
+**Explanation:**  
+For a symmetric inverter:
+
+```text
+(W/L)p / (W/L)n = μn / μp = 2.5
+```
+
+---
+
+### Question 22
+
+**A dynamic logic gate has Cout = 30 fF and Cx = 20 fF. If VDD = 1.2 V, find the output voltage after charge sharing.**
+
+- A) 0.48 V
+- B) 0.60 V
+- C) 0.72 V
+- D) 1.00 V
+
+**Correct Answer:** C) 0.72 V
+
+**Explanation:**  
+
+```text
+Vout = VDD × Cout / (Cout + Cx)
+     = 1.2 × 30/(30+20)
+     = 0.72 V
+```
+
+---
+
+### Question 23
+
+**Which MOSFET non-ideality causes drain current to increase in saturation as VDS increases?**
+
+- A) Body Effect
+- B) Subthreshold Conduction
+- C) Channel Length Modulation
+- D) Velocity Saturation
+
+**Correct Answer:** C) Channel Length Modulation
+
+**Explanation:**  
+Increase in VDS reduces effective channel length, causing drain current to increase slightly.
+
+---
+
+### Question 24
+
+**In a 6T SRAM cell, which condition is required for read stability?**
+
+- A) Pull-up transistor stronger than access transistor
+- B) Access transistor stronger than pull-down transistor
+- C) Pull-down transistor stronger than access transistor
+- D) All transistors equal in size
+
+**Correct Answer:** C) Pull-down transistor stronger than access transistor
+
+**Explanation:**  
+For stable read operation:
+
+```text
+CR = βdriver / βaccess > 1.5
+```
+
+---
+
+### Question 25
+
+**Which statement is true about Domino Logic?**
+
+- A) Output can transition both HIGH→LOW and LOW→HIGH during evaluation
+- B) It completely eliminates charge leakage
+- C) Every dynamic stage is followed by a static inverter
+- D) It uses both pMOS and nMOS evaluation networks simultaneously
+
+**Correct Answer:** C) Every dynamic stage is followed by a static inverter
+
+**Explanation:**  
+The inverter ensures monotonic operation and allows cascading of dynamic logic stages.
+
+---
+
+### Question 26
+
+**A 3-phase synchronous generator has positive, negative and zero sequence reactances of 0.2 pu, 0.15 pu and 0.05 pu respectively. If a single line-to-ground fault occurs at its terminals with fault impedance Zf = 0, find the fault current.**
+
+- A) 2.50 pu
+- B) 3.75 pu
+- C) 4.62 pu
+- D) 7.50 pu
+
+**Correct Answer:** B) 3.75 pu
+
+**Explanation:**  
+For LG fault:
+
+```text
+If = 3E / (Z1 + Z2 + Z0)
+   = 3 × 1 / (0.2 + 0.15 + 0.05)
+   = 3 / 0.4
+   = 7.5 pu
+```
+
+Fault current in faulted phase:
+
+```text
+Ia = 7.5 / 2 = 3.75 pu
+```
+
+---
+
+### Question 27
+
+**A power system has inertia constant H = 5 MJ/MVA operating at 50 Hz. If accelerating power is 0.4 pu, determine the initial rotor acceleration.**
+
+- A) 3.14 rad/s²
+- B) 6.28 rad/s²
+- C) 12.57 rad/s²
+- D) 25.13 rad/s²
+
+**Correct Answer:** C) 12.57 rad/s²
+
+**Explanation:**  
+
+```text
+ωs = 2πf = 2 × 3.14 × 50 = 314 rad/s
+
+d²δ/dt² = (ωs / 2H) × Pa
+        = (314 / 10) × 0.4
+        = 12.57 rad/s²
+```
+
+---
+
+### Question 28
+
+**In a Newton-Raphson load flow study of an n-bus system, if there are m PV buses and one slack bus, the number of unknown variables is:**
+
+- A) 2(n−1)
+- B) 2n−m−2
+- C) 2n−m−1
+- D) 2(n−m)
+
+**Correct Answer:** B) 2n−m−2
+
+**Explanation:**  
+Unknown voltage angles = n − 1.  
+Unknown voltage magnitudes = n − m − 1.
+
+Total unknowns:
+
+```text
+= (n − 1) + (n − m − 1)
+= 2n − m − 2
+```
+
+---
+
+### Question 29
+
+**A transmission line has ABCD constants A = D = 0.9∠2° and B = 100∠80° Ω. If receiving-end voltage becomes greater than sending-end voltage under light load conditions, this phenomenon is called:**
+
+- A) Ferranti Effect
+- B) Skin Effect
+- C) Corona Effect
+- D) Proximity Effect
+
+**Correct Answer:** A) Ferranti Effect
+
+**Explanation:**  
+In lightly loaded long transmission lines, line capacitance causes receiving-end voltage to become greater than sending-end voltage. This is called the Ferranti Effect.
+
+---
+
+### Question 30
+
+**Which bus type has specified active power (P) and reactive power (Q), while voltage magnitude (V) and angle (δ) are unknown?**
+
+- A) Slack Bus
+- B) PV Bus
+- C) PQ Bus
+- D) Reference Bus
+
+**Correct Answer:** C) PQ Bus
+
+**Explanation:**  
+PQ Bus (Load Bus): the known quantities are P and Q, while the unknowns are V and δ. Therefore, the PQ bus is called a load bus.
