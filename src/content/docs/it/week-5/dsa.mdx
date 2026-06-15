@@ -3,58 +3,4243 @@ title: DSA - Week 5
 description: Dynamic Programming
 ---
 
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+## 1. Trees and Graphs Fundamentals
+
+### Trees
+A **tree** is a hierarchical data structure with the following properties:
+- Acyclic connected graph
+- Has exactly one path between any two nodes
+- Has n nodes and n-1 edges
+- Has a root node (in most cases)
+- Has leaf nodes (nodes with no children)
+
+**Key Terminologies:**
+- **Root**: Top node with no parent
+- **Parent/Child**: Hierarchical relationship
+- **Sibling**: Nodes with the same parent
+- **Leaf**: Node with no children
+- **Height**: Maximum distance from root to leaf
+- **Depth**: Distance of a node from root
+- **Subtree**: Tree formed by a node and its descendants
+
+### Graphs
+A **graph** is a collection of nodes (vertices) and edges connecting them.
+
+**Types of Graphs:**
+1. **Directed Graph (Digraph)**: Edges have direction (u → v)
+2. **Undirected Graph**: Edges have no direction (u — v)
+3. **Weighted Graph**: Edges have weights/costs
+4. **Unweighted Graph**: All edges have equal weight
+5. **Cyclic Graph**: Contains at least one cycle
+6. **Acyclic Graph**: Contains no cycles
+7. **Connected Graph**: Path exists between every pair of vertices
+8. **Disconnected Graph**: Some vertices have no path between them
+
+---
+
+## 2. Graph Representation 
+
+### Adjacency Matrix
+Represents graph using a 2D array where mat[i][j] = weight of edge from i to j.
+<Tabs>
+  <TabItem label="C++">
+```cpp
+#include <iostream>
+#include <vector>
+using namespace std;
+
+// Adjacency Matrix for Undirected Graph
+class GraphMatrix {
+private:
+    int vertices;
+    vector<vector<int>> matrix;
+
+public:
+    GraphMatrix(int v) {
+        vertices = v;
+        matrix.resize(vertices, vector<int>(vertices, 0));
+    }
+
+    void addEdge(int u, int v, int weight = 1) {
+        matrix[u][v] = weight;
+        matrix[v][u] = weight; // For undirected graph
+    }
+
+    void display() {
+        for (const auto &row : matrix) {
+            for (int val : row) {
+                cout << val << " ";
+            }
+            cout << endl;
+        }
+    }
+};
+
+// Time Complexity: O(1) for edge lookup
+// Space Complexity: O(V²)
+```
+  </TabItem>
+  <TabItem label="Java">
+```java
+import java.util.Arrays;
+
+// Adjacency Matrix for Undirected Graph
+public class GraphMatrix {
+
+    private int vertices;
+    private int[][] matrix;
+
+    public GraphMatrix(int vertices) {
+        this.vertices = vertices;
+        matrix = new int[vertices][vertices];
+    }
+
+    public void addEdge(int u, int v, int weight) {
+        matrix[u][v] = weight;
+        matrix[v][u] = weight; // For undirected graph
+    }
+
+    public void display() {
+        for (int[] row : matrix) {
+            System.out.println(Arrays.toString(row));
+        }
+    }
+
+    public static void main(String[] args) {
+        GraphMatrix graph = new GraphMatrix(5);
+
+        graph.addEdge(0, 1, 1);
+        graph.addEdge(1, 2, 1);
+        graph.addEdge(3, 4, 1);
+
+        graph.display();
+    }
+}
+
+// Time Complexity: O(1) for edge lookup
+// Space Complexity: O(V²)
+```
+  </TabItem>
+  <TabItem label="Python">
+```python
+# Adjacency Matrix for Undirected Graph
+
+class GraphMatrix:
+    def __init__(self, vertices):
+        self.vertices = vertices
+        self.matrix = [[0 for _ in range(vertices)] for _ in range(vertices)]
+
+    def add_edge(self, u, v, weight=1):
+        self.matrix[u][v] = weight
+        self.matrix[v][u] = weight  # For undirected graph
+
+    def display(self):
+        for row in self.matrix:
+            print(row)
 
 
-## Dynamic Programming
+# Time Complexity: O(1) for edge lookup
+# Space Complexity: O(V²)
+```
+  </TabItem>
+</Tabs>
 
-Dynamic Programming (DP) solves problems by breaking into overlapping subproblems.
 
-### Optimal Substructure
+### Adjacency List
+Represents graph using a map/array of lists where each vertex has a list of adjacent vertices.
+<Tabs>
+  <TabItem label="C++">
+```cpp
+#include <iostream>
+#include <vector>
+using namespace std;
 
-Solution to problem depends on solutions to subproblems.
+// Adjacency List for Directed Graph
+class GraphList {
+private:
+    int vertices;
+    vector<vector<pair<int, int>>> adjacencyList;
 
-### Overlapping Subproblems
+public:
+    GraphList(int v) {
+        vertices = v;
+        adjacencyList.resize(vertices);
+    }
 
-Same subproblems solved repeatedly.
+    void addEdge(int u, int v, int weight = 1) {
+        adjacencyList[u].push_back({v, weight});
 
-### Approaches
+        // For undirected graph:
+        // adjacencyList[v].push_back({u, weight});
+    }
 
-1. **Top-Down (Memoization)**
-   - Recursion with caching
-   - Solve subproblems on demand
+    void display() {
+        for (int i = 0; i < vertices; i++) {
+            cout << i << " -> ";
+            for (auto edge : adjacencyList[i]) {
+                cout << edge.first << " ";
+            }
+            cout << endl;
+        }
+    }
+};
 
-2. **Bottom-Up (Tabulation)**
-   - Iterative approach
-   - Build solution bottom-up
+// Time Complexity: O(V + E) to traverse
+// Space Complexity: O(V + E)
+```
+  </TabItem>
+  <TabItem label="Java">
+```java
+import java.util.ArrayList;
+import java.util.List;
 
-### Classic DP Problems
+// Adjacency List for Directed Graph
+public class GraphList {
 
-1. **Fibonacci**
-   - Recursive: O(2ⁿ)
-   - DP: O(n)
+    static class Edge {
+        int vertex;
+        int weight;
 
-2. **0/1 Knapsack**
-   - Optimize item selection
+        Edge(int vertex, int weight) {
+            this.vertex = vertex;
+            this.weight = weight;
+        }
+    }
 
-3. **Longest Common Subsequence**
-   - Compare two sequences
+    private int vertices;
+    private List<List<Edge>> adjacencyList;
 
-4. **Longest Increasing Subsequence**
-   - Find longest ordered subsequence
+    public GraphList(int vertices) {
+        this.vertices = vertices;
+        adjacencyList = new ArrayList<>();
 
-5. **Coin Change**
-   - Minimum coins for amount
+        for (int i = 0; i < vertices; i++) {
+            adjacencyList.add(new ArrayList<>());
+        }
+    }
 
-### This Week
+    public void addEdge(int u, int v, int weight) {
+        adjacencyList.get(u).add(new Edge(v, weight));
 
-- Identifying DP problems
-- Memoization technique
-- Tabulation approach
-- State definition and transitions
-- Time and space optimization
+        // For undirected graph:
+        // adjacencyList.get(v).add(new Edge(u, weight));
+    }
 
-### Practice Problems
+    public void display() {
+        for (int i = 0; i < vertices; i++) {
+            System.out.print(i + " -> ");
 
-- Classic DP problems
-- Interview DP questions
-- Optimization techniques
+            for (Edge edge : adjacencyList.get(i)) {
+                System.out.print(edge.vertex + " ");
+            }
+
+            System.out.println();
+        }
+    }
+
+    public static void main(String[] args) {
+        GraphList graph = new GraphList(5);
+
+        graph.addEdge(0, 1, 1);
+        graph.addEdge(0, 2, 1);
+        graph.addEdge(1, 3, 1);
+        graph.addEdge(2, 4, 1);
+
+        graph.display();
+    }
+}
+
+// Time Complexity: O(V + E) to traverse
+// Space Complexity: O(V + E)
+```
+  </TabItem>
+  <TabItem label="Python">
+```python
+# Adjacency List for Directed Graph
+
+class GraphList:
+    def __init__(self, vertices):
+        self.vertices = vertices
+        self.adjacency_list = {i: [] for i in range(vertices)}
+
+    def add_edge(self, u, v, weight=1):
+        self.adjacency_list[u].append((v, weight))
+
+        # For undirected graph:
+        # self.adjacency_list[v].append((u, weight))
+
+    def display(self):
+        for vertex in self.adjacency_list:
+            neighbors = [edge[0] for edge in self.adjacency_list[vertex]]
+            print(f"{vertex} -> {neighbors}")
+
+
+# Time Complexity: O(V + E) to traverse
+# Space Complexity: O(V + E)
+```
+  </TabItem>
+</Tabs>
+
+
+### Comparison
+
+| Aspect | Adjacency Matrix | Adjacency List |
+|--------|------------------|-----------------|
+| Edge Lookup | O(1) | O(degree) |
+| Insert Edge | O(1) | O(1) |
+| Space | O(V²) | O(V + E) |
+| Dense Graphs | Better | Worse |
+| Sparse Graphs | Worse | Better |
+
+---
+
+## 3. Depth First Search (DFS) 
+
+DFS explores as far as possible along each branch before backtracking. It uses a **stack** (either explicit or recursive).
+
+### Recursive DFS Implementation
+<Tabs>
+  <TabItem label="C++">
+```cpp
+#include <iostream>
+#include <vector>
+using namespace std;
+
+class DFSGraph {
+private:
+    int vertices;
+    vector<vector<int>> adjacencyList;
+
+    void dfsUtil(int vertex, vector<bool> &visited, vector<int> &result) {
+        visited[vertex] = true;
+        result.push_back(vertex);
+
+        for (int neighbor : adjacencyList[vertex]) {
+            if (!visited[neighbor]) {
+                dfsUtil(neighbor, visited, result);
+            }
+        }
+    }
+
+public:
+    DFSGraph(int v) {
+        vertices = v;
+        adjacencyList.resize(vertices);
+    }
+
+    void addEdge(int u, int v) {
+        adjacencyList[u].push_back(v);
+    }
+
+    vector<int> dfs(int startVertex = 0) {
+        vector<bool> visited(vertices, false);
+        vector<int> result;
+
+        dfsUtil(startVertex, visited, result);
+        return result;
+    }
+};
+
+// Example Usage
+int main() {
+    DFSGraph graph(5);
+
+    graph.addEdge(0, 1);
+    graph.addEdge(0, 2);
+    graph.addEdge(1, 3);
+    graph.addEdge(2, 4);
+
+    vector<int> result = graph.dfs(0);
+
+    for (int node : result) {
+        cout << node << " ";
+    }
+
+    return 0;
+}
+```
+  </TabItem>
+  <TabItem label="Java">
+```java
+import java.util.ArrayList;
+import java.util.List;
+
+public class DFSGraph {
+
+    private int vertices;
+    private List<List<Integer>> adjacencyList;
+
+    public DFSGraph(int vertices) {
+        this.vertices = vertices;
+        adjacencyList = new ArrayList<>();
+
+        for (int i = 0; i < vertices; i++) {
+            adjacencyList.add(new ArrayList<>());
+        }
+    }
+
+    public void addEdge(int u, int v) {
+        adjacencyList.get(u).add(v);
+    }
+
+    private void dfsUtil(int vertex, boolean[] visited, List<Integer> result) {
+        visited[vertex] = true;
+        result.add(vertex);
+
+        for (int neighbor : adjacencyList.get(vertex)) {
+            if (!visited[neighbor]) {
+                dfsUtil(neighbor, visited, result);
+            }
+        }
+    }
+
+    public List<Integer> dfs(int startVertex) {
+        boolean[] visited = new boolean[vertices];
+        List<Integer> result = new ArrayList<>();
+
+        dfsUtil(startVertex, visited, result);
+        return result;
+    }
+
+    public static void main(String[] args) {
+        DFSGraph graph = new DFSGraph(5);
+
+        graph.addEdge(0, 1);
+        graph.addEdge(0, 2);
+        graph.addEdge(1, 3);
+        graph.addEdge(2, 4);
+
+        System.out.println(graph.dfs(0));
+    }
+}
+```
+  </TabItem>
+  <TabItem label="Python">
+```python
+class DFSGraph:
+    def __init__(self, vertices):
+        self.vertices = vertices
+        self.adjacency_list = {i: [] for i in range(vertices)}
+
+    def add_edge(self, u, v):
+        self.adjacency_list[u].append(v)
+
+    def dfs_util(self, vertex, visited, result):
+        visited[vertex] = True
+        result.append(vertex)
+
+        for neighbor in self.adjacency_list[vertex]:
+            if not visited[neighbor]:
+                self.dfs_util(neighbor, visited, result)
+
+    def dfs(self, start_vertex=0):
+        visited = [False] * self.vertices
+        result = []
+
+        self.dfs_util(start_vertex, visited, result)
+        return result
+
+
+# Example Usage
+graph = DFSGraph(5)
+
+graph.add_edge(0, 1)
+graph.add_edge(0, 2)
+graph.add_edge(1, 3)
+graph.add_edge(2, 4)
+
+print(graph.dfs(0))  # [0, 1, 3, 2, 4]
+```
+  </TabItem>
+</Tabs>
+
+
+---
+
+### Time Complexity
+
+- **DFS Traversal:** `O(V + E)`
+
+### Space Complexity
+
+- **Visited Array:** `O(V)`
+- **Recursion Stack:** `O(V)` (worst case)
+- **Overall:** `O(V)`
+
+### Iterative DFS Implementation
+<Tabs>
+  <TabItem label="C++">
+```cpp
+vector<int> dfsIterative(int startVertex) {
+    vector<bool> visited(vertices, false);
+    vector<int> result;
+    stack<int> st;
+
+    st.push(startVertex);
+    visited[startVertex] = true;
+
+    while (!st.empty()) {
+        int vertex = st.top();
+        st.pop();
+
+        result.push_back(vertex);
+
+        for (int neighbor : adjacencyList[vertex]) {
+            if (!visited[neighbor]) {
+                visited[neighbor] = true;
+                st.push(neighbor);
+            }
+        }
+    }
+
+    return result;
+}
+```
+  </TabItem>
+  <TabItem label="Java">
+```java
+public List<Integer> dfsIterative(int startVertex) {
+    boolean[] visited = new boolean[vertices];
+    Stack<Integer> stack = new Stack<>();
+    List<Integer> result = new ArrayList<>();
+
+    stack.push(startVertex);
+    visited[startVertex] = true;
+
+    while (!stack.isEmpty()) {
+        int vertex = stack.pop();
+        result.add(vertex);
+
+        for (int neighbor : adjacencyList.get(vertex)) {
+            if (!visited[neighbor]) {
+                visited[neighbor] = true;
+                stack.push(neighbor);
+            }
+        }
+    }
+
+    return result;
+}
+```
+  </TabItem>
+  <TabItem label="Python">
+```python
+def dfs_iterative(self, start_vertex):
+    visited = [False] * self.vertices
+    stack = [start_vertex]
+    result = []
+
+    visited[start_vertex] = True
+
+    while stack:
+        vertex = stack.pop()
+        result.append(vertex)
+
+        for neighbor in self.adjacency_list[vertex]:
+            if not visited[neighbor]:
+                visited[neighbor] = True
+                stack.append(neighbor)
+
+    return result
+```
+  </TabItem>
+</Tabs>
+
+
+---
+
+### Time Complexity
+
+- **DFS Traversal:** `O(V + E)`
+
+### Space Complexity
+
+- **Visited Array:** `O(V)`
+- **Stack:** `O(V)` (worst case)
+- **Overall:** `O(V)`
+
+### Applications of DFS
+- Detecting cycles in a graph
+- Topological sorting
+- Finding connected components
+- Solving puzzles and mazes
+- Detecting strongly connected components
+
+### Complexity Analysis
+- **Time Complexity**: O(V + E) where V is vertices and E is edges
+- **Space Complexity**: O(V) for visited array + O(V) for recursion stack = O(V)
+
+---
+
+## 4. Breadth First Search (BFS) 
+
+BFS explores vertices level by level using a **queue**. Useful for finding shortest paths in unweighted graphs.
+
+### BFS Implementation
+<Tabs>
+  <TabItem label="C++">
+```cpp
+#include <iostream>
+#include <vector>
+#include <queue>
+using namespace std;
+
+class BFSGraph {
+private:
+    int vertices;
+    vector<vector<int>> adjacencyList;
+
+public:
+    BFSGraph(int v) {
+        vertices = v;
+        adjacencyList.resize(vertices);
+    }
+
+    void addEdge(int u, int v) {
+        adjacencyList[u].push_back(v);
+        adjacencyList[v].push_back(u); // For undirected graph
+    }
+
+    vector<int> bfs(int startVertex) {
+        vector<bool> visited(vertices, false);
+        queue<int> q;
+        vector<int> result;
+
+        visited[startVertex] = true;
+        q.push(startVertex);
+
+        while (!q.empty()) {
+            int vertex = q.front();
+            q.pop();
+
+            result.push_back(vertex);
+
+            for (int neighbor : adjacencyList[vertex]) {
+                if (!visited[neighbor]) {
+                    visited[neighbor] = true;
+                    q.push(neighbor);
+                }
+            }
+        }
+
+        return result;
+    }
+};
+
+// Example Usage
+int main() {
+    BFSGraph graph(6);
+
+    graph.addEdge(0, 1);
+    graph.addEdge(0, 2);
+    graph.addEdge(1, 3);
+    graph.addEdge(2, 4);
+    graph.addEdge(3, 5);
+
+    vector<int> result = graph.bfs(0);
+
+    for (int node : result) {
+        cout << node << " ";
+    }
+
+    return 0;
+}
+```
+  </TabItem>
+  <TabItem label="Java">
+```java
+import java.util.*;
+
+public class BFSGraph {
+
+    private int vertices;
+    private List<List<Integer>> adjacencyList;
+
+    public BFSGraph(int vertices) {
+        this.vertices = vertices;
+        adjacencyList = new ArrayList<>();
+
+        for (int i = 0; i < vertices; i++) {
+            adjacencyList.add(new ArrayList<>());
+        }
+    }
+
+    public void addEdge(int u, int v) {
+        adjacencyList.get(u).add(v);
+        adjacencyList.get(v).add(u); // For undirected graph
+    }
+
+    public List<Integer> bfs(int startVertex) {
+        boolean[] visited = new boolean[vertices];
+        Queue<Integer> queue = new LinkedList<>();
+        List<Integer> result = new ArrayList<>();
+
+        visited[startVertex] = true;
+        queue.offer(startVertex);
+
+        while (!queue.isEmpty()) {
+            int vertex = queue.poll();
+            result.add(vertex);
+
+            for (int neighbor : adjacencyList.get(vertex)) {
+                if (!visited[neighbor]) {
+                    visited[neighbor] = true;
+                    queue.offer(neighbor);
+                }
+            }
+        }
+
+        return result;
+    }
+
+    public static void main(String[] args) {
+        BFSGraph graph = new BFSGraph(6);
+
+        graph.addEdge(0, 1);
+        graph.addEdge(0, 2);
+        graph.addEdge(1, 3);
+        graph.addEdge(2, 4);
+        graph.addEdge(3, 5);
+
+        System.out.println(graph.bfs(0));
+    }
+}
+```
+  </TabItem>
+  <TabItem label="Python">
+```python
+from collections import deque
+
+class BFSGraph:
+    def __init__(self, vertices):
+        self.vertices = vertices
+        self.adjacency_list = {i: [] for i in range(vertices)}
+
+    def add_edge(self, u, v):
+        self.adjacency_list[u].append(v)
+        self.adjacency_list[v].append(u)  # For undirected graph
+
+    def bfs(self, start_vertex):
+        visited = [False] * self.vertices
+        queue = deque([start_vertex])
+        result = []
+
+        visited[start_vertex] = True
+
+        while queue:
+            vertex = queue.popleft()  # Dequeue
+            result.append(vertex)
+
+            for neighbor in self.adjacency_list[vertex]:
+                if not visited[neighbor]:
+                    visited[neighbor] = True
+                    queue.append(neighbor)  # Enqueue
+
+        return result
+
+
+# Example Usage
+graph = BFSGraph(6)
+
+graph.add_edge(0, 1)
+graph.add_edge(0, 2)
+graph.add_edge(1, 3)
+graph.add_edge(2, 4)
+graph.add_edge(3, 5)
+
+print(graph.bfs(0))  # [0, 1, 2, 3, 4, 5]
+```
+  </TabItem>
+</Tabs>
+
+
+---
+
+### Time Complexity
+
+- **BFS Traversal:** `O(V + E)`
+
+### Space Complexity
+
+- **Visited Array:** `O(V)`
+- **Queue:** `O(V)` (worst case)
+- **Overall:** `O(V)`
+
+### BFS for Shortest Path
+<Tabs>
+  <TabItem label="C++">
+```cpp
+vector<int> shortestPath(int start, int end) {
+    vector<bool> visited(vertices, false);
+    vector<int> parent(vertices, -1);
+    queue<int> q;
+
+    visited[start] = true;
+    q.push(start);
+
+    while (!q.empty()) {
+        int vertex = q.front();
+        q.pop();
+
+        if (vertex == end)
+            break;
+
+        for (int neighbor : adjacencyList[vertex]) {
+            if (!visited[neighbor]) {
+                visited[neighbor] = true;
+                parent[neighbor] = vertex;
+                q.push(neighbor);
+            }
+        }
+    }
+
+    if (!visited[end])
+        return {};
+
+    vector<int> path;
+
+    for (int current = end; current != -1; current = parent[current]) {
+        path.insert(path.begin(), current);
+    }
+
+    return path;
+}
+```
+  </TabItem>
+  <TabItem label="Java">
+```java
+public List<Integer> shortestPath(int start, int end) {
+
+    boolean[] visited = new boolean[vertices];
+    int[] parent = new int[vertices];
+    Arrays.fill(parent, -1);
+
+    Queue<Integer> queue = new LinkedList<>();
+
+    visited[start] = true;
+    queue.offer(start);
+
+    while (!queue.isEmpty()) {
+        int vertex = queue.poll();
+
+        if (vertex == end) {
+            break;
+        }
+
+        for (int neighbor : adjacencyList.get(vertex)) {
+            if (!visited[neighbor]) {
+                visited[neighbor] = true;
+                parent[neighbor] = vertex;
+                queue.offer(neighbor);
+            }
+        }
+    }
+
+    if (!visited[end]) {
+        return new ArrayList<>();
+    }
+
+    List<Integer> path = new ArrayList<>();
+
+    for (int current = end; current != -1; current = parent[current]) {
+        path.add(0, current);
+    }
+
+    return path;
+}
+```
+  </TabItem>
+  <TabItem label="Python">
+```python
+from collections import deque
+
+def shortest_path(self, start, end):
+    visited = [False] * self.vertices
+    parent = [-1] * self.vertices
+    queue = deque([start])
+
+    visited[start] = True
+
+    while queue:
+        vertex = queue.popleft()
+
+        if vertex == end:
+            break
+
+        for neighbor in self.adjacency_list[vertex]:
+            if not visited[neighbor]:
+                visited[neighbor] = True
+                parent[neighbor] = vertex
+                queue.append(neighbor)
+
+    # No path exists
+    if not visited[end]:
+        return []
+
+    # Reconstruct path
+    path = []
+    current = end
+
+    while current != -1:
+        path.insert(0, current)
+        current = parent[current]
+
+    return path
+```
+  </TabItem>
+</Tabs>
+
+
+---
+
+### Time Complexity
+
+- **BFS Traversal:** `O(V + E)`
+- **Path Reconstruction:** `O(V)`
+- **Overall:** `O(V + E)`
+
+### Space Complexity
+
+- **Visited Array:** `O(V)`
+- **Parent Array:** `O(V)`
+- **Queue:** `O(V)`
+- **Path Array:** `O(V)`
+- **Overall:** `O(V)`
+
+### Applications of BFS
+- Finding shortest path in unweighted graphs
+- Level-order traversal of trees
+- Social network analysis (friend recommendations)
+- Garbage collection algorithms
+- Broadcasting in networks
+
+### Complexity Analysis
+- **Time Complexity**: O(V + E)
+- **Space Complexity**: O(V) for visited array and queue
+
+---
+
+## 5. Tree Traversals 
+
+### Binary Tree Node Structure
+<Tabs>
+  <TabItem label="C++">
+```cpp
+#include <iostream>
+#include <vector>
+#include <queue>
+using namespace std;
+
+class TreeNode {
+public:
+    int val;
+    TreeNode* left;
+    TreeNode* right;
+
+    TreeNode(int value = 0) {
+        val = value;
+        left = nullptr;
+        right = nullptr;
+    }
+};
+
+class BinaryTree {
+public:
+    // In-Order Traversal
+    void inOrder(TreeNode* node, vector<int>& result) {
+        if (node == nullptr)
+            return;
+
+        inOrder(node->left, result);
+        result.push_back(node->val);
+        inOrder(node->right, result);
+    }
+
+    // Pre-Order Traversal
+    void preOrder(TreeNode* node, vector<int>& result) {
+        if (node == nullptr)
+            return;
+
+        result.push_back(node->val);
+        preOrder(node->left, result);
+        preOrder(node->right, result);
+    }
+
+    // Post-Order Traversal
+    void postOrder(TreeNode* node, vector<int>& result) {
+        if (node == nullptr)
+            return;
+
+        postOrder(node->left, result);
+        postOrder(node->right, result);
+        result.push_back(node->val);
+    }
+
+    // Level-Order Traversal
+    vector<vector<int>> levelOrder(TreeNode* root) {
+        vector<vector<int>> result;
+
+        if (root == nullptr)
+            return result;
+
+        queue<TreeNode*> q;
+        q.push(root);
+
+        while (!q.empty()) {
+            int levelSize = q.size();
+            vector<int> currentLevel;
+
+            for (int i = 0; i < levelSize; i++) {
+                TreeNode* node = q.front();
+                q.pop();
+
+                currentLevel.push_back(node->val);
+
+                if (node->left)
+                    q.push(node->left);
+
+                if (node->right)
+                    q.push(node->right);
+            }
+
+            result.push_back(currentLevel);
+        }
+
+        return result;
+    }
+};
+```
+  </TabItem>
+  <TabItem label="Java">
+```java
+import java.util.*;
+
+class TreeNode {
+    int val;
+    TreeNode left;
+    TreeNode right;
+
+    TreeNode(int val) {
+        this.val = val;
+    }
+}
+
+class BinaryTree {
+
+    // In-Order Traversal
+    public List<Integer> inOrder(TreeNode node, List<Integer> result) {
+        if (node == null)
+            return result;
+
+        inOrder(node.left, result);
+        result.add(node.val);
+        inOrder(node.right, result);
+
+        return result;
+    }
+
+    // Pre-Order Traversal
+    public List<Integer> preOrder(TreeNode node, List<Integer> result) {
+        if (node == null)
+            return result;
+
+        result.add(node.val);
+        preOrder(node.left, result);
+        preOrder(node.right, result);
+
+        return result;
+    }
+
+    // Post-Order Traversal
+    public List<Integer> postOrder(TreeNode node, List<Integer> result) {
+        if (node == null)
+            return result;
+
+        postOrder(node.left, result);
+        postOrder(node.right, result);
+        result.add(node.val);
+
+        return result;
+    }
+
+    // Level-Order Traversal
+    public List<List<Integer>> levelOrder(TreeNode root) {
+        List<List<Integer>> result = new ArrayList<>();
+
+        if (root == null)
+            return result;
+
+        Queue<TreeNode> queue = new LinkedList<>();
+        queue.offer(root);
+
+        while (!queue.isEmpty()) {
+            int levelSize = queue.size();
+            List<Integer> currentLevel = new ArrayList<>();
+
+            for (int i = 0; i < levelSize; i++) {
+                TreeNode node = queue.poll();
+
+                currentLevel.add(node.val);
+
+                if (node.left != null)
+                    queue.offer(node.left);
+
+                if (node.right != null)
+                    queue.offer(node.right);
+            }
+
+            result.add(currentLevel);
+        }
+
+        return result;
+    }
+}
+```
+  </TabItem>
+  <TabItem label="Python">
+```python
+from collections import deque
+
+
+class TreeNode:
+    def __init__(self, val=0, left=None, right=None):
+        self.val = val
+        self.left = left
+        self.right = right
+
+
+class BinaryTree:
+
+    # In-Order Traversal
+    def in_order(self, node, result=None):
+        if result is None:
+            result = []
+
+        if node is None:
+            return result
+
+        self.in_order(node.left, result)
+        result.append(node.val)
+        self.in_order(node.right, result)
+
+        return result
+
+    # Pre-Order Traversal
+    def pre_order(self, node, result=None):
+        if result is None:
+            result = []
+
+        if node is None:
+            return result
+
+        result.append(node.val)
+        self.pre_order(node.left, result)
+        self.pre_order(node.right, result)
+
+        return result
+
+    # Post-Order Traversal
+    def post_order(self, node, result=None):
+        if result is None:
+            result = []
+
+        if node is None:
+            return result
+
+        self.post_order(node.left, result)
+        self.post_order(node.right, result)
+        result.append(node.val)
+
+        return result
+
+    # Level-Order Traversal
+    def level_order(self, root):
+        if root is None:
+            return []
+
+        result = []
+        queue = deque([root])
+
+        while queue:
+            level_size = len(queue)
+            current_level = []
+
+            for _ in range(level_size):
+                node = queue.popleft()
+
+                current_level.append(node.val)
+
+                if node.left:
+                    queue.append(node.left)
+
+                if node.right:
+                    queue.append(node.right)
+
+            result.append(current_level)
+
+        return result
+```
+  </TabItem>
+</Tabs>
+
+
+### Traversal Comparison
+
+| Traversal | Order | Use Case |
+|-----------|-------|----------|
+| In-Order | Left-Root-Right | BST sorted order |
+| Pre-Order | Root-Left-Right | Tree copy, prefix expression |
+| Post-Order | Left-Right-Root | Tree deletion, postfix expression |
+| Level-Order | Level by level | BFS, level-based problems |
+
+---
+
+## 6. Shortest Path Algorithms 
+
+### Dijkstra's Algorithm
+
+Finds shortest path from a source to all other vertices in a weighted graph with **non-negative weights**.
+<Tabs>
+  <TabItem label="C++">
+```cpp
+#include <iostream>
+#include <vector>
+#include <queue>
+#include <climits>
+using namespace std;
+
+class Dijkstra {
+private:
+    int vertices;
+    vector<vector<pair<int, int>>> adjacencyList;
+
+public:
+    Dijkstra(int v) {
+        vertices = v;
+        adjacencyList.resize(vertices);
+    }
+
+    void addEdge(int u, int v, int weight) {
+        adjacencyList[u].push_back({v, weight});
+        adjacencyList[v].push_back({u, weight}); // Undirected Graph
+    }
+
+    vector<int> dijkstra(int source) {
+        vector<int> dist(vertices, INT_MAX);
+
+        // {distance, vertex}
+        priority_queue<pair<int, int>,
+                       vector<pair<int, int>>,
+                       greater<pair<int, int>>> pq;
+
+        dist[source] = 0;
+        pq.push({0, source});
+
+        while (!pq.empty()) {
+            int currentDist = pq.top().first;
+            int u = pq.top().second;
+            pq.pop();
+
+            if (currentDist > dist[u])
+                continue;
+
+            for (auto edge : adjacencyList[u]) {
+                int v = edge.first;
+                int weight = edge.second;
+
+                if (dist[u] + weight < dist[v]) {
+                    dist[v] = dist[u] + weight;
+                    pq.push({dist[v], v});
+                }
+            }
+        }
+
+        return dist;
+    }
+};
+
+// Time Complexity: O((V + E) log V)
+// Space Complexity: O(V)
+```
+  </TabItem>
+  <TabItem label="Java">
+```java
+import java.util.*;
+
+class Dijkstra {
+
+    private int vertices;
+    private List<List<int[]>> adjacencyList;
+
+    public Dijkstra(int vertices) {
+        this.vertices = vertices;
+        adjacencyList = new ArrayList<>();
+
+        for (int i = 0; i < vertices; i++) {
+            adjacencyList.add(new ArrayList<>());
+        }
+    }
+
+    public void addEdge(int u, int v, int weight) {
+        adjacencyList.get(u).add(new int[]{v, weight});
+        adjacencyList.get(v).add(new int[]{u, weight}); // Undirected Graph
+    }
+
+    public int[] dijkstra(int source) {
+
+        int[] dist = new int[vertices];
+        Arrays.fill(dist, Integer.MAX_VALUE);
+
+        PriorityQueue<int[]> pq =
+                new PriorityQueue<>(Comparator.comparingInt(a -> a[1]));
+
+        dist[source] = 0;
+        pq.offer(new int[]{source, 0});
+
+        while (!pq.isEmpty()) {
+
+            int[] current = pq.poll();
+            int u = current[0];
+            int currentDist = current[1];
+
+            if (currentDist > dist[u])
+                continue;
+
+            for (int[] edge : adjacencyList.get(u)) {
+
+                int v = edge[0];
+                int weight = edge[1];
+
+                if (dist[u] + weight < dist[v]) {
+                    dist[v] = dist[u] + weight;
+                    pq.offer(new int[]{v, dist[v]});
+                }
+            }
+        }
+
+        return dist;
+    }
+}
+
+// Time Complexity: O((V + E) log V)
+// Space Complexity: O(V)
+```
+  </TabItem>
+  <TabItem label="Python">
+```python
+import heapq
+
+
+class Dijkstra:
+    def __init__(self, vertices):
+        self.vertices = vertices
+        self.adjacency_list = {i: [] for i in range(vertices)}
+
+    def add_edge(self, u, v, weight):
+        self.adjacency_list[u].append((v, weight))
+        self.adjacency_list[v].append((u, weight))  # Undirected Graph
+
+    def dijkstra(self, source):
+        dist = [float("inf")] * self.vertices
+        dist[source] = 0
+
+        pq = [(0, source)]  # (distance, vertex)
+
+        while pq:
+            current_dist, u = heapq.heappop(pq)
+
+            if current_dist > dist[u]:
+                continue
+
+            for v, weight in self.adjacency_list[u]:
+                if dist[u] + weight < dist[v]:
+                    dist[v] = dist[u] + weight
+                    heapq.heappush(pq, (dist[v], v))
+
+        return dist
+
+
+# Time Complexity: O((V + E) log V)
+# Space Complexity: O(V)
+```
+  </TabItem>
+</Tabs>
+
+
+### BFS for Shortest Path (Unweighted Graphs)
+<Tabs>
+  <TabItem label="C++">
+```cpp
+#include <iostream>
+#include <vector>
+#include <queue>
+#include <algorithm>
+using namespace std;
+
+class Graph {
+private:
+    int vertices;
+    vector<vector<int>> adjacencyList;
+
+public:
+    Graph(int v) {
+        vertices = v;
+        adjacencyList.resize(vertices);
+    }
+
+    void addEdge(int u, int v) {
+        adjacencyList[u].push_back(v);
+        adjacencyList[v].push_back(u); // Undirected Graph
+    }
+
+    vector<int> shortestPathBFS(int start, int end) {
+        queue<int> q;
+        vector<bool> visited(vertices, false);
+        vector<int> parent(vertices, -1);
+
+        q.push(start);
+        visited[start] = true;
+
+        while (!q.empty()) {
+            int vertex = q.front();
+            q.pop();
+
+            if (vertex == end)
+                break;
+
+            for (int neighbor : adjacencyList[vertex]) {
+                if (!visited[neighbor]) {
+                    visited[neighbor] = true;
+                    parent[neighbor] = vertex;
+                    q.push(neighbor);
+                }
+            }
+        }
+
+        if (!visited[end])
+            return {};
+
+        vector<int> path;
+
+        for (int current = end; current != -1; current = parent[current]) {
+            path.push_back(current);
+        }
+
+        reverse(path.begin(), path.end());
+        return path;
+    }
+};
+
+// Time Complexity: O(V + E)
+// Space Complexity: O(V)
+```
+  </TabItem>
+  <TabItem label="Java">
+```java
+import java.util.*;
+
+class Graph {
+
+    private int vertices;
+    private List<List<Integer>> adjacencyList;
+
+    public Graph(int vertices) {
+        this.vertices = vertices;
+        adjacencyList = new ArrayList<>();
+
+        for (int i = 0; i < vertices; i++) {
+            adjacencyList.add(new ArrayList<>());
+        }
+    }
+
+    public void addEdge(int u, int v) {
+        adjacencyList.get(u).add(v);
+        adjacencyList.get(v).add(u); // Undirected Graph
+    }
+
+    public List<Integer> shortestPathBFS(int start, int end) {
+
+        Queue<Integer> queue = new LinkedList<>();
+        boolean[] visited = new boolean[vertices];
+        int[] parent = new int[vertices];
+
+        Arrays.fill(parent, -1);
+
+        queue.offer(start);
+        visited[start] = true;
+
+        while (!queue.isEmpty()) {
+
+            int vertex = queue.poll();
+
+            if (vertex == end)
+                break;
+
+            for (int neighbor : adjacencyList.get(vertex)) {
+
+                if (!visited[neighbor]) {
+                    visited[neighbor] = true;
+                    parent[neighbor] = vertex;
+                    queue.offer(neighbor);
+                }
+            }
+        }
+
+        if (!visited[end])
+            return new ArrayList<>();
+
+        List<Integer> path = new ArrayList<>();
+
+        for (int current = end; current != -1; current = parent[current]) {
+            path.add(current);
+        }
+
+        Collections.reverse(path);
+        return path;
+    }
+}
+
+// Time Complexity: O(V + E)
+// Space Complexity: O(V)
+```
+  </TabItem>
+  <TabItem label="Python">
+```python
+from collections import deque
+
+
+class Graph:
+    def __init__(self, vertices):
+        self.vertices = vertices
+        self.adjacency_list = {i: [] for i in range(vertices)}
+
+    def add_edge(self, u, v):
+        self.adjacency_list[u].append(v)
+        self.adjacency_list[v].append(v)  # Change to self.adjacency_list[v].append(u) for undirected
+
+    def shortest_path_bfs(self, start, end):
+        queue = deque([start])
+        visited = [False] * self.vertices
+        parent = [-1] * self.vertices
+
+        visited[start] = True
+
+        while queue:
+            vertex = queue.popleft()
+
+            if vertex == end:
+                break
+
+            for neighbor in self.adjacency_list[vertex]:
+                if not visited[neighbor]:
+                    visited[neighbor] = True
+                    parent[neighbor] = vertex
+                    queue.append(neighbor)
+
+        if not visited[end]:
+            return []
+
+        path = []
+        current = end
+
+        while current != -1:
+            path.append(current)
+            current = parent[current]
+
+        return path[::-1]
+
+
+# Time Complexity: O(V + E)
+# Space Complexity: O(V)
+```
+  </TabItem>
+</Tabs>
+
+
+### Algorithm Comparison
+
+| Algorithm | Type | Weights | Negative Edges | Time Complexity |
+|-----------|------|---------|-----------------|-----------------|
+| Dijkstra | Single Source | Weighted | No | O((V+E)logV) |
+| BFS | Single Source | Unweighted | No | O(V+E) |
+| Bellman-Ford | Single Source | Weighted | Yes | O(VE) |
+| Floyd-Warshall | All Pairs | Weighted | Yes* | O(V³) |
+
+---
+
+## 7. Topological Sort 
+
+Orders vertices in a **Directed Acyclic Graph (DAG)** such that for every edge (u, v), u comes before v.
+
+### DFS-based Topological Sort
+<Tabs>
+  <TabItem label="C++">
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+using namespace std;
+
+class TopologicalSort {
+private:
+    int vertices;
+    vector<vector<int>> adjacencyList;
+
+    void topologicalSortUtil(int v, vector<bool>& visited, vector<int>& stack) {
+        visited[v] = true;
+
+        for (int neighbor : adjacencyList[v]) {
+            if (!visited[neighbor]) {
+                topologicalSortUtil(neighbor, visited, stack);
+            }
+        }
+
+        stack.push_back(v);
+    }
+
+public:
+    TopologicalSort(int v) {
+        vertices = v;
+        adjacencyList.resize(vertices);
+    }
+
+    void addEdge(int u, int v) {
+        adjacencyList[u].push_back(v);
+    }
+
+    vector<int> topologicalSort() {
+        vector<bool> visited(vertices, false);
+        vector<int> stack;
+
+        for (int i = 0; i < vertices; i++) {
+            if (!visited[i]) {
+                topologicalSortUtil(i, visited, stack);
+            }
+        }
+
+        reverse(stack.begin(), stack.end());
+        return stack;
+    }
+};
+
+// Example Usage
+int main() {
+    TopologicalSort graph(6);
+
+    graph.addEdge(5, 2);
+    graph.addEdge(5, 0);
+    graph.addEdge(4, 0);
+    graph.addEdge(4, 1);
+    graph.addEdge(2, 3);
+    graph.addEdge(3, 1);
+
+    vector<int> result = graph.topologicalSort();
+
+    for (int node : result) {
+        cout << node << " ";
+    }
+
+    return 0;
+}
+
+// Time Complexity: O(V + E)
+// Space Complexity: O(V)
+```
+  </TabItem>
+  <TabItem label="Java">
+```java
+import java.util.*;
+
+class TopologicalSort {
+
+    private int vertices;
+    private List<List<Integer>> adjacencyList;
+
+    public TopologicalSort(int vertices) {
+        this.vertices = vertices;
+        adjacencyList = new ArrayList<>();
+
+        for (int i = 0; i < vertices; i++) {
+            adjacencyList.add(new ArrayList<>());
+        }
+    }
+
+    public void addEdge(int u, int v) {
+        adjacencyList.get(u).add(v);
+    }
+
+    private void topologicalSortUtil(int v, boolean[] visited, Stack<Integer> stack) {
+
+        visited[v] = true;
+
+        for (int neighbor : adjacencyList.get(v)) {
+            if (!visited[neighbor]) {
+                topologicalSortUtil(neighbor, visited, stack);
+            }
+        }
+
+        stack.push(v);
+    }
+
+    public List<Integer> topologicalSort() {
+
+        boolean[] visited = new boolean[vertices];
+        Stack<Integer> stack = new Stack<>();
+
+        for (int i = 0; i < vertices; i++) {
+            if (!visited[i]) {
+                topologicalSortUtil(i, visited, stack);
+            }
+        }
+
+        List<Integer> result = new ArrayList<>();
+
+        while (!stack.isEmpty()) {
+            result.add(stack.pop());
+        }
+
+        return result;
+    }
+
+    // Example Usage
+    public static void main(String[] args) {
+
+        TopologicalSort graph = new TopologicalSort(6);
+
+        graph.addEdge(5, 2);
+        graph.addEdge(5, 0);
+        graph.addEdge(4, 0);
+        graph.addEdge(4, 1);
+        graph.addEdge(2, 3);
+        graph.addEdge(3, 1);
+
+        System.out.println(graph.topologicalSort());
+    }
+}
+
+// Time Complexity: O(V + E)
+// Space Complexity: O(V)
+```
+  </TabItem>
+  <TabItem label="Python">
+```python
+class TopologicalSort:
+    def __init__(self, vertices):
+        self.vertices = vertices
+        self.adjacency_list = {i: [] for i in range(vertices)}
+
+    def add_edge(self, u, v):
+        self.adjacency_list[u].append(v)
+
+    def topological_sort_util(self, vertex, visited, stack):
+        visited[vertex] = True
+
+        for neighbor in self.adjacency_list[vertex]:
+            if not visited[neighbor]:
+                self.topological_sort_util(neighbor, visited, stack)
+
+        stack.append(vertex)
+
+    def topological_sort(self):
+        visited = [False] * self.vertices
+        stack = []
+
+        for vertex in range(self.vertices):
+            if not visited[vertex]:
+                self.topological_sort_util(vertex, visited, stack)
+
+        return stack[::-1]
+
+
+# Example Usage
+graph = TopologicalSort(6)
+
+graph.add_edge(5, 2)
+graph.add_edge(5, 0)
+graph.add_edge(4, 0)
+graph.add_edge(4, 1)
+graph.add_edge(2, 3)
+graph.add_edge(3, 1)
+
+print(graph.topological_sort())
+
+# Time Complexity: O(V + E)
+# Space Complexity: O(V)
+```
+  </TabItem>
+</Tabs>
+
+
+### Kahn's Algorithm (BFS-based)
+<Tabs>
+  <TabItem label="C++">
+```cpp
+#include <iostream>
+#include <vector>
+#include <queue>
+using namespace std;
+
+class Graph {
+private:
+    int vertices;
+    vector<vector<int>> adjacencyList;
+
+public:
+    Graph(int v) {
+        vertices = v;
+        adjacencyList.resize(vertices);
+    }
+
+    void addEdge(int u, int v) {
+        adjacencyList[u].push_back(v);
+    }
+
+    vector<int> kahnTopologicalSort() {
+        vector<int> inDegree(vertices, 0);
+
+        // Calculate in-degrees
+        for (int u = 0; u < vertices; u++) {
+            for (int v : adjacencyList[u]) {
+                inDegree[v]++;
+            }
+        }
+
+        queue<int> q;
+
+        // Add all vertices with 0 in-degree
+        for (int i = 0; i < vertices; i++) {
+            if (inDegree[i] == 0) {
+                q.push(i);
+            }
+        }
+
+        vector<int> result;
+
+        while (!q.empty()) {
+            int u = q.front();
+            q.pop();
+
+            result.push_back(u);
+
+            for (int v : adjacencyList[u]) {
+                inDegree[v]--;
+
+                if (inDegree[v] == 0) {
+                    q.push(v);
+                }
+            }
+        }
+
+        if (result.size() != vertices) {
+            return {}; // Graph contains a cycle
+        }
+
+        return result;
+    }
+};
+
+// Time Complexity: O(V + E)
+// Space Complexity: O(V)
+```
+  </TabItem>
+  <TabItem label="Java">
+```java
+import java.util.*;
+
+class Graph {
+
+    private int vertices;
+    private List<List<Integer>> adjacencyList;
+
+    public Graph(int vertices) {
+        this.vertices = vertices;
+        adjacencyList = new ArrayList<>();
+
+        for (int i = 0; i < vertices; i++) {
+            adjacencyList.add(new ArrayList<>());
+        }
+    }
+
+    public void addEdge(int u, int v) {
+        adjacencyList.get(u).add(v);
+    }
+
+    public List<Integer> kahnTopologicalSort() {
+
+        int[] inDegree = new int[vertices];
+
+        // Calculate in-degrees
+        for (int u = 0; u < vertices; u++) {
+            for (int v : adjacencyList.get(u)) {
+                inDegree[v]++;
+            }
+        }
+
+        Queue<Integer> queue = new LinkedList<>();
+
+        // Add all vertices with 0 in-degree
+        for (int i = 0; i < vertices; i++) {
+            if (inDegree[i] == 0) {
+                queue.offer(i);
+            }
+        }
+
+        List<Integer> result = new ArrayList<>();
+
+        while (!queue.isEmpty()) {
+
+            int u = queue.poll();
+            result.add(u);
+
+            for (int v : adjacencyList.get(u)) {
+                inDegree[v]--;
+
+                if (inDegree[v] == 0) {
+                    queue.offer(v);
+                }
+            }
+        }
+
+        if (result.size() != vertices) {
+            return new ArrayList<>(); // Graph contains a cycle
+        }
+
+        return result;
+    }
+}
+
+// Time Complexity: O(V + E)
+// Space Complexity: O(V)
+```
+  </TabItem>
+  <TabItem label="Python">
+```python
+from collections import deque
+
+
+class Graph:
+    def __init__(self, vertices):
+        self.vertices = vertices
+        self.adjacency_list = {i: [] for i in range(vertices)}
+
+    def add_edge(self, u, v):
+        self.adjacency_list[u].append(v)
+
+    def kahn_topological_sort(self):
+        in_degree = [0] * self.vertices
+
+        # Calculate in-degrees
+        for u in range(self.vertices):
+            for v in self.adjacency_list[u]:
+                in_degree[v] += 1
+
+        queue = deque()
+
+        # Add all vertices with 0 in-degree
+        for i in range(self.vertices):
+            if in_degree[i] == 0:
+                queue.append(i)
+
+        result = []
+
+        while queue:
+            u = queue.popleft()
+            result.append(u)
+
+            for v in self.adjacency_list[u]:
+                in_degree[v] -= 1
+
+                if in_degree[v] == 0:
+                    queue.append(v)
+
+        if len(result) != self.vertices:
+            return []  # Graph contains a cycle
+
+        return result
+
+
+# Time Complexity: O(V + E)
+# Space Complexity: O(V)
+```
+  </TabItem>
+</Tabs>
+
+
+### Applications
+- Course scheduling with prerequisites
+- Build system dependency resolution
+- Package installation order
+- Job scheduling in parallel systems
+
+---
+
+## 8. Cycle Detection
+
+### Cycle Detection in Undirected Graph (DFS)
+<Tabs>
+  <TabItem label="C++">
+```cpp
+#include <iostream>
+#include <vector>
+using namespace std;
+
+class CycleDetection {
+private:
+    int vertices;
+    vector<vector<int>> adjacencyList;
+
+    bool hasCycleUtil(int v, vector<bool>& visited, int parent) {
+        visited[v] = true;
+
+        for (int neighbor : adjacencyList[v]) {
+            if (!visited[neighbor]) {
+                if (hasCycleUtil(neighbor, visited, v))
+                    return true;
+            } else if (neighbor != parent) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+public:
+    CycleDetection(int v) {
+        vertices = v;
+        adjacencyList.resize(vertices);
+    }
+
+    void addEdge(int u, int v) {
+        adjacencyList[u].push_back(v);
+        adjacencyList[v].push_back(u);
+    }
+
+    bool hasCycleUndirected() {
+        vector<bool> visited(vertices, false);
+
+        for (int i = 0; i < vertices; i++) {
+            if (!visited[i]) {
+                if (hasCycleUtil(i, visited, -1))
+                    return true;
+            }
+        }
+
+        return false;
+    }
+};
+
+// Time Complexity: O(V + E)
+// Space Complexity: O(V)
+```
+  </TabItem>
+  <TabItem label="Java">
+```java
+import java.util.*;
+
+class CycleDetection {
+
+    private int vertices;
+    private List<List<Integer>> adjacencyList;
+
+    public CycleDetection(int vertices) {
+        this.vertices = vertices;
+        adjacencyList = new ArrayList<>();
+
+        for (int i = 0; i < vertices; i++) {
+            adjacencyList.add(new ArrayList<>());
+        }
+    }
+
+    public void addEdge(int u, int v) {
+        adjacencyList.get(u).add(v);
+        adjacencyList.get(v).add(u);
+    }
+
+    private boolean hasCycleUtil(int v, boolean[] visited, int parent) {
+
+        visited[v] = true;
+
+        for (int neighbor : adjacencyList.get(v)) {
+
+            if (!visited[neighbor]) {
+                if (hasCycleUtil(neighbor, visited, v))
+                    return true;
+            } else if (neighbor != parent) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    public boolean hasCycleUndirected() {
+
+        boolean[] visited = new boolean[vertices];
+
+        for (int i = 0; i < vertices; i++) {
+            if (!visited[i]) {
+                if (hasCycleUtil(i, visited, -1))
+                    return true;
+            }
+        }
+
+        return false;
+    }
+}
+
+// Time Complexity: O(V + E)
+// Space Complexity: O(V)
+```
+  </TabItem>
+  <TabItem label="Python">
+```python
+class CycleDetection:
+    def __init__(self, vertices):
+        self.vertices = vertices
+        self.adjacency_list = {i: [] for i in range(vertices)}
+
+    def add_edge(self, u, v):
+        self.adjacency_list[u].append(v)
+        self.adjacency_list[v].append(u)
+
+    def has_cycle_util(self, vertex, visited, parent):
+        visited[vertex] = True
+
+        for neighbor in self.adjacency_list[vertex]:
+            if not visited[neighbor]:
+                if self.has_cycle_util(neighbor, visited, vertex):
+                    return True
+            elif neighbor != parent:
+                return True
+
+        return False
+
+    def has_cycle_undirected(self):
+        visited = [False] * self.vertices
+
+        for vertex in range(self.vertices):
+            if not visited[vertex]:
+                if self.has_cycle_util(vertex, visited, -1):
+                    return True
+
+        return False
+
+
+# Time Complexity: O(V + E)
+# Space Complexity: O(V)
+```
+  </TabItem>
+</Tabs>
+
+
+### Cycle Detection in Directed Graph (DFS with Color)
+<Tabs>
+  <TabItem label="C++">
+```cpp
+#include <iostream>
+#include <vector>
+using namespace std;
+
+class CycleDetection {
+private:
+    int vertices;
+    vector<vector<int>> adjacencyList;
+
+    bool hasCycleUtil(int v, vector<int>& color) {
+        color[v] = 1; // Gray (visiting)
+
+        for (int neighbor : adjacencyList[v]) {
+            if (color[neighbor] == 1)
+                return true; // Back edge found
+
+            if (color[neighbor] == 0) {
+                if (hasCycleUtil(neighbor, color))
+                    return true;
+            }
+        }
+
+        color[v] = 2; // Black (visited)
+        return false;
+    }
+
+public:
+    CycleDetection(int v) {
+        vertices = v;
+        adjacencyList.resize(vertices);
+    }
+
+    void addEdge(int u, int v) {
+        adjacencyList[u].push_back(v);
+    }
+
+    bool hasCycleDirectedGraph() {
+        vector<int> color(vertices, 0);
+
+        for (int i = 0; i < vertices; i++) {
+            if (color[i] == 0) {
+                if (hasCycleUtil(i, color))
+                    return true;
+            }
+        }
+
+        return false;
+    }
+};
+
+// Time Complexity: O(V + E)
+// Space Complexity: O(V)
+```
+  </TabItem>
+  <TabItem label="Java">
+```java
+import java.util.*;
+
+class CycleDetection {
+
+    private int vertices;
+    private List<List<Integer>> adjacencyList;
+
+    public CycleDetection(int vertices) {
+        this.vertices = vertices;
+        adjacencyList = new ArrayList<>();
+
+        for (int i = 0; i < vertices; i++) {
+            adjacencyList.add(new ArrayList<>());
+        }
+    }
+
+    public void addEdge(int u, int v) {
+        adjacencyList.get(u).add(v);
+    }
+
+    private boolean hasCycleUtil(int v, int[] color) {
+
+        color[v] = 1; // Gray (visiting)
+
+        for (int neighbor : adjacencyList.get(v)) {
+
+            if (color[neighbor] == 1)
+                return true; // Back edge found
+
+            if (color[neighbor] == 0) {
+                if (hasCycleUtil(neighbor, color))
+                    return true;
+            }
+        }
+
+        color[v] = 2; // Black (visited)
+        return false;
+    }
+
+    public boolean hasCycleDirectedGraph() {
+
+        int[] color = new int[vertices];
+
+        for (int i = 0; i < vertices; i++) {
+            if (color[i] == 0) {
+                if (hasCycleUtil(i, color))
+                    return true;
+            }
+        }
+
+        return false;
+    }
+}
+
+// Time Complexity: O(V + E)
+// Space Complexity: O(V)
+```
+  </TabItem>
+  <TabItem label="Python">
+```python
+class CycleDetection:
+    def __init__(self, vertices):
+        self.vertices = vertices
+        self.adjacency_list = {i: [] for i in range(vertices)}
+
+    def add_edge(self, u, v):
+        self.adjacency_list[u].append(v)
+
+    def has_cycle_directed_graph(self):
+        # 0 = White (unvisited)
+        # 1 = Gray (visiting)
+        # 2 = Black (visited)
+        color = [0] * self.vertices
+
+        def has_cycle_util(vertex):
+            color[vertex] = 1  # Gray
+
+            for neighbor in self.adjacency_list[vertex]:
+                if color[neighbor] == 1:
+                    return True  # Back edge found
+
+                if color[neighbor] == 0:
+                    if has_cycle_util(neighbor):
+                        return True
+
+            color[vertex] = 2  # Black
+            return False
+
+        for vertex in range(self.vertices):
+            if color[vertex] == 0:
+                if has_cycle_util(vertex):
+                    return True
+
+        return False
+
+
+# Time Complexity: O(V + E)
+# Space Complexity: O(V)
+```
+  </TabItem>
+</Tabs>
+
+
+### Cycle Detection Using Union-Find (For Undirected Graphs)
+<Tabs>
+  <TabItem label="C++">
+```cpp
+#include <iostream>
+#include <vector>
+using namespace std;
+
+class Graph {
+private:
+    int vertices;
+    vector<vector<int>> adjacencyList;
+
+    int find(vector<int>& parent, int x) {
+        if (parent[x] == -1)
+            return x;
+
+        parent[x] = find(parent, parent[x]); // Path Compression
+        return parent[x];
+    }
+
+    bool unite(vector<int>& parent, vector<int>& rank, int x, int y) {
+        int xRoot = find(parent, x);
+        int yRoot = find(parent, y);
+
+        if (xRoot == yRoot)
+            return false; // Cycle Detected
+
+        if (rank[xRoot] < rank[yRoot]) {
+            parent[xRoot] = yRoot;
+        } else if (rank[xRoot] > rank[yRoot]) {
+            parent[yRoot] = xRoot;
+        } else {
+            parent[yRoot] = xRoot;
+            rank[xRoot]++;
+        }
+
+        return true;
+    }
+
+public:
+    Graph(int v) {
+        vertices = v;
+        adjacencyList.resize(vertices);
+    }
+
+    void addEdge(int u, int v) {
+        adjacencyList[u].push_back(v);
+        adjacencyList[v].push_back(u);
+    }
+
+    bool hasCycleUnionFind() {
+        vector<int> parent(vertices, -1);
+        vector<int> rank(vertices, 0);
+
+        for (int u = 0; u < vertices; u++) {
+            for (int v : adjacencyList[u]) {
+
+                // Avoid checking the same edge twice
+                if (u < v) {
+                    if (!unite(parent, rank, u, v))
+                        return true;
+                }
+            }
+        }
+
+        return false;
+    }
+};
+
+// Time Complexity: O(E * α(V)) ≈ O(E)
+// Space Complexity: O(V)
+```
+  </TabItem>
+  <TabItem label="Java">
+```java
+import java.util.*;
+
+class Graph {
+
+    private int vertices;
+    private List<List<Integer>> adjacencyList;
+
+    public Graph(int vertices) {
+        this.vertices = vertices;
+        adjacencyList = new ArrayList<>();
+
+        for (int i = 0; i < vertices; i++) {
+            adjacencyList.add(new ArrayList<>());
+        }
+    }
+
+    public void addEdge(int u, int v) {
+        adjacencyList.get(u).add(v);
+        adjacencyList.get(v).add(u);
+    }
+
+    private int find(int[] parent, int x) {
+        if (parent[x] == -1)
+            return x;
+
+        parent[x] = find(parent, parent[x]); // Path Compression
+        return parent[x];
+    }
+
+    private boolean union(int[] parent, int[] rank, int x, int y) {
+
+        int xRoot = find(parent, x);
+        int yRoot = find(parent, y);
+
+        if (xRoot == yRoot)
+            return false; // Cycle Detected
+
+        if (rank[xRoot] < rank[yRoot]) {
+            parent[xRoot] = yRoot;
+        } else if (rank[xRoot] > rank[yRoot]) {
+            parent[yRoot] = xRoot;
+        } else {
+            parent[yRoot] = xRoot;
+            rank[xRoot]++;
+        }
+
+        return true;
+    }
+
+    public boolean hasCycleUnionFind() {
+
+        int[] parent = new int[vertices];
+        int[] rank = new int[vertices];
+
+        Arrays.fill(parent, -1);
+
+        for (int u = 0; u < vertices; u++) {
+
+            for (int v : adjacencyList.get(u)) {
+
+                // Avoid checking the same edge twice
+                if (u < v) {
+                    if (!union(parent, rank, u, v))
+                        return true;
+                }
+            }
+        }
+
+        return false;
+    }
+}
+
+// Time Complexity: O(E * α(V)) ≈ O(E)
+// Space Complexity: O(V)
+```
+  </TabItem>
+  <TabItem label="Python">
+```python
+class Graph:
+    def __init__(self, vertices):
+        self.vertices = vertices
+        self.adjacency_list = {i: [] for i in range(vertices)}
+
+    def add_edge(self, u, v):
+        self.adjacency_list[u].append(v)
+        self.adjacency_list[v].append(u)
+
+    def has_cycle_union_find(self):
+        parent = [-1] * self.vertices
+        rank = [0] * self.vertices
+
+        def find(x):
+            if parent[x] == -1:
+                return x
+
+            parent[x] = find(parent[x])  # Path Compression
+            return parent[x]
+
+        def union(x, y):
+            x_root = find(x)
+            y_root = find(y)
+
+            if x_root == y_root:
+                return False  # Cycle Detected
+
+            if rank[x_root] < rank[y_root]:
+                parent[x_root] = y_root
+            elif rank[x_root] > rank[y_root]:
+                parent[y_root] = x_root
+            else:
+                parent[y_root] = x_root
+                rank[x_root] += 1
+
+            return True
+
+        for u in range(self.vertices):
+            for v in self.adjacency_list[u]:
+
+                # Avoid checking the same edge twice
+                if u < v:
+                    if not union(u, v):
+                        return True
+
+        return False
+
+
+# Time Complexity: O(E * α(V)) ≈ O(E)
+# Space Complexity: O(V)
+```
+  </TabItem>
+</Tabs>
+
+
+## 9. Connected Components 
+
+Finding all groups of vertices that are connected to each other.
+
+### Connected Components Using DFS
+
+```javascript
+class ConnectedComponents {
+  constructor(vertices) {
+    this.vertices = vertices;
+    this.adjacencyList = new Map();
+    for (let i = 0; i < vertices; i++) {
+      this.adjacencyList.set(i, []);
+    }
+  }
+
+  addEdge(u, v) {
+    this.adjacencyList.get(u).push(v);
+    this.adjacencyList.get(v).push(u);
+  }
+
+  dfsUtil(v, visited, component) {
+    visited[v] = true;
+    component.push(v);
+
+    for (let neighbor of this.adjacencyList.get(v)) {
+      if (!visited[neighbor]) {
+        this.dfsUtil(neighbor, visited, component);
+      }
+    }
+  }
+
+  findConnectedComponents() {
+    const visited = new Array(this.vertices).fill(false);
+    const components = [];
+
+    for (let i = 0; i < this.vertices; i++) {
+      if (!visited[i]) {
+        const component = [];
+        this.dfsUtil(i, visited, component);
+        components.push(component);
+      }
+    }
+
+    return components;
+  }
+}
+
+// Example
+const graph = new ConnectedComponents(7);
+graph.addEdge(0, 1);
+graph.addEdge(0, 2);
+graph.addEdge(3, 4);
+graph.addEdge(5, 6);
+
+console.log(graph.findConnectedComponents());
+// [[0, 1, 2], [3, 4], [5, 6]]
+
+// Time Complexity: O(V + E)
+// Space Complexity: O(V)
+```
+
+### Connected Components Using BFS
+<Tabs>
+  <TabItem label="C++">
+```cpp
+#include <iostream>
+#include <vector>
+#include <queue>
+using namespace std;
+
+class Graph {
+private:
+    int vertices;
+    vector<vector<int>> adjacencyList;
+
+public:
+    Graph(int v) {
+        vertices = v;
+        adjacencyList.resize(vertices);
+    }
+
+    void addEdge(int u, int v) {
+        adjacencyList[u].push_back(v);
+        adjacencyList[v].push_back(u); // Undirected Graph
+    }
+
+    vector<vector<int>> findConnectedComponentsBFS() {
+        vector<bool> visited(vertices, false);
+        vector<vector<int>> components;
+
+        for (int i = 0; i < vertices; i++) {
+
+            if (!visited[i]) {
+
+                vector<int> component;
+                queue<int> q;
+
+                q.push(i);
+                visited[i] = true;
+
+                while (!q.empty()) {
+                    int v = q.front();
+                    q.pop();
+
+                    component.push_back(v);
+
+                    for (int neighbor : adjacencyList[v]) {
+                        if (!visited[neighbor]) {
+                            visited[neighbor] = true;
+                            q.push(neighbor);
+                        }
+                    }
+                }
+
+                components.push_back(component);
+            }
+        }
+
+        return components;
+    }
+};
+
+// Time Complexity: O(V + E)
+// Space Complexity: O(V)
+```
+  </TabItem>
+  <TabItem label="Java">
+```java
+import java.util.*;
+
+class Graph {
+
+    private int vertices;
+    private List<List<Integer>> adjacencyList;
+
+    public Graph(int vertices) {
+        this.vertices = vertices;
+        adjacencyList = new ArrayList<>();
+
+        for (int i = 0; i < vertices; i++) {
+            adjacencyList.add(new ArrayList<>());
+        }
+    }
+
+    public void addEdge(int u, int v) {
+        adjacencyList.get(u).add(v);
+        adjacencyList.get(v).add(u); // Undirected Graph
+    }
+
+    public List<List<Integer>> findConnectedComponentsBFS() {
+
+        boolean[] visited = new boolean[vertices];
+        List<List<Integer>> components = new ArrayList<>();
+
+        for (int i = 0; i < vertices; i++) {
+
+            if (!visited[i]) {
+
+                List<Integer> component = new ArrayList<>();
+                Queue<Integer> queue = new LinkedList<>();
+
+                queue.offer(i);
+                visited[i] = true;
+
+                while (!queue.isEmpty()) {
+
+                    int v = queue.poll();
+                    component.add(v);
+
+                    for (int neighbor : adjacencyList.get(v)) {
+                        if (!visited[neighbor]) {
+                            visited[neighbor] = true;
+                            queue.offer(neighbor);
+                        }
+                    }
+                }
+
+                components.add(component);
+            }
+        }
+
+        return components;
+    }
+}
+
+// Time Complexity: O(V + E)
+// Space Complexity: O(V)
+```
+  </TabItem>
+  <TabItem label="Python">
+```python
+from collections import deque
+
+
+class Graph:
+    def __init__(self, vertices):
+        self.vertices = vertices
+        self.adjacency_list = {i: [] for i in range(vertices)}
+
+    def add_edge(self, u, v):
+        self.adjacency_list[u].append(v)
+        self.adjacency_list[v].append(u)  # Undirected Graph
+
+    def find_connected_components_bfs(self):
+        visited = [False] * self.vertices
+        components = []
+
+        for i in range(self.vertices):
+
+            if not visited[i]:
+
+                component = []
+                queue = deque([i])
+                visited[i] = True
+
+                while queue:
+                    v = queue.popleft()
+                    component.append(v)
+
+                    for neighbor in self.adjacency_list[v]:
+                        if not visited[neighbor]:
+                            visited[neighbor] = True
+                            queue.append(neighbor)
+
+                components.append(component)
+
+        return components
+
+
+# Time Complexity: O(V + E)
+# Space Complexity: O(V)
+```
+  </TabItem>
+</Tabs>
+
+
+## 10. Number of Connected Components
+
+### Count Connected Components
+
+<Tabs>
+  <TabItem label="C++">
+```cpp
+int countConnectedComponents() {
+    vector<bool> visited(vertices, false);
+    int count = 0;
+    for (int i = 0; i < vertices; i++) {
+        if (!visited[i]) {
+            dfsUtil(i, visited);
+            count++;
+        }
+    }
+    return count;
+}
+```
+  </TabItem>
+  <TabItem label="Java">
+```java
+int countConnectedComponents() {
+    boolean[] visited = new boolean[vertices];
+    int count = 0;
+    for (int i = 0; i < vertices; i++) {
+        if (!visited[i]) {
+            dfsUtil(i, visited);
+            count++;
+        }
+    }
+    return count;
+}
+```
+  </TabItem>
+  <TabItem label="Python">
+```python
+def count_connected_components(self):
+    visited = [False] * self.vertices
+    count = 0
+    for i in range(self.vertices):
+        if not visited[i]:
+            self.dfs_util(i, visited)
+            count += 1
+    return count
+```
+  </TabItem>
+</Tabs>
+
+> **Time Complexity:** O(V + E) &nbsp;|&nbsp; **Space Complexity:** O(V)
+
+---
+
+## 11. Union-Find (Disjoint Set Union)
+
+Data structure to efficiently handle union and find operations on disjoint sets.
+
+### Basic Union-Find Implementation
+
+<Tabs>
+  <TabItem label="C++">
+```cpp
+class UnionFind {
+    vector<int> parent, rank_;
+public:
+    UnionFind(int n) : parent(n), rank_(n, 0) {
+        iota(parent.begin(), parent.end(), 0);
+    }
+
+    // Find with path compression
+    int find(int x) {
+        if (parent[x] != x)
+            parent[x] = find(parent[x]);
+        return parent[x];
+    }
+
+    // Union by rank
+    bool unite(int x, int y) {
+        int rx = find(x), ry = find(y);
+        if (rx == ry) return false;
+        if (rank_[rx] < rank_[ry]) swap(rx, ry);
+        parent[ry] = rx;
+        if (rank_[rx] == rank_[ry]) rank_[rx]++;
+        return true;
+    }
+
+    bool isConnected(int x, int y) { return find(x) == find(y); }
+};
+```
+  </TabItem>
+  <TabItem label="Java">
+```java
+class UnionFind {
+    int[] parent, rank;
+
+    UnionFind(int n) {
+        parent = new int[n];
+        rank = new int[n];
+        for (int i = 0; i < n; i++) parent[i] = i;
+    }
+
+    // Find with path compression
+    int find(int x) {
+        if (parent[x] != x)
+            parent[x] = find(parent[x]);
+        return parent[x];
+    }
+
+    // Union by rank
+    boolean union(int x, int y) {
+        int rx = find(x), ry = find(y);
+        if (rx == ry) return false;
+        if (rank[rx] < rank[ry]) { int t = rx; rx = ry; ry = t; }
+        parent[ry] = rx;
+        if (rank[rx] == rank[ry]) rank[rx]++;
+        return true;
+    }
+
+    boolean isConnected(int x, int y) { return find(x) == find(y); }
+}
+```
+  </TabItem>
+  <TabItem label="Python">
+```python
+class UnionFind:
+    def __init__(self, n):
+        self.parent = list(range(n))
+        self.rank = [0] * n
+
+    # Find with path compression
+    def find(self, x):
+        if self.parent[x] != x:
+            self.parent[x] = self.find(self.parent[x])
+        return self.parent[x]
+
+    # Union by rank
+    def union(self, x, y):
+        rx, ry = self.find(x), self.find(y)
+        if rx == ry:
+            return False
+        if self.rank[rx] < self.rank[ry]:
+            rx, ry = ry, rx
+        self.parent[ry] = rx
+        if self.rank[rx] == self.rank[ry]:
+            self.rank[rx] += 1
+        return True
+
+    def is_connected(self, x, y):
+        return self.find(x) == self.find(y)
+```
+  </TabItem>
+</Tabs>
+
+> **Time Complexity:** Nearly O(1) amortized — more precisely O(α(n)) where α is the inverse Ackermann function &nbsp;|&nbsp; **Space Complexity:** O(n)
+
+### Union-Find with Weight (For Bipartite Checking)
+
+<Tabs>
+  <TabItem label="C++">
+```cpp
+class WeightedUnionFind {
+    vector<int> parent;
+    vector<long long> weight;
+public:
+    WeightedUnionFind(int n) : parent(n), weight(n, 0) {
+        iota(parent.begin(), parent.end(), 0);
+    }
+
+    pair<int, long long> find(int x) {
+        if (parent[x] == x) return {x, 0};
+        auto [root, w] = find(parent[x]);
+        weight[x] += weight[parent[x]];
+        parent[x] = root;
+        return {root, weight[x]};
+    }
+
+    bool unite(int x, int y, long long w) {
+        auto [rx, wx] = find(x);
+        auto [ry, wy] = find(y);
+        if (rx == ry) return wy - wx == w;
+        parent[ry] = rx;
+        weight[ry] = wx + w - wy;
+        return true;
+    }
+
+    optional<long long> getDistance(int x, int y) {
+        auto [rx, wx] = find(x);
+        auto [ry, wy] = find(y);
+        if (rx != ry) return nullopt;
+        return wy - wx;
+    }
+};
+```
+  </TabItem>
+  <TabItem label="Java">
+```java
+class WeightedUnionFind {
+    int[] parent;
+    long[] weight;
+
+    WeightedUnionFind(int n) {
+        parent = new int[n];
+        weight = new long[n];
+        for (int i = 0; i < n; i++) parent[i] = i;
+    }
+
+    int find(int x) {
+        if (parent[x] == x) return x;
+        int root = find(parent[x]);
+        weight[x] += weight[parent[x]];
+        parent[x] = root;
+        return root;
+    }
+
+    boolean union(int x, int y, long w) {
+        int rx = find(x), ry = find(y);
+        if (rx == ry) return weight[y] - weight[x] == w;
+        parent[ry] = rx;
+        weight[ry] = weight[x] + w - weight[y];
+        return true;
+    }
+
+    Long getDistance(int x, int y) {
+        if (find(x) != find(y)) return null;
+        return weight[y] - weight[x];
+    }
+}
+```
+  </TabItem>
+  <TabItem label="Python">
+```python
+class WeightedUnionFind:
+    def __init__(self, n):
+        self.parent = list(range(n))
+        self.weight = [0] * n
+
+    def find(self, x):
+        if self.parent[x] == x:
+            return x
+        root = self.find(self.parent[x])
+        self.weight[x] += self.weight[self.parent[x]]
+        self.parent[x] = root
+        return root
+
+    def union(self, x, y, w):
+        rx, ry = self.find(x), self.find(y)
+        if rx == ry:
+            return self.weight[y] - self.weight[x] == w
+        self.parent[ry] = rx
+        self.weight[ry] = self.weight[x] + w - self.weight[y]
+        return True
+
+    def get_distance(self, x, y):
+        if self.find(x) != self.find(y):
+            return None
+        return self.weight[y] - self.weight[x]
+```
+  </TabItem>
+</Tabs>
+
+### Applications
+
+- Cycle detection in undirected graphs
+- Kruskal's Minimum Spanning Tree algorithm
+- Bipartite graph checking
+- Connected components
+- Least common ancestor problems
+- Image processing (connected regions)
+
+---
+
+## 12. Path Finding Techniques
+
+### A\* Search Algorithm
+
+<Tabs>
+  <TabItem label="C++">
+```cpp
+struct Node {
+    vector<int> pos;
+    int g = 0, h = 0, f = 0;
+    Node* parent = nullptr;
+    Node(vector<int> p, Node* par = nullptr) : pos(p), parent(par) {}
+};
+
+class AStarPathFinding {
+    vector<vector<int>> grid;
+    int rows, cols;
+
+    int heuristic(vector<int>& a, vector<int>& b) {
+        return abs(a[0] - b[0]) + abs(a[1] - b[1]);
+    }
+public:
+    AStarPathFinding(vector<vector<int>>& g)
+        : grid(g), rows(g.size()), cols(g[0].size()) {}
+
+    vector<vector<int>> findPath(vector<int> start, vector<int> goal) {
+        auto cmp = [](Node* a, Node* b) { return a->f > b->f; };
+        priority_queue<Node*, vector<Node*>, decltype(cmp)> open(cmp);
+        set<string> closed;
+        open.push(new Node(start));
+
+        while (!open.empty()) {
+            Node* cur = open.top(); open.pop();
+            string key = to_string(cur->pos[0]) + "," + to_string(cur->pos[1]);
+            if (cur->pos == goal) return reconstructPath(cur);
+            if (closed.count(key)) continue;
+            closed.insert(key);
+
+            for (auto& d : vector<vector<int>>{{-1,0},{1,0},{0,-1},{0,1}}) {
+                vector<int> np = {cur->pos[0]+d[0], cur->pos[1]+d[1]};
+                if (np[0]<0||np[0]>=rows||np[1]<0||np[1]>=cols) continue;
+                if (grid[np[0]][np[1]] == 1) continue;
+                Node* nb = new Node(np, cur);
+                nb->g = cur->g + 1;
+                nb->h = heuristic(np, goal);
+                nb->f = nb->g + nb->h;
+                open.push(nb);
+            }
+        }
+        return {};
+    }
+
+    vector<vector<int>> reconstructPath(Node* node) {
+        vector<vector<int>> path;
+        while (node) { path.push_back(node->pos); node = node->parent; }
+        reverse(path.begin(), path.end());
+        return path;
+    }
+};
+```
+  </TabItem>
+  <TabItem label="Java">
+```java
+class AStarNode implements Comparable<AStarNode> {
+    int[] pos;
+    int g, h, f;
+    AStarNode parent;
+
+    AStarNode(int[] p, AStarNode par) { pos = p; parent = par; }
+
+    public int compareTo(AStarNode o) { return this.f - o.f; }
+}
+
+class AStarPathFinding {
+    int[][] grid;
+    int rows, cols;
+
+    AStarPathFinding(int[][] g) { grid = g; rows = g.length; cols = g[0].length; }
+
+    int heuristic(int[] a, int[] b) {
+        return Math.abs(a[0]-b[0]) + Math.abs(a[1]-b[1]);
+    }
+
+    List<int[]> findPath(int[] start, int[] goal) {
+        PriorityQueue<AStarNode> open = new PriorityQueue<>();
+        Set<String> closed = new HashSet<>();
+        open.add(new AStarNode(start, null));
+
+        while (!open.isEmpty()) {
+            AStarNode cur = open.poll();
+            String key = cur.pos[0] + "," + cur.pos[1];
+            if (Arrays.equals(cur.pos, goal)) return reconstructPath(cur);
+            if (closed.contains(key)) continue;
+            closed.add(key);
+
+            int[][] dirs = {{-1,0},{1,0},{0,-1},{0,1}};
+            for (int[] d : dirs) {
+                int[] np = {cur.pos[0]+d[0], cur.pos[1]+d[1]};
+                if (np[0]<0||np[0]>=rows||np[1]<0||np[1]>=cols) continue;
+                if (grid[np[0]][np[1]] == 1) continue;
+                AStarNode nb = new AStarNode(np, cur);
+                nb.g = cur.g + 1;
+                nb.h = heuristic(np, goal);
+                nb.f = nb.g + nb.h;
+                open.add(nb);
+            }
+        }
+        return new ArrayList<>();
+    }
+
+    List<int[]> reconstructPath(AStarNode node) {
+        LinkedList<int[]> path = new LinkedList<>();
+        while (node != null) { path.addFirst(node.pos); node = node.parent; }
+        return path;
+    }
+}
+```
+  </TabItem>
+  <TabItem label="Python">
+```python
+import heapq
+
+class AStarNode:
+    def __init__(self, pos, parent=None):
+        self.pos = pos
+        self.parent = parent
+        self.g = self.h = self.f = 0
+
+    def __lt__(self, other):
+        return self.f < other.f
+
+class AStarPathFinding:
+    def __init__(self, grid):
+        self.grid = grid
+        self.rows = len(grid)
+        self.cols = len(grid[0])
+
+    def heuristic(self, a, b):
+        return abs(a[0] - b[0]) + abs(a[1] - b[1])
+
+    def find_path(self, start, goal):
+        open_list = []
+        closed = set()
+        start_node = AStarNode(start)
+        heapq.heappush(open_list, start_node)
+
+        while open_list:
+            cur = heapq.heappop(open_list)
+            if tuple(cur.pos) in closed:
+                continue
+            if cur.pos == goal:
+                return self._reconstruct(cur)
+            closed.add(tuple(cur.pos))
+
+            for d in [(-1,0),(1,0),(0,-1),(0,1)]:
+                np = [cur.pos[0]+d[0], cur.pos[1]+d[1]]
+                if not (0 <= np[0] < self.rows and 0 <= np[1] < self.cols):
+                    continue
+                if self.grid[np[0]][np[1]] == 1:
+                    continue
+                nb = AStarNode(np, cur)
+                nb.g = cur.g + 1
+                nb.h = self.heuristic(np, goal)
+                nb.f = nb.g + nb.h
+                heapq.heappush(open_list, nb)
+        return []
+
+    def _reconstruct(self, node):
+        path = []
+        while node:
+            path.append(node.pos)
+            node = node.parent
+        return path[::-1]
+```
+  </TabItem>
+</Tabs>
+
+> **Time Complexity:** Depends on heuristic, generally faster than Dijkstra &nbsp;|&nbsp; **Space Complexity:** O(b^d) where b is branching factor, d is depth
+
+### Bidirectional Search
+
+<Tabs>
+  <TabItem label="C++">
+```cpp
+bool bidirectionalSearch(vector<vector<int>>& graph, int start, int goal) {
+    set<int> fromStart = {start}, fromGoal = {goal};
+    queue<int> qS, qG;
+    qS.push(start); qG.push(goal);
+
+    while (!qS.empty() && !qG.empty()) {
+        // Expand from start
+        queue<int> nextS;
+        while (!qS.empty()) {
+            int node = qS.front(); qS.pop();
+            if (fromGoal.count(node)) return true;
+            for (int nb : graph[node])
+                if (!fromStart.count(nb)) { fromStart.insert(nb); nextS.push(nb); }
+        }
+        qS = nextS;
+
+        // Expand from goal
+        queue<int> nextG;
+        while (!qG.empty()) {
+            int node = qG.front(); qG.pop();
+            if (fromStart.count(node)) return true;
+            for (int nb : graph[node])
+                if (!fromGoal.count(nb)) { fromGoal.insert(nb); nextG.push(nb); }
+        }
+        qG = nextG;
+    }
+    return false;
+}
+```
+  </TabItem>
+  <TabItem label="Java">
+```java
+boolean bidirectionalSearch(List<List<Integer>> graph, int start, int goal) {
+    Set<Integer> fromStart = new HashSet<>(Set.of(start));
+    Set<Integer> fromGoal = new HashSet<>(Set.of(goal));
+    Queue<Integer> qS = new LinkedList<>(List.of(start));
+    Queue<Integer> qG = new LinkedList<>(List.of(goal));
+
+    while (!qS.isEmpty() && !qG.isEmpty()) {
+        Queue<Integer> nextS = new LinkedList<>();
+        while (!qS.isEmpty()) {
+            int node = qS.poll();
+            if (fromGoal.contains(node)) return true;
+            for (int nb : graph.get(node))
+                if (fromStart.add(nb)) nextS.add(nb);
+        }
+        qS = nextS;
+
+        Queue<Integer> nextG = new LinkedList<>();
+        while (!qG.isEmpty()) {
+            int node = qG.poll();
+            if (fromStart.contains(node)) return true;
+            for (int nb : graph.get(node))
+                if (fromGoal.add(nb)) nextG.add(nb);
+        }
+        qG = nextG;
+    }
+    return false;
+}
+```
+  </TabItem>
+  <TabItem label="Python">
+```python
+from collections import deque
+
+def bidirectional_search(graph, start, goal):
+    from_start = {start}
+    from_goal = {goal}
+    q_start = deque([start])
+    q_goal = deque([goal])
+
+    while q_start and q_goal:
+        # Expand from start
+        next_s = deque()
+        while q_start:
+            node = q_start.popleft()
+            if node in from_goal:
+                return True
+            for nb in graph[node]:
+                if nb not in from_start:
+                    from_start.add(nb)
+                    next_s.append(nb)
+        q_start = next_s
+
+        # Expand from goal
+        next_g = deque()
+        while q_goal:
+            node = q_goal.popleft()
+            if node in from_start:
+                return True
+            for nb in graph[node]:
+                if nb not in from_goal:
+                    from_goal.add(nb)
+                    next_g.append(nb)
+        q_goal = next_g
+
+    return False
+```
+  </TabItem>
+</Tabs>
+
+> **Time Complexity:** O(b^(d/2)) compared to O(b^d) for unidirectional &nbsp;|&nbsp; **Space Complexity:** O(b^(d/2))
+
+---
+
+## 13. Directed Acyclic Graphs (DAGs)
+
+### Properties of DAGs
+
+- No cycles
+- Can be topologically sorted
+- Enables dynamic programming approaches
+- Used in dependency graphs, task scheduling
+
+### Longest Path in DAG
+
+<Tabs>
+  <TabItem label="C++">
+```cpp
+class DAGLongestPath {
+    int V;
+    vector<vector<pair<int,int>>> adj; // {vertex, weight}
+
+    void topoSort(int v, vector<bool>& vis, stack<int>& st) {
+        vis[v] = true;
+        for (auto& [u, w] : adj[v])
+            if (!vis[u]) topoSort(u, vis, st);
+        st.push(v);
+    }
+public:
+    DAGLongestPath(int v) : V(v), adj(v) {}
+
+    void addEdge(int u, int v, int w = 1) { adj[u].push_back({v, w}); }
+
+    vector<long long> longestPath(int src) {
+        stack<int> st;
+        vector<bool> vis(V, false);
+        for (int i = 0; i < V; i++)
+            if (!vis[i]) topoSort(i, vis, st);
+
+        vector<long long> dist(V, LLONG_MIN);
+        dist[src] = 0;
+
+        while (!st.empty()) {
+            int u = st.top(); st.pop();
+            if (dist[u] != LLONG_MIN)
+                for (auto& [v, w] : adj[u])
+                    dist[v] = max(dist[v], dist[u] + w);
+        }
+        return dist;
+    }
+};
+```
+  </TabItem>
+  <TabItem label="Java">
+```java
+class DAGLongestPath {
+    int V;
+    List<int[]>[] adj; // {vertex, weight}
+
+    @SuppressWarnings("unchecked")
+    DAGLongestPath(int v) {
+        V = v; adj = new List[v];
+        for (int i = 0; i < v; i++) adj[i] = new ArrayList<>();
+    }
+
+    void addEdge(int u, int v, int w) { adj[u].add(new int[]{v, w}); }
+
+    void topoSort(int v, boolean[] vis, Deque<Integer> st) {
+        vis[v] = true;
+        for (int[] e : adj[v]) if (!vis[e[0]]) topoSort(e[0], vis, st);
+        st.push(v);
+    }
+
+    long[] longestPath(int src) {
+        boolean[] vis = new boolean[V];
+        Deque<Integer> st = new ArrayDeque<>();
+        for (int i = 0; i < V; i++) if (!vis[i]) topoSort(i, vis, st);
+
+        long[] dist = new long[V];
+        Arrays.fill(dist, Long.MIN_VALUE);
+        dist[src] = 0;
+
+        while (!st.isEmpty()) {
+            int u = st.pop();
+            if (dist[u] != Long.MIN_VALUE)
+                for (int[] e : adj[u])
+                    dist[e[0]] = Math.max(dist[e[0]], dist[u] + e[1]);
+        }
+        return dist;
+    }
+}
+```
+  </TabItem>
+  <TabItem label="Python">
+```python
+import sys
+from collections import defaultdict
+
+class DAGLongestPath:
+    def __init__(self, vertices):
+        self.V = vertices
+        self.adj = defaultdict(list)
+
+    def add_edge(self, u, v, weight=1):
+        self.adj[u].append((v, weight))
+
+    def _topo_sort(self, v, visited, stack):
+        visited[v] = True
+        for u, _ in self.adj[v]:
+            if not visited[u]:
+                self._topo_sort(u, visited, stack)
+        stack.append(v)
+
+    def longest_path(self, src):
+        visited = [False] * self.V
+        stack = []
+        for i in range(self.V):
+            if not visited[i]:
+                self._topo_sort(i, visited, stack)
+
+        dist = [-sys.maxsize] * self.V
+        dist[src] = 0
+
+        while stack:
+            u = stack.pop()
+            if dist[u] != -sys.maxsize:
+                for v, w in self.adj[u]:
+                    dist[v] = max(dist[v], dist[u] + w)
+        return dist
+```
+  </TabItem>
+</Tabs>
+
+> **Time Complexity:** O(V + E) &nbsp;|&nbsp; **Space Complexity:** O(V)
+
+### Critical Path in Project Network
+
+```
+criticalPath(edges, numTasks)
+// Uses similar concept to longest path.
+// Identifies the longest sequence of dependent tasks.
+// Essential for project management (PERT/CPM).
+```
+
+---
+
+## 14. Greedy Approach
+
+Greedy algorithms make locally optimal choices hoping to find global optimum.
+
+### Activity Selection Problem
+
+<Tabs>
+  <TabItem label="C++">
+```cpp
+struct Activity { int start, finish; };
+
+vector<Activity> selectActivities(vector<Activity> acts) {
+    sort(acts.begin(), acts.end(), [](auto& a, auto& b) {
+        return a.finish < b.finish;
+    });
+    vector<Activity> selected = {acts[0]};
+    for (int i = 1; i < (int)acts.size(); i++)
+        if (acts[i].start >= selected.back().finish)
+            selected.push_back(acts[i]);
+    return selected;
+}
+```
+  </TabItem>
+  <TabItem label="Java">
+```java
+int[][] selectActivities(int[][] activities) {
+    // activities[i] = {start, finish}
+    Arrays.sort(activities, (a, b) -> a[1] - b[1]);
+    List<int[]> selected = new ArrayList<>();
+    selected.add(activities[0]);
+    for (int i = 1; i < activities.length; i++)
+        if (activities[i][0] >= selected.get(selected.size()-1)[1])
+            selected.add(activities[i]);
+    return selected.toArray(new int[0][]);
+}
+```
+  </TabItem>
+  <TabItem label="Python">
+```python
+def select_activities(activities):
+    # activities: list of (start, finish) tuples
+    activities.sort(key=lambda x: x[1])
+    selected = [activities[0]]
+    for act in activities[1:]:
+        if act[0] >= selected[-1][1]:
+            selected.append(act)
+    return selected
+```
+  </TabItem>
+</Tabs>
+
+> **Time Complexity:** O(n log n) due to sorting &nbsp;|&nbsp; **Space Complexity:** O(n)
+
+### Fractional Knapsack Problem
+
+<Tabs>
+  <TabItem label="C++">
+```cpp
+double fractionalKnapsack(vector<pair<int,int>>& items, int capacity) {
+    // items: {weight, value}
+    vector<tuple<double,int,int>> ratios;
+    for (auto& [w, v] : items)
+        ratios.push_back({(double)v / w, w, v});
+    sort(ratios.rbegin(), ratios.rend());
+
+    double total = 0;
+    int rem = capacity;
+    for (auto& [r, w, v] : ratios) {
+        if (w <= rem) { total += v; rem -= w; }
+        else { total += r * rem; break; }
+    }
+    return total;
+}
+```
+  </TabItem>
+  <TabItem label="Java">
+```java
+double fractionalKnapsack(int[][] items, int capacity) {
+    // items[i] = {weight, value}
+    Arrays.sort(items, (a, b) ->
+        Double.compare((double)b[1]/b[0], (double)a[1]/a[0]));
+
+    double total = 0;
+    int rem = capacity;
+    for (int[] item : items) {
+        if (item[0] <= rem) { total += item[1]; rem -= item[0]; }
+        else { total += (double)item[1] / item[0] * rem; break; }
+    }
+    return total;
+}
+```
+  </TabItem>
+  <TabItem label="Python">
+```python
+def fractional_knapsack(items, capacity):
+    # items: list of (weight, value)
+    items.sort(key=lambda x: x[1] / x[0], reverse=True)
+    total = 0.0
+    rem = capacity
+    for w, v in items:
+        if w <= rem:
+            total += v
+            rem -= w
+        else:
+            total += (v / w) * rem
+            break
+    return total
+```
+  </TabItem>
+</Tabs>
+
+> **Time Complexity:** O(n log n) due to sorting &nbsp;|&nbsp; **Space Complexity:** O(n)
+
+### Kruskal's Algorithm — Minimum Spanning Tree
+
+<Tabs>
+  <TabItem label="C++">
+```cpp
+struct Edge { int u, v, w; };
+
+struct KruskalMST {
+    int V;
+    vector<Edge> edges;
+    vector<int> parent, rank_;
+
+    KruskalMST(int v) : V(v), parent(v), rank_(v, 0) {
+        iota(parent.begin(), parent.end(), 0);
+    }
+
+    void addEdge(int u, int v, int w) { edges.push_back({u, v, w}); }
+
+    int find(int x) {
+        return parent[x] == x ? x : parent[x] = find(parent[x]);
+    }
+
+    bool unite(int x, int y) {
+        int rx = find(x), ry = find(y);
+        if (rx == ry) return false;
+        if (rank_[rx] < rank_[ry]) swap(rx, ry);
+        parent[ry] = rx;
+        if (rank_[rx] == rank_[ry]) rank_[rx]++;
+        return true;
+    }
+
+    pair<vector<Edge>, int> kruskalMST() {
+        sort(edges.begin(), edges.end(), [](auto& a, auto& b) {
+            return a.w < b.w;
+        });
+        vector<Edge> mst;
+        int total = 0;
+        for (auto& e : edges)
+            if (unite(e.u, e.v)) { mst.push_back(e); total += e.w; }
+        return {mst, total};
+    }
+};
+```
+  </TabItem>
+  <TabItem label="Java">
+```java
+class KruskalMST {
+    int V;
+    List<int[]> edges = new ArrayList<>(); // {u, v, w}
+    int[] parent, rank;
+
+    KruskalMST(int v) {
+        V = v; parent = new int[v]; rank = new int[v];
+        for (int i = 0; i < v; i++) parent[i] = i;
+    }
+
+    void addEdge(int u, int v, int w) { edges.add(new int[]{u, v, w}); }
+
+    int find(int x) {
+        return parent[x] == x ? x : (parent[x] = find(parent[x]));
+    }
+
+    boolean union(int x, int y) {
+        int rx = find(x), ry = find(y);
+        if (rx == ry) return false;
+        if (rank[rx] < rank[ry]) { int t = rx; rx = ry; ry = t; }
+        parent[ry] = rx;
+        if (rank[rx] == rank[ry]) rank[rx]++;
+        return true;
+    }
+
+    List<int[]> kruskalMST() {
+        edges.sort((a, b) -> a[2] - b[2]);
+        List<int[]> mst = new ArrayList<>();
+        for (int[] e : edges)
+            if (union(e[0], e[1])) mst.add(e);
+        return mst;
+    }
+}
+```
+  </TabItem>
+  <TabItem label="Python">
+```python
+class KruskalMST:
+    def __init__(self, vertices):
+        self.V = vertices
+        self.edges = []
+        self.parent = list(range(vertices))
+        self.rank = [0] * vertices
+
+    def add_edge(self, u, v, weight):
+        self.edges.append((weight, u, v))
+
+    def find(self, x):
+        if self.parent[x] != x:
+            self.parent[x] = self.find(self.parent[x])
+        return self.parent[x]
+
+    def union(self, x, y):
+        rx, ry = self.find(x), self.find(y)
+        if rx == ry:
+            return False
+        if self.rank[rx] < self.rank[ry]:
+            rx, ry = ry, rx
+        self.parent[ry] = rx
+        if self.rank[rx] == self.rank[ry]:
+            self.rank[rx] += 1
+        return True
+
+    def kruskal_mst(self):
+        self.edges.sort()
+        mst, total = [], 0
+        for w, u, v in self.edges:
+            if self.union(u, v):
+                mst.append((u, v, w))
+                total += w
+        return mst, total
+```
+  </TabItem>
+</Tabs>
+
+> **Time Complexity:** O(E log E) for sorting &nbsp;|&nbsp; **Space Complexity:** O(V + E)
+
+### Prim's Algorithm — Minimum Spanning Tree
+
+<Tabs>
+  <TabItem label="C++">
+```cpp
+class PrimMST {
+    int V;
+    vector<vector<pair<int,int>>> adj;
+public:
+    PrimMST(int v) : V(v), adj(v) {}
+
+    void addEdge(int u, int v, int w) {
+        adj[u].push_back({v, w});
+        adj[v].push_back({u, w});
+    }
+
+    pair<vector<tuple<int,int,int>>, int> primMST(int start = 0) {
+        vector<int> key(V, INT_MAX), parent(V, -1);
+        vector<bool> inMST(V, false);
+        priority_queue<pair<int,int>, vector<pair<int,int>>, greater<>> pq;
+        key[start] = 0;
+        pq.push({0, start});
+
+        while (!pq.empty()) {
+            auto [k, u] = pq.top(); pq.pop();
+            if (inMST[u]) continue;
+            inMST[u] = true;
+            for (auto& [v, w] : adj[u])
+                if (!inMST[v] && w < key[v]) {
+                    key[v] = w; parent[v] = u;
+                    pq.push({w, v});
+                }
+        }
+
+        vector<tuple<int,int,int>> mst;
+        int total = 0;
+        for (int i = 1; i < V; i++) {
+            mst.push_back({parent[i], i, key[i]});
+            total += key[i];
+        }
+        return {mst, total};
+    }
+};
+```
+  </TabItem>
+  <TabItem label="Java">
+```java
+class PrimMST {
+    int V;
+    List<int[]>[] adj;
+
+    @SuppressWarnings("unchecked")
+    PrimMST(int v) {
+        V = v; adj = new List[v];
+        for (int i = 0; i < v; i++) adj[i] = new ArrayList<>();
+    }
+
+    void addEdge(int u, int v, int w) {
+        adj[u].add(new int[]{v, w});
+        adj[v].add(new int[]{u, w});
+    }
+
+    List<int[]> primMST(int start) {
+        int[] key = new int[V], parent = new int[V];
+        boolean[] inMST = new boolean[V];
+        Arrays.fill(key, Integer.MAX_VALUE);
+        Arrays.fill(parent, -1);
+        PriorityQueue<int[]> pq = new PriorityQueue<>((a, b) -> a[0] - b[0]);
+        key[start] = 0;
+        pq.add(new int[]{0, start});
+
+        while (!pq.isEmpty()) {
+            int[] cur = pq.poll();
+            int u = cur[1];
+            if (inMST[u]) continue;
+            inMST[u] = true;
+            for (int[] e : adj[u])
+                if (!inMST[e[0]] && e[1] < key[e[0]]) {
+                    key[e[0]] = e[1]; parent[e[0]] = u;
+                    pq.add(new int[]{e[1], e[0]});
+                }
+        }
+
+        List<int[]> mst = new ArrayList<>();
+        for (int i = 1; i < V; i++)
+            mst.add(new int[]{parent[i], i, key[i]});
+        return mst;
+    }
+}
+```
+  </TabItem>
+  <TabItem label="Python">
+```python
+import heapq
+
+class PrimMST:
+    def __init__(self, vertices):
+        self.V = vertices
+        self.adj = [[] for _ in range(vertices)]
+
+    def add_edge(self, u, v, weight):
+        self.adj[u].append((weight, v))
+        self.adj[v].append((weight, u))
+
+    def prim_mst(self, start=0):
+        key = [float('inf')] * self.V
+        parent = [-1] * self.V
+        in_mst = [False] * self.V
+        key[start] = 0
+        pq = [(0, start)]
+
+        while pq:
+            k, u = heapq.heappop(pq)
+            if in_mst[u]:
+                continue
+            in_mst[u] = True
+            for w, v in self.adj[u]:
+                if not in_mst[v] and w < key[v]:
+                    key[v] = w
+                    parent[v] = u
+                    heapq.heappush(pq, (w, v))
+
+        mst = [(parent[i], i, key[i]) for i in range(1, self.V)]
+        total = sum(key[i] for i in range(1, self.V))
+        return mst, total
+```
+  </TabItem>
+</Tabs>
+
+> **Time Complexity:** O(V²) with adjacency matrix, O((V+E) log V) with min-heap &nbsp;|&nbsp; **Space Complexity:** O(V)
+
+---
+
+## 15. Floyd-Warshall Algorithm
+
+Finds shortest paths between **all pairs** of vertices. Works with negative weights (but no negative cycles).
+
+<Tabs>
+  <TabItem label="C++">
+```cpp
+class FloydWarshall {
+    int V;
+    vector<vector<long long>> dist;
+public:
+    FloydWarshall(int v) : V(v),
+        dist(v, vector<long long>(v, LLONG_MAX / 2)) {
+        for (int i = 0; i < v; i++) dist[i][i] = 0;
+    }
+
+    void addEdge(int u, int v, long long w) { dist[u][v] = w; }
+
+    void floydWarshall() {
+        for (int k = 0; k < V; k++)
+            for (int i = 0; i < V; i++)
+                for (int j = 0; j < V; j++)
+                    dist[i][j] = min(dist[i][j], dist[i][k] + dist[k][j]);
+    }
+
+    bool hasNegativeCycle() {
+        for (int i = 0; i < V; i++)
+            if (dist[i][i] < 0) return true;
+        return false;
+    }
+
+    const vector<vector<long long>>& getDist() { return dist; }
+};
+
+// Example
+FloydWarshall fw(4);
+fw.addEdge(0, 1, 5);
+fw.addEdge(0, 3, 10);
+fw.addEdge(1, 2, 3);
+fw.addEdge(2, 3, 1);
+fw.floydWarshall();
+```
+  </TabItem>
+  <TabItem label="Java">
+```java
+class FloydWarshall {
+    int V;
+    long[][] dist;
+
+    FloydWarshall(int v) {
+        V = v; dist = new long[v][v];
+        for (long[] row : dist) Arrays.fill(row, Long.MAX_VALUE / 2);
+        for (int i = 0; i < v; i++) dist[i][i] = 0;
+    }
+
+    void addEdge(int u, int v, long w) { dist[u][v] = w; }
+
+    void floydWarshall() {
+        for (int k = 0; k < V; k++)
+            for (int i = 0; i < V; i++)
+                for (int j = 0; j < V; j++)
+                    dist[i][j] = Math.min(dist[i][j], dist[i][k] + dist[k][j]);
+    }
+
+    boolean hasNegativeCycle() {
+        for (int i = 0; i < V; i++)
+            if (dist[i][i] < 0) return true;
+        return false;
+    }
+}
+
+// Example
+FloydWarshall fw = new FloydWarshall(4);
+fw.addEdge(0, 1, 5);
+fw.addEdge(0, 3, 10);
+fw.addEdge(1, 2, 3);
+fw.addEdge(2, 3, 1);
+fw.floydWarshall();
+```
+  </TabItem>
+  <TabItem label="Python">
+```python
+import math
+
+class FloydWarshall:
+    def __init__(self, vertices):
+        self.V = vertices
+        self.dist = [[math.inf] * vertices for _ in range(vertices)]
+        for i in range(vertices):
+            self.dist[i][i] = 0
+
+    def add_edge(self, u, v, weight):
+        self.dist[u][v] = weight
+
+    def floyd_warshall(self):
+        for k in range(self.V):
+            for i in range(self.V):
+                for j in range(self.V):
+                    self.dist[i][j] = min(
+                        self.dist[i][j],
+                        self.dist[i][k] + self.dist[k][j]
+                    )
+        return self.dist
+
+    def has_negative_cycle(self):
+        return any(self.dist[i][i] < 0 for i in range(self.V))
+
+# Example
+fw = FloydWarshall(4)
+fw.add_edge(0, 1, 5)
+fw.add_edge(0, 3, 10)
+fw.add_edge(1, 2, 3)
+fw.add_edge(2, 3, 1)
+fw.floyd_warshall()
+```
+  </TabItem>
+</Tabs>
+
+> **Time Complexity:** O(V³) &nbsp;|&nbsp; **Space Complexity:** O(V²) for distance matrix
+
+### Applications
+
+- Traffic/network routing
+- Game AI (computing distances between all positions)
+- Robot navigation
+- Detecting negative cycles
+- Transitive closure
+
+### Complexity Comparison
+
+| Algorithm | Type | Time | Space | Weights | Negative |
+|-----------|------|------|-------|---------|----------|
+| Floyd-Warshall | All pairs | O(V³) | O(V²) | Yes | Yes* |
+| Dijkstra (V times) | All pairs | O(V(V+E)logV) | O(V²) | Yes | No |
+| Johnson's Algo | All pairs | O(VE+V²logV) | O(V²) | Yes | Yes |
+
+---
+
+## 16. Huffman Coding
+
+Lossless data compression algorithm that assigns variable-length codes based on character frequency.
+
+### Huffman Tree Node
+
+<Tabs>
+  <TabItem label="C++">
+```cpp
+struct HuffmanNode {
+    char ch;
+    int freq;
+    HuffmanNode *left, *right;
+
+    HuffmanNode(char c, int f,
+                HuffmanNode* l = nullptr,
+                HuffmanNode* r = nullptr)
+        : ch(c), freq(f), left(l), right(r) {}
+
+    bool isLeaf() const { return !left && !right; }
+
+    struct Cmp {
+        bool operator()(HuffmanNode* a, HuffmanNode* b) {
+            return a->freq > b->freq;
+        }
+    };
+};
+```
+  </TabItem>
+  <TabItem label="Java">
+```java
+class HuffmanNode implements Comparable<HuffmanNode> {
+    char ch;
+    int freq;
+    HuffmanNode left, right;
+
+    HuffmanNode(char c, int f) { ch = c; freq = f; }
+    HuffmanNode(int f, HuffmanNode l, HuffmanNode r) {
+        ch = 0; freq = f; left = l; right = r;
+    }
+
+    boolean isLeaf() { return left == null && right == null; }
+
+    public int compareTo(HuffmanNode o) { return this.freq - o.freq; }
+}
+```
+  </TabItem>
+  <TabItem label="Python">
+```python
+import heapq
+
+class HuffmanNode:
+    def __init__(self, char, freq, left=None, right=None):
+        self.char = char
+        self.freq = freq
+        self.left = left
+        self.right = right
+
+    def is_leaf(self):
+        return self.left is None and self.right is None
+
+    def __lt__(self, other):
+        return self.freq < other.freq
+```
+  </TabItem>
+</Tabs>
+
+### Huffman Coding Implementation
+
+<Tabs>
+  <TabItem label="C++">
+```cpp
+class HuffmanCoding {
+    string text;
+    HuffmanNode* root = nullptr;
+    map<char, string> codes;
+
+    void generateCodes(HuffmanNode* node, string code) {
+        if (!node) return;
+        if (node->isLeaf()) {
+            codes[node->ch] = code.empty() ? "0" : code;
+            return;
+        }
+        generateCodes(node->left, code + "0");
+        generateCodes(node->right, code + "1");
+    }
+public:
+    HuffmanCoding(const string& t) : text(t) {}
+
+    pair<string, map<char,string>> encode() {
+        map<char, int> freq;
+        for (char c : text) freq[c]++;
+
+        priority_queue<HuffmanNode*, vector<HuffmanNode*>,
+                       HuffmanNode::Cmp> pq;
+        for (auto& [c, f] : freq) pq.push(new HuffmanNode(c, f));
+
+        while (pq.size() > 1) {
+            auto l = pq.top(); pq.pop();
+            auto r = pq.top(); pq.pop();
+            pq.push(new HuffmanNode(0, l->freq + r->freq, l, r));
+        }
+        root = pq.top();
+        generateCodes(root, "");
+
+        string encoded;
+        for (char c : text) encoded += codes[c];
+        return {encoded, codes};
+    }
+
+    string decode(const string& bits) {
+        string result;
+        auto cur = root;
+        for (char b : bits) {
+            cur = b == '0' ? cur->left : cur->right;
+            if (cur->isLeaf()) { result += cur->ch; cur = root; }
+        }
+        return result;
+    }
+};
+```
+  </TabItem>
+  <TabItem label="Java">
+```java
+class HuffmanCoding {
+    String text;
+    HuffmanNode root;
+    Map<Character, String> codes = new HashMap<>();
+
+    HuffmanCoding(String t) { text = t; }
+
+    void generateCodes(HuffmanNode node, String code) {
+        if (node == null) return;
+        if (node.isLeaf()) {
+            codes.put(node.ch, code.isEmpty() ? "0" : code);
+            return;
+        }
+        generateCodes(node.left, code + "0");
+        generateCodes(node.right, code + "1");
+    }
+
+    String encode() {
+        Map<Character, Integer> freq = new HashMap<>();
+        for (char c : text.toCharArray()) freq.merge(c, 1, Integer::sum);
+
+        PriorityQueue<HuffmanNode> pq = new PriorityQueue<>();
+        freq.forEach((c, f) -> pq.add(new HuffmanNode(c, f)));
+
+        while (pq.size() > 1) {
+            HuffmanNode l = pq.poll(), r = pq.poll();
+            pq.add(new HuffmanNode(l.freq + r.freq, l, r));
+        }
+        root = pq.poll();
+        generateCodes(root, "");
+
+        StringBuilder sb = new StringBuilder();
+        for (char c : text.toCharArray()) sb.append(codes.get(c));
+        return sb.toString();
+    }
+
+    String decode(String bits) {
+        StringBuilder sb = new StringBuilder();
+        HuffmanNode cur = root;
+        for (char b : bits.toCharArray()) {
+            cur = b == '0' ? cur.left : cur.right;
+            if (cur.isLeaf()) { sb.append(cur.ch); cur = root; }
+        }
+        return sb.toString();
+    }
+}
+
+// Example Usage
+HuffmanCoding huffman = new HuffmanCoding("AABBCCDDEE");
+String encoded = huffman.encode();
+System.out.println("Codes: " + huffman.codes);
+System.out.println("Encoded: " + encoded);
+System.out.println("Decoded: " + huffman.decode(encoded));
+```
+  </TabItem>
+  <TabItem label="Python">
+```python
+import heapq
+from collections import Counter
+
+class HuffmanCoding:
+    def __init__(self, text):
+        self.text = text
+        self.root = None
+        self.codes = {}
+
+    def _generate_codes(self, node, code=""):
+        if node is None:
+            return
+        if node.is_leaf():
+            self.codes[node.char] = code or "0"
+            return
+        self._generate_codes(node.left, code + "0")
+        self._generate_codes(node.right, code + "1")
+
+    def encode(self):
+        freq = Counter(self.text)
+        heap = [HuffmanNode(c, f) for c, f in freq.items()]
+        heapq.heapify(heap)
+
+        while len(heap) > 1:
+            l = heapq.heappop(heap)
+            r = heapq.heappop(heap)
+            heapq.heappush(heap, HuffmanNode(None, l.freq + r.freq, l, r))
+
+        self.root = heap[0]
+        self._generate_codes(self.root)
+        encoded = "".join(self.codes[c] for c in self.text)
+        return encoded, self.codes
+
+    def decode(self, bits):
+        result = ""
+        cur = self.root
+        for b in bits:
+            cur = cur.left if b == "0" else cur.right
+            if cur.is_leaf():
+                result += cur.char
+                cur = self.root
+        return result
+
+    def compression_ratio(self, encoded):
+        original_bits = len(self.text) * 8
+        return f"{len(encoded) / original_bits * 100:.2f}%"
+
+# Example Usage
+huffman = HuffmanCoding("AABBCCDDEE")
+encoded, codes = huffman.encode()
+print("Huffman Codes:", codes)
+print("Encoded:", encoded)
+print("Decoded:", huffman.decode(encoded))
+print("Compression Ratio:", huffman.compression_ratio(encoded))
+```
+  </TabItem>
+</Tabs>
+
+> **Time Complexity:** O(n log n) for building tree (n = unique characters) &nbsp;|&nbsp; **Space Complexity:** O(n) for tree and codes
+
+### Huffman Coding Properties
+
+- **Optimal:** Creates shortest average code length
+- **Prefix-free:** No code is prefix of another (enables unique decoding)
+- **Greedy:** Always combines two smallest frequency nodes
+- **Variable-length:** Common characters get shorter codes
+
+### Real-world Applications
+
+- DEFLATE (ZIP, PNG, HTTP compression)
+- MP3 audio compression
+- JPEG image compression
+- Fax transmission
+- Text compression
+
+---
+
+## Quick Reference: Time & Space Complexities
+
+### Graph Algorithms
+
+| Algorithm | Time | Space | Notes |
+|-----------|------|-------|-------|
+| DFS | O(V+E) | O(V) | Stack-based |
+| BFS | O(V+E) | O(V) | Queue-based |
+| Dijkstra | O((V+E)logV) | O(V) | With min-heap |
+| Bellman-Ford | O(VE) | O(V) | Handles negative edges |
+| Floyd-Warshall | O(V³) | O(V²) | All pairs |
+| Topological Sort | O(V+E) | O(V) | DAG only |
+| Kruskal's MST | O(ElogE) | O(V+E) | Union-Find |
+| Prim's MST | O((V+E)logV) | O(V) | With min-heap |
+| A* | Variable | Variable | Uses heuristic |
+
+### Tree Algorithms
+
+| Algorithm | Time | Space | Notes |
+|-----------|------|-------|-------|
+| In-Order | O(n) | O(h) | h = height |
+| Pre-Order | O(n) | O(h) | Used for copying |
+| Post-Order | O(n) | O(h) | Used for deletion |
+| Level-Order | O(n) | O(w) | w = max width |
+
+### Data Structures
+
+| Operation | Union-Find | Balanced BST | Hash Table |
+|-----------|-----------|---------|----------|
+| Find | O(α(n)) | O(log n) | O(1) avg |
+| Insert | O(α(n)) | O(log n) | O(1) avg |
+| Delete | N/A | O(log n) | O(1) avg |
+| Space | O(n) | O(n) | O(n) |
